@@ -15,10 +15,11 @@ export const PLACES = {
 const box = (l0: number, l1: number, b0: number, b1: number) => { const [x0, z1] = geo(l0, b0); const [x1, z0] = geo(l1, b1); return [x0, z0, x1 - x0, z1 - z0] as const; };
 const DET = box(112.32, 113.62, -8.52, -7.22);
 const WID = box(110.0, 122.8, -11.4, -5.6);
+const MID = box(111.35, 114.65, -8.95, -6.70);
 
 export type MapView = { x: number; z: number; dist: number; tilt: number; rot: number; fov?: number; shift?: [number, number] };
 export type MapState = { view: MapView; t: number; lights?: number; relief?: number; exposure?: number; /** glow of each city's dome 0..1 */ hot?: number[]; /** progress of the light arcs from each city */ arc?: number[]; arcOut?: number;
-  /** zone rings: radius km, opacity */ rings?: [number, number][]; ringFill?: number; /** 0..1 how far the outer lamps have been shielded */ shield?: number; det?: number; parallel?: number; black?: number };
+  /** zone rings: radius km, opacity */ rings?: [number, number][]; ringFill?: number; /** 0..1 how far the outer lamps have been shielded */ shield?: number; /** height of the relief, 1 = as built */ ex?: number; /** small lamps on the ground: x, z, radius of their light in km, strength */ pools?: [number, number, number, number][]; det?: number; parallel?: number; black?: number };
 
 const CIT = ['Malang', 'Batu', 'Pasuruan', 'Probolinggo', 'Lumajang'] as const;
 export const mapCamera = (v: MapView, aspect: number) => {
@@ -58,7 +59,9 @@ const heights = async (p: string, kind: 'rg') => {
   return h;
 };
 const VERT = `out vec2 vT; out vec3 vP; uniform sampler2D uH; uniform vec4 uBox; uniform float uEx; void main(){ vT=position.xy; float h=max(texture(uH,vec2(vT.x,vT.y)).r,0.); vP=vec3(uBox.x+vT.x*uBox.z,h*uEx,uBox.y+vT.y*uBox.w); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
-const HEAD = `precision highp float; precision highp int; uniform vec3 uEye; uniform float uLights,uRelief,uT,uFill,uShield,uPar,uFar; uniform vec2 uRing[3]; ${NOISE}
+const HEAD = `precision highp float; precision highp int; uniform vec3 uEye; uniform float uEx,uLights,uRelief,uT,uFill,uShield,uPar,uFar; uniform vec2 uRing[3]; uniform vec4 uPool[10]; ${NOISE}
+float shut(float d){ return mix(1.,.26,uShield*smoothstep(3.,12.,d)*(1.-smoothstep(50.,66.,d))); }
+vec3 pools(vec3 p){ vec3 s=vec3(0.); for(int i=0;i<10;i++){ vec4 q=uPool[i]; if(q.w<.002) continue; float d=length(p.xz-q.xy)/q.z; s+=q.w*(vec3(1.,.56,.20)*exp(-d*d*2.6)*.42+vec3(1.,.80,.50)*exp(-pow(d*q.z/.06,2.))*3.4); } return s; }
 vec3 lampCol(float c){ return mix(vec3(1.,.36,.07),vec3(1.,.66,.32),smoothstep(.3,1.,c)); }
 vec3 ground(vec3 n,float land,float h){ vec3 L=normalize(vec3(-.55,.62,-.56)); float l=max(dot(n,L),0.); float rim=pow(clamp(1.-n.y,0.,1.),.9);
   vec3 lo=vec3(.0065,.0165,.0205), hi=vec3(.020,.041,.047); vec3 c=mix(lo,hi,smoothstep(0.,2.6,h))*(.25+1.9*l*l+.2*rim); vec3 sea=vec3(.0024,.0072,.0112); return mix(sea,c*uRelief,land); }
@@ -66,26 +69,30 @@ vec3 zones(vec3 c,vec3 p,float px){ float d=length(p.xz); for(int i=0;i<3;i++){ 
 vec3 fogc(vec3 c,float dist){ float f=1.-exp(-pow(dist/uFar,2.2)); return mix(c,vec3(.0052,.0145,.0200),f); }
 `;
 export const loadMap = async (): Promise<W> => {
-  const [dh, dn, dl, dg, dw, wh, wn, wl] = await Promise.all([heights('geo/height.png', 'rg'), tex('geo/normal.png', { aniso: 16 }), tex('geo/lights.png', { aniso: 16 }), tex('geo/glow.png'), tex('geo/water.png'), heights('geo/w-height.png', 'rg'), tex('geo/w-normal.png', { aniso: 16 }), tex('geo/w-lights.png', { aniso: 16 })]);
-  const u: Record<string, THREE.IUniform> = { uEye: { value: new THREE.Vector3() }, uLights: { value: 1 }, uRelief: { value: 1 }, uT: { value: 0 }, uFill: { value: 0 }, uShield: { value: 0 }, uPar: { value: 0 }, uFar: { value: 900 }, uRing: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, uEx: { value: EXAG }, uDet: { value: 1 },
-    uDB: { value: new THREE.Vector4(...DET) }, uWB: { value: new THREE.Vector4(...WID) }, wN: { value: wn }, wL: { value: wl }, dN: { value: dn }, dL: { value: dl }, dG: { value: dg }, dW: { value: dw } };
+  const [dh, dn, dl, dg, dw, wh, wn, wl, mn, ml] = await Promise.all([heights('geo/height.png', 'rg'), tex('geo/normal.png', { aniso: 16 }), tex('geo/lights.png', { aniso: 16 }), tex('geo/glow.png'), tex('geo/water.png'), heights('geo/w-height.png', 'rg'), tex('geo/w-normal.png', { aniso: 16 }), tex('geo/w-lights.png', { aniso: 16 }), tex('geo/m-normal.png', { aniso: 16 }), tex('geo/m-lights.png', { aniso: 16 })]);
+  const u: Record<string, THREE.IUniform> = { uEye: { value: new THREE.Vector3() }, uLights: { value: 1 }, uRelief: { value: 1 }, uT: { value: 0 }, uFill: { value: 0 }, uShield: { value: 0 }, uPar: { value: 0 }, uFar: { value: 900 }, uRing: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, uPool: { value: Array.from({ length: 10 }, () => new THREE.Vector4()) }, uEx: { value: EXAG }, uDet: { value: 1 },
+    uDB: { value: new THREE.Vector4(...DET) }, uWB: { value: new THREE.Vector4(...WID) }, uMB: { value: new THREE.Vector4(...MID) }, mN: { value: mn }, mL: { value: ml }, wN: { value: wn }, wL: { value: wl }, dN: { value: dn }, dL: { value: dl }, dG: { value: dg }, dW: { value: dw } };
   const grid = (nx: number, ny: number) => { const p = new Float32Array((nx + 1) * (ny + 1) * 3); const id = new Uint32Array(nx * ny * 6); let q = 0; for (let y = 0; y <= ny; y++) for (let x = 0; x <= nx; x++) { p[q++] = x / nx; p[q++] = y / ny; p[q++] = 0; } q = 0; for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const a = y * (nx + 1) + x; id.set([a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2], q); q += 6; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(new THREE.BufferAttribute(id, 1)); return g; };
-  const WIDEFN = `uniform sampler2D wN,wL; uniform vec4 uWB,uDB;
+  const WIDEFN = `uniform sampler2D wN,wL,mN,mL; uniform vec4 uWB,uDB,uMB;
     vec3 wideCol(vec3 p,float px,out vec3 li){ vec2 w=(p.xz-uWB.xy)/uWB.zw; vec2 t=vec2(w.x,1.-w.y); vec4 n4=texture(wN,t); vec3 n=normalize(vec3(n4.r*2.-1.,n4.b*2.-1.,n4.g*2.-1.)); vec4 l=texture(wL,t); float tw=.86+.28*vn(p.xz*2.2+uT*.25);
-      float gr=mix(1.,.35+1.1*smoothstep(.25,.8,vn(p.xz*1.6))*(.6+.8*vn(p.xz*5.)),smoothstep(700.,260.,uFar*.29)); float near=smoothstep(900.,240.,uFar*.29); li=lampCol(l.r*mix(1.,.7,near))*pow(l.r,mix(1.05,1.7,near))*tw*gr*mix(.8,.42,near)+vec3(1.,.42,.12)*l.b*.07; vec3 c=ground(n,n4.a,p.y/${EXAG.toFixed(1)}); float coast=smoothstep(.12,.5,n4.a)*(1.-smoothstep(.5,.92,n4.a)); c+=vec3(.012,.036,.044)*coast*.9; return c; }`;
+      float gr=mix(1.,.35+1.1*smoothstep(.25,.8,vn(p.xz*1.6))*(.6+.8*vn(p.xz*5.)),smoothstep(700.,260.,uFar*.29)); float near=smoothstep(900.,240.,uFar*.29); li=shut(length(p.xz))*lampCol(l.r*mix(1.,.7,near))*pow(l.r,mix(1.05,1.7,near))*tw*gr*mix(.8,.42,near)+vec3(1.,.42,.12)*l.b*.07;
+      // around the detail map: real roads and finer relief, fading into the wide picture
+      vec2 q=(p.xz-uMB.xy)/uMB.zw; vec2 e=min(q,1.-q); float mk=smoothstep(.0,.07,min(e.x,e.y))*near; if(mk>.001){ vec2 mt=vec2(q.x,1.-q.y); vec3 m=texture(mN,mt).rgb*2.-1.; n=normalize(mix(n,normalize(vec3(m.x*1.9,m.z,m.y*1.9)),mk)); float k=texture(mL,mt).r; li=mix(li,(lampCol(k)*pow(k,1.35)*tw*1.7+vec3(1.,.42,.12)*l.b*.07)*shut(length(p.xz)),mk); }
+      vec3 c=ground(n,n4.a,p.y/uEx); float coast=smoothstep(.12,.5,n4.a)*(1.-smoothstep(.5,.92,n4.a)); c+=vec3(.012,.036,.044)*coast*.9; return c; }`;
   const wide = new THREE.Mesh(grid(1100, 504), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...u, uH: { value: wh }, uBox: u.uWB }, vertexShader: VERT, side: THREE.DoubleSide,
     fragmentShader: `${HEAD}${WIDEFN} in vec2 vT; in vec3 vP; out vec4 o; uniform float uDet;
       void main(){ vec2 d=(vP.xz-uDB.xy)/uDB.zw; if(uDet>.5&&d.x>.012&&d.x<.988&&d.y>.012&&d.y<.988) discard; float dist=length(vP-uEye); float px=length(fwidth(vP.xz)); vec3 li; vec3 c=wideCol(vP,px,li); c+=li*uLights;
         c+=vec3(.20,.60,.80)*uPar*(1.-smoothstep(px*.5,px*1.5,abs(vP.z-0.)))*0.; c=zones(c,vP,px); vec2 e=min(vT,1.-vT); c=mix(vec3(.0024,.0072,.0112),c,smoothstep(0.,.05,min(e.x,e.y))); o=vec4(fogc(c,dist),1.); }` }));
   const det = new THREE.Mesh(grid(1300, 1300), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...u, uH: { value: dh }, uBox: u.uDB }, vertexShader: VERT, side: THREE.DoubleSide,
     fragmentShader: `${HEAD}${WIDEFN} in vec2 vT; in vec3 vP; out vec4 o; uniform sampler2D dN,dL,dG,dW;
-      void main(){ float dist=length(vP-uEye); vec2 fw=fwidth(vP.xz); float px=length(fw)*.7; vec2 t=vec2(vT.x,1.-vT.y); vec3 n4=texture(dN,t).rgb*2.-1.; vec3 n=normalize(vec3(n4.x*1.9,n4.z,n4.y*1.9)); float wat=texture(dW,t).r; float h=vP.y/${EXAG.toFixed(1)}; float land=smoothstep(.0005,.004,h);
+      void main(){ float dist=length(vP-uEye); vec2 fw=fwidth(vP.xz); float px=length(fw)*.7; vec2 t=vec2(vT.x,1.-vT.y); vec3 n4=texture(dN,t).rgb*2.-1.; vec3 n=normalize(vec3(n4.x*1.9,n4.z,n4.y*1.9)); float wat=texture(dW,t).r; float h=vP.y/uEx; float land=smoothstep(.0005,.004,h);
+        float fin=smoothstep(46.,16.,dist); if(fin>.01){ vec2 q=vP.xz*13.; vec2 g=vec2(vn(q+vec2(.6,0.))-vn(q-vec2(.6,0.)),vn(q+vec2(0.,.6))-vn(q-vec2(0.,.6)))*.9; q=vP.xz*31.+7.; g+=vec2(vn(q+vec2(.6,0.))-vn(q-vec2(.6,0.)),vn(q+vec2(0.,.6))-vn(q-vec2(0.,.6)))*.6; n=normalize(n+vec3(g.x,0.,g.y)*fin*(.30+.9*clamp(1.-n.y,0.,1.))*(1.-wat)); }
         vec3 c=ground(n,land,h); c=mix(c,vec3(.0030,.0100,.0150),wat*.85*land);
-        float k=texture(dL,t).r; float fine=pow(k,1.35); float tw=.82+.36*vn(vP.xz*3.+uT*.3); float g=texture(dG,t).r; float dl=length(vP.xz); float sh=mix(1.,.30,uShield*smoothstep(3.,12.,dl));
+        float k=texture(dL,t).r; float fine=pow(k,1.35); float tw=.82+.36*vn(vP.xz*3.+uT*.3); float g=texture(dG,t).r; float dl=length(vP.xz); float sh=shut(dl);
         vec3 li=(lampCol(k)*fine*tw*1.7+vec3(1.,.42,.12)*(pow(g,1.25)*.075*mix(1.,.12,uShield)))*sh;
         c+=n.y<.999?vec3(1.,.42,.12)*g*.018*clamp(1.-n.y,0.,1.)*4.*mix(1.,.2,uShield):vec3(0.);
         vec2 e2=min(vT,1.-vT); float b=smoothstep(.012,.10,min(e2.x,e2.y)); vec3 wl; vec3 wc=wideCol(vP,px,wl); c=mix(wc,c,b); li=mix(wl,li,b);
-        c+=li*uLights; c=zones(c,vP,px); o=vec4(fogc(c,dist),1.); }` }));
+        c+=li*uLights+pools(vP); c=zones(c,vP,px); o=vec4(fogc(c,dist),1.); }` }));
   wide.frustumCulled = det.frustumCulled = false;
   // open sea to the horizon, in the same colour and haze, so the relief has no visible border
   const sg = new THREE.PlaneGeometry(1, 1);
@@ -144,7 +151,9 @@ export const drawMap = (w: W, s: MapState, r: THREE.WebGLRenderer, pw: number, p
   u.uT.value = s.t;
   u.uFill.value = s.ringFill ?? 1;
   u.uShield.value = s.shield ?? 0;
+  u.uEx.value = EXAG * (s.ex ?? 1);
   u.uFar.value = Math.max(300, s.view.dist * 3.4);
+  u.uPool.value.forEach((q: THREE.Vector4, i: number) => q.set(...(s.pools?.[i] ?? [0, 0, 1, 0])));
   [0, 1, 2].forEach((i) => u.uRing.value[i].set(...(s.rings?.[i] ?? [1, 0])));
   w.fx.children.forEach((c) => {
     const m = (c as THREE.Mesh).material as THREE.ShaderMaterial;

@@ -20,7 +20,7 @@ for i,W in K['words'].items():
     lo=0
     for j,t in enumerate(T):
         if t[-1] in '.?!': cut(lo,j+1); lo=j+1
-S=K['seg']; cues+=[[S['hai'][0],S['hai'][1],'“Halo, selamat datang di booth 8, kelompok 9.”'],[K['HIT']['satu']-.1,K['HIT']['tiga']+.6,'“Satu, dua, tiga!”'],[S['sky'][0],S['sky'][1],'“Di ufuknya kena skyglow.”']]
+S=K['seg']; cues+=[[S['hai'][0],S['hai'][1],'“Selamat datang di booth 8, kelompok 9.”'],[K['HIT']['satu']-.1,K['HIT']['tiga']+.6,'“Satu, dua, tiga!”'],[S['sky'][0],S['sky'][1],'“Di ufuknya kena skyglow.”']]
 cues.sort()
 for a,b in zip(cues,cues[1:]): a[1]=min(max(a[1]+.25,a[0]+1.0),b[0]-.04)
 PAIR={('Bima','Sakti'),('Ranu','Kumbolo'),('Langit','Semeru'),('Malam','Langit'),('Gunung','Semeru'),('kode','QR'),('Kelompok','9'),('juara','1'),('booth','8'),('50','halaman'),('5','persen')}

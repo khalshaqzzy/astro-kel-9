@@ -1,14 +1,15 @@
 // The end: the notes rise over the lake and become stars; the sky, washed out by the city, gets dark again. Then the title.
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { AbsoluteFill, staticFile } from 'remotion';
 import { CUT } from './cuts';
 import { RISE } from './gl/daysets';
-import { finaleLake, finaleView, noteUV, T_TITLE } from './gl/finalelake';
+import { FIN, finaleLake, finaleView, noteUV } from './gl/finalelake';
+import { setFont } from './gl/boards';
 import { Set3D } from './gl/engine';
-import { CAMP_CAM, drawLake, type LakeState, loadLake } from './gl/lake';
+import { drawLake, type LakeState, loadLake } from './gl/lake';
 import { toFrame, type View } from './gl/sky';
-import { INK, Line, useT } from './night';
-import { cl, en, io, lin, mix, outX, path, st, wd } from './time';
+import { face, Line, useT } from './night';
+import { arr, cl, inX, io, lin, mix, outX, st, wd } from './time';
 
 const rnd = (i: number, k = 0) => { const x = Math.sin(i * 91.7 + k * 211.3 + 13.1) * 43758.5453; return x - Math.floor(x); };
 const N = 46;
@@ -20,12 +21,12 @@ const HOME = (() => {
   for (let i = 0; out.length < N && i < 900; i++) {
     const az = 50 + 62 * ((i * 0.7548776662 + 0.31) % 1); const alt = 8 + 34 * ((i * 0.5698402911 + 0.17) % 1);
     if (alt < 9.5 + Math.abs(az - 82) * 0.52) continue; // behind the hills
-    if (az > 54 && az < 107 && alt > 17.6 && alt < 25.6) continue; // the title's place
+    if (az > 56 && az < 109 && alt > 11.5 && alt < 25.6) continue; // the title's place
     out.push({ az, alt });
   }
   return out;
 })();
-export const NAMES = ['Putu Agustya Dharma', 'Mohamad Dimas Raditya', 'Novri Yani Safitri', 'Syifa Alya Putri', 'Deswita Amanda Putri', 'Nurul Na’im Natifah', 'Marsya Gadi Priyatna', 'Rajendra Aryasuta', 'Irene Wardhani Ichsan', 'M Khalfani Shaquille Indrajaya'];
+export const NAMES = ['Putu Agustya Dharma', 'Mohamad Dimas Raditya', 'Novri Yani Safitri', 'Syifa Alya Putri', 'Deswita Amanda Putri', 'Nurul Na’im Natifah', 'Marsya Gadi Priyatna', 'Rajendra Aryasuta', 'Irene Wardhani Ichsan', 'M Khalfani Shaquille Indrajaya', 'Carlen Asadel Axelle'];
 
 export const Finale: React.FC = () => {
   const t = useT();
@@ -35,6 +36,7 @@ export const Finale: React.FC = () => {
   // where the two hikers and the photographer are in the frame
   const CROWD = [{ x: -10.5, z: -0.65, r: 0.10 }, { x: -8.2, z: 3.1, r: 0.055 }].flatMap((c) => { const [px, , pz] = view.pos as [number, number, number]; const dx = c.x - px; const dz = c.z - pz; const q = toFrame(view, (Math.atan2(dx, -dz) * 180) / Math.PI, (Math.atan2(-1.7, Math.hypot(dx, dz)) * 180) / Math.PI); return q ? [{ x: q.x, y: q.y, r: c.r }] : []; });
   const notes = HOME.map((h, i) => {
+    const pick = PICK.indexOf(i); if (pick >= 0 && t >= LEAVE(pick)) return null; // it is on its way to a name
     const t0 = Math.min(A - 0.6, RISE(i)) + 0; // already in the air at the cut
     const arrive = mix(wd('s20', 'obrolan'), wd('s20', 'menjaganya') + 0.6, Math.pow(i / N, 0.9));
     const u = cl((t - t0) / (arrive - t0));
@@ -69,15 +71,101 @@ export const Finale: React.FC = () => {
       </React.Fragment>
     );
   });
-  const g = T_TITLE + 1.0;
   return (
     <AbsoluteFill style={{ background: '#040b10' }}>
       <Set3D id="lake" load={loadLake} draw={drawLake} state={s} />
-      <AbsoluteFill style={{ opacity: 1 }}>{notes}</AbsoluteFill>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 786, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <Line text="Kelompok 9" at={g} size={54} />
-        <div style={{ height: 20 }} />
-        {[NAMES.slice(0, 4), NAMES.slice(4, 7), NAMES.slice(7)].map((row, r) => <div key={r} style={{ display: 'flex', justifyContent: 'center', gap: 52, marginBottom: 10 }}>{row.map((n, i) => <Line key={n} text={n} at={g + 0.35 + r * 0.16 + i * 0.07} size={35} weight={450} track={0} step={0.03} color={INK.star} />)}</div>)}
+      {t < FIN.names + 1 ? <AbsoluteFill style={{ opacity: 1 - io(lin(t, FIN.climb + 0.8, FIN.names + 0.6)) }}>{notes}</AbsoluteFill> : null}
+      <Nama />
+    </AbsoluteFill>
+  );
+};
+/** the note-stars that come down to stand for the group */
+const PICK = (() => { const c = HOME.map((h, i) => ({ i, ...h })).filter((h) => h.alt > 20).sort((p, q) => q.alt - p.alt); return NAMES.map((_, k) => c[Math.floor((k * (c.length - 1)) / 10)].i); })();
+const LEAVE = (k: number) => FIN.names + k * FIN.step - 2.0;
+const HX = 716; const ROW = 62; const LINE_Y = 548; const GAP = 106;
+/** star k's place on screen at any moment: from the sky into the column, then the whole column turns about its middle star into a level line */
+const place = (k: number, t: number): [number, number] => {
+  const j = k - 5;
+  const c: [number, number] = [HX, 540 + j * ROW];
+  if (t < FIN.turn) {
+    const a = LEAVE(k); const h = HOME[PICK[k]]; const q = toFrame(finaleView(Math.min(t, FIN.names + 0.5)), h.az, h.alt);
+    const e = io(lin(t, a, a + 2.0)); const u = Math.pow(e, 0.9);
+    return q && e < 1 ? [mix(q.x * 1920, c[0], u), mix(q.y * 1080, c[1], Math.pow(e, 1.12))] : c;
+  }
+  const e = io(lin(t, FIN.turn, FIN.line + 0.25)); const an = mix(Math.PI / 2, 0, e); const r = j * mix(ROW, GAP, e);
+  return [mix(HX, 960, e) + r * Math.cos(an), mix(540, LINE_Y, e) + r * Math.sin(an)];
+};
+const TINT = ['#fff3e0', '#e4f0ff', '#ffffff', '#ffe6cc', '#ffffff', '#e4f0ff', '#fff3e0', '#ffffff', '#ffe6cc', '#e4f0ff', '#ffffff'];
+const Nama: React.FC = () => {
+  const t = useT();
+  if (t < LEAVE(0)) return null;
+  const level = io(lin(t, FIN.line - 0.1, FIN.line + 1.3));
+  const T = Array.from({ length: 34 }, (_, i) => t - i * 0.026);
+  const quiet = io(lin(t, FIN.names - 0.9, FIN.names + 1.2)); // no stray star may sit on a letter
+  return (
+    <AbsoluteFill>
+      <div style={{ position: 'absolute', left: 260, top: 40, width: 1400, height: 1000, opacity: 0.86 * quiet, background: 'radial-gradient(closest-side, rgba(7,18,25,.96) 0, rgba(7,18,25,.92) 48%, rgba(7,18,25,.5) 74%, rgba(7,18,25,0) 100%)' }} />
+      {NAMES.map((n, k) => {
+        const a = FIN.names + k * FIN.step - 0.06; const z = FIN.out + k * 0.045;
+        if (t < a || t > z + 0.62) return null;
+        const o = arr(t, a, 1.1); const c = inX(lin(t, z, z + 0.6)); const m = o * 112 * (1 - c);
+        return (
+          <div key={n} style={{ position: 'absolute', left: HX + 40, top: 540 + (k - 5) * ROW - 32, width: 620, height: 64, maskImage: `linear-gradient(90deg, #000 ${(m - 12).toFixed(2)}%, transparent ${m.toFixed(2)}%)`, WebkitMaskImage: `linear-gradient(90deg, #000 ${(m - 12).toFixed(2)}%, transparent ${m.toFixed(2)}%)` }}>
+            <div style={{ ...face(44, 460, -0.006), lineHeight: '64px', color: '#f7fbf7', transform: `translateX(${(-(1 - o) * 26 - c * 26).toFixed(2)}px)` }}>{n}</div>
+          </div>
+        );
+      })}
+      <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', width: 1920, height: 1080, overflow: 'visible' }}>
+        <defs>
+          {['#ffffff', '#fff3e0', '#e4f0ff', '#ffe6cc'].map((c) => <radialGradient key={c} id={`b${c.slice(1)}`}><stop offset="0" stopColor="#fff" stopOpacity={1} /><stop offset="0.10" stopColor="#fff" stopOpacity={0.95} /><stop offset="0.17" stopColor={c} stopOpacity={0.42} /><stop offset="0.42" stopColor={c} stopOpacity={0.10} /><stop offset="1" stopColor={c} stopOpacity={0} /></radialGradient>)}
+          <linearGradient id="muka" x1="0" x2="1"><stop offset="0" stopColor="#e7f0ec" stopOpacity={0} /><stop offset="0.14" stopColor="#e7f0ec" stopOpacity={0.62} /><stop offset="0.86" stopColor="#e7f0ec" stopOpacity={0.62} /><stop offset="1" stopColor="#e7f0ec" stopOpacity={0} /></linearGradient>
+        </defs>
+        {level > 0 ? <rect x={960 - 700 * level} y={LINE_Y - 0.8} width={1400 * level} height={1.6} fill="url(#muka)" /> : null}
+        {t > FIN.turn && t < FIN.line + 1.6 ? NAMES.map((_, k) => T.slice(1).map((q, i) => { if (q < FIN.turn) return null; const [x1, y1] = place(k, T[i]); const [x2, y2] = place(k, q); return Math.hypot(x1 - x2, y1 - y2) < 0.05 ? null : <line key={`${k}-${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke={TINT[k]} strokeWidth={2.4 * (1 - (i / 33) * 0.6)} strokeLinecap="round" opacity={0.62 * Math.pow(1 - i / 33, 1.6)} />; })) : null}
+        {NAMES.map((_, k) => {
+          if (t < LEAVE(k)) return null;
+          const [x, y] = place(k, t); const land = FIN.names + k * FIN.step; const f = t < land ? 0 : Math.exp(-(t - land) * 2.6); const up = io(lin(t, LEAVE(k), land));
+          const r = mix(16, 27, up) * (1 + 0.06 * Math.sin(t * (2.1 + k * 0.17) + k * 1.9)) * (1 + 0.9 * f);
+          return <circle key={k} cx={x} cy={y} r={r} fill={`url(#b${TINT[k].slice(1)})`} />;
+        })}
+      </svg>
+      <Judul />
+    </AbsoluteFill>
+  );
+};
+/** the title comes up through the line, letter by letter, and its picture goes down into the water below it */
+const Judul: React.FC = () => {
+  const t = useT();
+  const ref = useRef<HTMLCanvasElement>(null);
+  const on = t > FIN.title - 0.05;
+  useLayoutEffect(() => {
+    const c = ref.current; if (!c) return;
+    const K = 1.5; const w = 1920; const h = 520; const mid = 240; // canvas px per film px, size, height of the waterline inside the canvas
+    const paint = (g: CanvasRenderingContext2D) => {
+      const size = 150; const text = 'Malam Langit Semeru'; setFont(g, size, 500, -0.02); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = '#f7fbf7';
+      const full = g.measureText(text).width; let done = '';
+      [...text].forEach((ch, i) => { const x = w / 2 - full / 2 + g.measureText(done).width; done += ch; const k = arr(t, FIN.title + 0.034 * Math.abs(i - 9), 1.5); if (k <= 0) return; g.fillText(ch, x, mid - 62 + (1 - k) * 210); });
+    };
+    const up = document.createElement('canvas'); up.width = w * K; up.height = mid * K; const a = up.getContext('2d') as CanvasRenderingContext2D; a.scale(K, K); paint(a);
+    c.width = w * K; c.height = h * K; const g = c.getContext('2d') as CanvasRenderingContext2D;
+    g.drawImage(up, 0, 0);
+    // the water: every row is the mirrored row above the line, pushed sideways by small waves that grow with depth
+    const D = 190 * K; const s = t - FIN.title;
+    for (let y = 0; y < D; y++) {
+      const d = y / D; const sy = mid * K - 1 - y * 1.12; if (sy < 0) break;
+      const wv = (Math.sin(y / (7.5 * K) - s * 2.3) * 1.5 + Math.sin(y / (3.1 * K) + s * 3.1) * 0.7 + Math.sin(y / (17 * K) - s * 1.3) * 2.2) * K * (0.25 + 1.6 * d);
+      g.globalAlpha = 0.40 * Math.pow(1 - d, 1.35) * (0.86 + 0.14 * Math.sin(y / (4.2 * K) - s * 2.7));
+      g.drawImage(up, 0, sy, w * K, 1, wv, mid * K + 2 + y, w * K, 1);
+    }
+  }, [t]);
+  if (!on) return null;
+  const soft = 0;
+  return (
+    <AbsoluteFill style={{ opacity: 1 - soft }}>
+      <canvas ref={ref} style={{ position: 'absolute', left: 0, top: LINE_Y - 240, width: 1920, height: 520 }} />
+      <div style={{ position: 'absolute', left: 0, width: 1920, top: 786, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+        <Line text="Kelompok 9" at={FIN.group} size={46} weight={500} color="#f7fbf7" />
+        <Line text="Astronomi dan Lingkungan, Astrowisata" at={FIN.course} size={34} weight={430} color="#c9d8d6" step={0.07} />
       </div>
     </AbsoluteFill>
   );

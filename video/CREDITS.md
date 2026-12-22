@@ -16,8 +16,9 @@ bagian "Wajib dicantumkan" di keterangannya.
 | Bagian | Model |
 |---|---|
 | Suara narator (teks dari `script/narration.json`) | Gemini 3.1 Flash TTS |
-| Naskah narasi | gemini-4-neon |
-| Musik malam dan siang | Lyria 3 Pro |
+| Naskah narasi | gemini-4-neon, beberapa kalimat disesuaikan sedikit |
+| Musik malam dan siang | Lyria 3 Pro, dipanjangkan per bar dengan `tools/extend.py` |
+| Ruangan di belakang foto "4 Desember 2026" | digambar ulang dari foto asli kelompok supaya bisa diberi kedalaman |
 | Enam foto permainan pada adegan meja 3D | Gemini, gambar baru; foto asli milik kelompok terlihat di rekaman booth |
 | Papan voting tanpa catatan dan permukaan kayu pada adegan 3D | Gemini, dibersihkan dari foto papan asli |
 | Tenda, dua pendaki, dan fotografer di tepi danau | Gemini; mereka bukan orang sungguhan |
@@ -48,7 +49,7 @@ Bricolage Grotesque (Mathieu Triay), SIL Open Font License 1.1.
 - Interface Sounds: switch 001 (`kenney-interface-switch_001`), Kenney, CC0: https://opengameart.org/content/interface-sounds
 - Interface Sounds: tick 001 (`kenney-interface-tick_001`), Kenney, CC0: https://opengameart.org/content/interface-sounds
 
-Suara ruangan, sapaan, hitungan, dan tepuk tangan berasal dari rekaman booth kelompok.
+Suara ruangan, sapaan, cerita di depan poster, hitungan, dan tepuk tangan berasal dari rekaman booth kelompok (`data/rekaman`).
 
 ## Perangkat
 

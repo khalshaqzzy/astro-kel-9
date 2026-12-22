@@ -37,9 +37,24 @@
    "tts": "Dari dua belas kriteria, Ranu Kumbolo mendapat skor dua koma delapan tujuh dari lima, atau layak bersyarat. Yang menahan nilainya adalah akses, pemandu, dan fasilitas, bukan langitnya."
   },
   {
+   "id": "s07b",
+   "text": "Padahal, dengan pemandu terlatih dan fasilitas sederhana saja, nilainya bisa naik menjadi 3,09, atau layak.",
+   "tts": "Padahal, dengan pemandu terlatih dan fasilitas sederhana saja, nilainya bisa naik menjadi tiga koma nol sembilan, atau layak."
+  },
+  {
    "id": "s08",
-   "text": "Jadi, kami mengusulkan tiga zona penataan cahaya: inti, penyangga, dan luar. Kami juga menyarankan pelatihan pemandu lokal dan paket dua hari satu malam, Malam Langit Semeru.",
-   "tts": "Jadi, kami mengusulkan tiga zona penataan cahaya: inti, penyangga, dan luar. Kami juga menyarankan pelatihan pemandu lokal dan paket dua hari satu malam, Malam Langit Semeru."
+   "text": "Karena itu, kami mengusulkan tiga zona. Di luar, kota menata lampu jalannya. Di penyangga, lampunya tertutup dan hangat. Di inti, cukup senter merah.",
+   "tts": "Karena itu, kami mengusulkan tiga zona. Di luar, kota menata lampu jalannya. Di penyangga, lampunya tertutup dan hangat. Di inti, cukup senter merah."
+  },
+  {
+   "id": "s08b",
+   "text": "Dari sana, pusat galaksi naik hingga 69 derajat, memantul di danau yang tenang, ditemani hujan meteor saat kemarau.",
+   "tts": "Dari sana, pusat galaksi naik hingga enam puluh sembilan derajat, memantul di danau yang tenang, ditemani hujan meteor saat kemarau."
+  },
+  {
+   "id": "s08c",
+   "text": "Pemandu lokal lalu bisa mengajak tamu membaca rasi, lewat paket dua hari satu malam, Malam Langit Semeru.",
+   "tts": "Pemandu lokal lalu bisa mengajak tamu membaca rasi, lewat paket dua hari satu malam, Malam Langit Semeru."
   },
   {
    "id": "s09",
@@ -48,13 +63,13 @@
   },
   {
    "id": "s10",
-   "text": "Kami berdiskusi untuk memilih hal yang paling perlu disampaikan di booth. Rincian teknis yang panjang kami biarkan tinggal di laporan.",
+   "text": "Kami berdiskusi untuk memilih hal yang paling perlu disampaikan di booth.",
    "tts": "Kami berdiskusi untuk memilih hal yang paling perlu disampaikan di booth. Rincian teknis yang panjang kami biarkan tinggal di laporan."
   },
   {
    "id": "s11",
-   "text": "Intinya kami rangkum dalam satu poster berdiri, supaya pengunjung bisa melihat alurnya, dari peta cahaya sampai usulan kawasan.",
-   "tts": "Intinya kami rangkum dalam satu poster berdiri, supaya pengunjung bisa melihat alurnya, dari peta cahaya sampai usulan kawasan."
+   "text": "Intinya kami rangkum dalam satu poster berdiri, supaya pengunjung bisa melihat alurnya, dari peta cahaya sampai skor kelayakannya.",
+   "tts": "Intinya kami rangkum dalam satu poster berdiri, supaya pengunjung bisa melihat alurnya, dari peta cahaya sampai skor kelayakannya."
   },
   {
    "id": "s12",
@@ -73,8 +88,18 @@
   },
   {
    "id": "s15",
-   "text": "Pengunjung datang satu per satu dalam suasana santai. Kami bergantian menjelaskan di poster dan layar, lalu mereka memindai kode QR untuk mencoba situsnya di ponsel sendiri.",
-   "tts": "Pengunjung datang satu per satu dalam suasana santai. Kami bergantian menjelaskan di poster dan layar, lalu mereka memindai kode kyu ar untuk mencoba situsnya di ponsel sendiri."
+   "text": "Pengunjung datang satu per satu dalam suasana santai.",
+   "tts": "Pengunjung datang satu per satu dalam suasana santai."
+  },
+  {
+   "id": "s15b",
+   "text": "Lalu di layar, kami tunjukkan langsung langit siang ke malam, skala Bortle, dan objek langitnya.",
+   "tts": "Kami bergantian menjelaskan di poster, lalu di layar kami tunjukkan langsung langit siang ke malam, skala Bortel, dan objek langitnya."
+  },
+  {
+   "id": "s15c",
+   "text": "Mereka juga memindai kode QR, untuk mencoba situsnya di ponsel sendiri.",
+   "tts": "Mereka juga memindai kode kyu ar, untuk mencoba situsnya di ponsel sendiri."
   },
   {
    "id": "s16",

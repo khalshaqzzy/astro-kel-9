@@ -13,8 +13,10 @@ export { DAY, NOTES_T };
 void qrData; void inX; void FACE;
 
 type Txt = { c: HTMLCanvasElement; t: THREE.CanvasTexture; w: number; h: number; key: string };
-export type DayWorld = { s: Studio; txt: Record<string, Txt>; lake: LakeWorld; scr: THREE.WebGLRenderTarget; wide: THREE.WebGLRenderTarget; ui: Txt; card: HTMLImageElement; phone: THREE.ShaderMaterial };
-export type DayState = { shot: 'pages' | 'table' | 'game' | 'cetak' | 'notes' | 'makro' | 'naik'; t: number; n: number };
+export type DayWorld = { s: Studio; vm: THREE.CanvasTexture; vr: THREE.CanvasTexture; txt: Record<string, Txt>; lake: LakeWorld; scr: THREE.WebGLRenderTarget; wide: THREE.WebGLRenderTarget; ui: Txt; card: HTMLImageElement; phone: THREE.ShaderMaterial };
+export type DayState = { shot: 'pages' | 'table' | 'game' | 'cetak' | 'notes' | 'makro' | 'naik' | 'enam'; t: number; n: number; key?: string };
+/** the pictures inside the six moving prints, set by the booth part just before it draws */
+export const PRINTS: { m: HTMLImageElement | null; r: HTMLImageElement | null; km: string; kr: string } = { m: null, r: null, km: '', kr: '' };
 const INK = '#1c2a22';
 const CHALK = '#f1f6ee'; // lettering on the mat
 const rnd = (i: number, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7 + 74.7) * 43758.5453; return x - Math.floor(x); };
@@ -42,10 +44,12 @@ export const loadDay = async (): Promise<DayWorld> => {
   s.sheets('pages', X.pages, 60);
   for (const n of ['page-01', 'page-28', 'page-29', 'page-39', 'page-40', 'dawn', 'booth', 'card', 'board', 'sky4', 'papan-asli']) s.sheets(n, X[n], 2);
   s.sheets('skies', X.skies, 8);
+  const live = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 16; return t; };
+  const vm = live(2008, 1168); const vr = live(2010, 780); s.sheets('v-main', vm, 1); s.sheets('v-rest', vr, 6);
   s.sheets('notes', X.notes, 160, { back: [0.80, 0.70, 0.28] });
   const txt: Record<string, Txt> = {};
   const T2 = (n: string, w: number, h: number) => { txt[n] = canvas(w, h); s.sheets(`t-${n}`, txt[n].t, 1, { alpha: true, order: 5, nx: 1, ny: 1, noShadow: true }); };
-  T2('fifty', 1400, 1100); T2('ask', 2060, 740); T2('labels', 3200, 240); T2('pilih', 2400, 420); T2('kenapa', 1500, 900);
+  T2('fifty', 1400, 1100); T2('ask', 2060, 740); T2('labels', 3200, 240); T2('kenapa', 1500, 900);
   s.solid('table', box(210, 4, 82, 0.6), { color: [1, 1, 1], map: X.wood, world: 'wood', scale: 64, gloss: 0.16 });
   s.solid('phone', slab(PW, PH, 0.82, 1.25, 0.2), { color: [0.012, 0.014, 0.017], gloss: 0.55 });
   const ui = canvas(900, Math.round((900 * (PH - 0.5)) / (PW - 0.5)));
@@ -53,7 +57,7 @@ export const loadDay = async (): Promise<DayWorld> => {
   const wide = new THREE.WebGLRenderTarget(720, 405, { type: THREE.UnsignedByteType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
   s.sheets('wide', wide.texture, 1, { nx: 1, ny: 1, noShadow: true });
   s.solid('glass', new THREE.PlaneGeometry(PW - 0.36, PH - 0.36), { color: [0.004, 0.005, 0.006], gloss: 0.7, uniforms: { uScr: { value: scr.texture }, uUi: { value: ui.t }, uWide: { value: wide.texture }, uPort: { value: 1 }, uFrame: { value: new THREE.Vector2(1920, 1080) } },
-    frag: `vec2 hs=vec2(${((PW - 0.36) / 2).toFixed(3)},${((PH - 0.36) / 2).toFixed(3)}); vec2 pq=abs((vT-.5)*2.*hs)-hs+1.08; float sd=length(max(pq,0.))-1.08; if(sd>0.) discard; vec3 sc=mix(texture(uScr,vT).rgb,texture(uWide,gl_FragCoord.xy/uFrame).rgb,uPort); vec4 g=texture(uUi,vT); sc=sc*(1.-g.a)+g.rgb; float ed=smoothstep(-.10,-.13,sd); add=pow(sc,vec3(2.2))*uEm*ed;` });
+    frag: `vec2 hs=vec2(${((PW - 0.36) / 2).toFixed(3)},${((PH - 0.36) / 2).toFixed(3)}); vec2 pq=abs((vT-.5)*2.*hs)-hs+1.08; float sd=length(max(pq,0.))-1.08; if(sd>0.) discard; vec3 sc=mix(texture(uScr,vT).rgb,texture(uWide,gl_FragCoord.xy/uFrame).rgb,uPort); vec4 g=texture(uUi,vT,soft(vP)); sc=sc*(1.-g.a)+g.rgb; float ed=smoothstep(-.10,-.13,sd); add=pow(sc,vec3(2.2))*uEm*ed;` });
   (s.solids.glass.mat as THREE.ShaderMaterial).fragmentShader = s.solids.glass.mat.fragmentShader.replace('uniform vec3 uC;', 'uniform vec3 uC; uniform sampler2D uScr,uUi,uWide; uniform float uPort; uniform vec2 uFrame;');
   s.solid('stand', box(23, 0.5, 9, 0.2), { color: [0.62, 0.68, 0.68], gloss: 0.8 });
   s.solid('pad', box(7.6, 1.3, 7.6, 0.06, 2), { color: [0.86, 0.72, 0.26], gloss: 0 });
@@ -65,7 +69,7 @@ export const loadDay = async (): Promise<DayWorld> => {
   s.solid('monscr', new THREE.PlaneGeometry(52.6, 29.6), { color: [0.01, 0.01, 0.01], gloss: 0.3, map: X.screen, frag: `add=pow(texture(uTex,vT).rgb,vec3(2.2))*uEm;` });
   s.solid('neck', box(4, 16, 1.6, 0.3), { color: [0.02, 0.022, 0.024], gloss: 0.3 });
   s.solid('foot', box(20, 0.8, 15, 0.3), { color: [0.02, 0.022, 0.024], gloss: 0.3 });
-  return { s, txt, lake, scr, wide, ui, card: await im((X.card.image as HTMLImageElement).src), phone: s.solids.glass.mat };
+  return { s, vm, vr, txt, lake, scr, wide, ui, card: await im((X.card.image as HTMLImageElement).src), phone: s.solids.glass.mat };
 };
 const paint = (x: Txt, key: string, f: (g: CanvasRenderingContext2D, w: number, h: number) => void) => { if (x.key === key) return; x.key = key; const g = x.c.getContext('2d') as CanvasRenderingContext2D; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, x.w, x.h); f(g, x.w, x.h); x.t.needsUpdate = true; };
 /** words that rise behind their own baseline, drawn on paper */
@@ -109,10 +113,10 @@ const pagesShot = (t: number, s: Studio) => {
   pos = mixv(pos, [D0, mix(137, 104, d2), mix(32, 26, d2)], d); look = mixv(look, [D0, 0, mix(0, 0.5, d2)], d);
   // the booth print: glide down the standing sheet in the picture
   // (photo px at half size -> table: x = 14 + (px - 630) / 10, z = (py - 479) / 10): the map, the zones' part, then the numbers
-  const w1 = wd('s11', 'peta'); const w2 = wd('s11', 'usulan'); const w3 = wd('s12', 'angka');
-  const px = path(t, [[DAY.poster + 0.6, 14], [wd('s11', 'melihat') - 0.4, 11], [w1 + 0.05, -10.6], [w1 + 0.7, -10.6], [w2 + 0.35, -11.6], [w2 + 1.0, -11.8], [w3 + 0.35, -20.6], [DAY.table + 0.4, -20.2]]);
-  const pz = path(t, [[DAY.poster + 0.6, 0], [wd('s11', 'melihat') - 0.4, 0], [w1 + 0.05, -13.6], [w1 + 0.7, -12.6], [w2 + 0.35, 27.5], [w2 + 1.0, 29], [w3 + 0.35, 8.6], [DAY.table + 0.4, 8.4]]);
-  const zoom = pathLog(t, [[DAY.poster, 176], [wd('s11', 'melihat') - 0.4, 146], [w1 + 0.05, 45], [w1 + 0.7, 43], [w2 + 0.35, 50], [w2 + 1.0, 49], [w3 + 0.35, 36], [DAY.table + 0.4, 32]]);
+  const w1 = wd('s11', 'peta'); const w2 = wd('s11', 'skor') - 0.25; const w3 = wd('s12', 'angka');
+  const px = path(t, [[DAY.poster + 0.6, 14], [wd('s11', 'melihat') - 0.4, 11], [w1 + 0.05, -10.6], [w1 + 0.7, -10.6], [w2 + 0.45, -20.4], [w2 + 1.1, -21.0], [w3 + 0.35, -20.6], [DAY.table + 0.4, -20.2]]);
+  const pz = path(t, [[DAY.poster + 0.6, 0], [wd('s11', 'melihat') - 0.4, 0], [w1 + 0.05, -13.6], [w1 + 0.7, -12.6], [w2 + 0.45, 24.6], [w2 + 1.1, 25.2], [w3 + 0.35, 8.6], [DAY.table + 0.4, 8.4]]);
+  const zoom = pathLog(t, [[DAY.poster, 176], [wd('s11', 'melihat') - 0.4, 146], [w1 + 0.05, 45], [w1 + 0.7, 43], [w2 + 0.45, 45], [w2 + 1.1, 44], [w3 + 0.35, 36], [DAY.table + 0.4, 32]]);
   pos = mixv(pos, [px + 1.5, zoom, pz + zoom * 0.14], e); look = mixv(look, [px, 0, pz], e);
   const dist = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);
   s.view = { pos, look, up: [0, 0, -1], fov: 34, lens: mix(mix(0, 1.5, a), mix(1.5, 1.1, c), b) * mix(1, 0.45, e), focus: mix(dist, 125, b * (1 - c)) };
@@ -186,7 +190,7 @@ const pagesShot = (t: number, s: Studio) => {
 const pagesText = (w: DayWorld, t: number) => {
   paint(w.txt.fifty, `f${t < DAY.fifty + 3 ? t.toFixed(3) : 'x'}`, (g) => { words(g, '50', 40, 640, 720, t - DAY.fifty, { track: -0.01, color: CHALK }); words(g, 'halaman', 52, 960, 300, t - DAY.fifty - 0.35, { color: CHALK }); });
   paint(w.txt.ask, `a${t < DAY.ask + 4 ? t.toFixed(3) : 'x'}`, (g, W) => { void W; words(g, 'Bagaimana', 30, 290, 300, t - DAY.ask, { color: CHALK }); words(g, 'menceritakannya?', 30, 600, 300, t - wd('s09', 'menceritakannya') + 0.2, { color: CHALK }); });
-  paint(w.txt.labels, `l${t < DAY.rest + 4 ? t.toFixed(3) : 'x'}`, (g, W) => { words(g, 'Rincian teknis', ((-56 - 3) / 160 + 0.5) * W, 130, 84, t - DAY.rest - 0.7, { align: 'center', track: -0.005, weight: 480, color: '#bfd3cb' }); KEEP.forEach((q, i) => words(g, q[4], ((20 + (i - 1.5) * 27) / 160 + 0.5) * W, 130, 84, t - DAY.rest - 1.0 - i * 0.16, { align: 'center', track: -0.005, weight: 540, color: CHALK })); });
+  paint(w.txt.labels, `l${t < DAY.rest + 4 ? t.toFixed(3) : 'x'}`, (g, W) => { KEEP.forEach((q, i) => words(g, q[4], ((20 + (i - 1.5) * 27) / 160 + 0.5) * W, 130, 84, t - DAY.rest - 0.85 - i * 0.13, { align: 'center', track: -0.005, weight: 540, color: CHALK })); });
 };
 
 /* ------------------------------------------------------------------ shot 2: the card, the phone, six skies, the board */
@@ -255,7 +259,7 @@ const tableShot = (t: number, s: Studio) => {
   pos = mv(pos, [58, 118, 120], p5); look = mv(look, [48, 0, 6], p5);
   const dist = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);
   const card = Math.hypot(pos[0], pos[1] - 15, pos[2] - 1.6);
-  s.view = { pos, look, fov: 34, lens: mix(mix(0.7, 0.05, near), 1.1, p3), focus: mix(mix(card, Math.max(3, pos[2] - 30.43), t < DAY.open ? up * 0.92 : 1), dist, p3), up: [0, 1, 0] };
+  s.view = { pos, look, fov: 34, lens: mix(mix(0.52, 0.05, near), 0.9, p3), focus: mix(mix(card, Math.max(3, pos[2] - 30.43), t < DAY.open ? up * 0.92 : 1), dist, p3), up: [0, 1, 0] };
 };
 const phoneUi = (w: DayWorld, t: number) => {
   const yr = YEAR(t);
@@ -273,10 +277,10 @@ const phoneUi = (w: DayWorld, t: number) => {
       g.restore();
     }
     if (open > 0) {
-      const a = t < DAY.deal - 1.6 ? 0 : 1 - io(lin(PORTAL(t), 0.25, 0.7)); g.globalAlpha = a;
+      const a = io(lin(t, DAY.deal - 1.75, DAY.deal - 1.45)); g.globalAlpha = a;
       const gr = g.createLinearGradient(0, H * 0.66, 0, H); gr.addColorStop(0, 'rgba(6,17,23,0)'); gr.addColorStop(0.45, 'rgba(6,17,23,.55)'); gr.addColorStop(1, 'rgba(6,17,23,.82)'); g.fillStyle = gr; g.fillRect(0, H * 0.66, W, H * 0.34);
       g.fillStyle = '#eef5f0'; g.textAlign = 'left'; setFont(g, 58, 540, -0.01); g.fillText('Langit Ranu Kumbolo', 70, 218);
-      setFont(g, 240, 540, 0); g.fillText(String(Math.round(yr)), 62, H - 372 + (1 - a) * 60);
+      setFont(g, 240, 540, 0); g.fillText(String(Math.round(yr)), 62, H - 372);
       const x0 = 74; const x1 = W - 74; const y = H - 250; const p = cl((yr - 2012) / 33); const x = mix(x0, x1, p);
       g.lineWidth = 12; g.lineCap = 'round'; g.strokeStyle = 'rgba(238,245,240,.28)'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); g.strokeStyle = '#f0a456'; if (p > 0.001) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x, y); g.stroke(); }
       const press = 0; g.fillStyle = 'rgba(238,245,240,.22)'; g.beginPath(); g.arc(x, y, 34 + 34 * press, 0, 7); g.fill(); g.fillStyle = '#f7fbf7'; g.beginPath(); g.arc(x, y, 34, 0, 7); g.fill();
@@ -313,10 +317,8 @@ const gameShot = (t: number, s: Studio) => {
     x += Math.sign(x || (r ? 1 : -1)) * 5 * sel; tint = mix(1, 0.62, sel);
     s.put('skies', { x, y, z, yaw, w: 30, h: 20.75, uv: [(id % 3) / 3, id < 3 ? 0.5 : 0, ((id % 3) + 1) / 3, id < 3 ? 1 : 0.5], k: 0.0022, phi: 90 * rnd(p, 74), lift: 0.7 + 0.9 * rnd(p, 75), corner: Math.floor(rnd(p, 76) * 4), wave: 0.10, ph: p, gloss: 0.10, tint });
   }
-  s.put('t-pilih', { x: 0, y: 0.03, z: 30, w: 80, h: 14, alpha: 1 });
-  const a = path(t, [[T0 - 0.7, 0], [T0 + 1.35, 0.92], [tp + 0.4, 1]]);
-  let pos = mv3([-34, 44, 58], [0, 104, 40], a); let look = mv3([-13, 0, -2], [0, 0, 4.4], a);
-  const d = t - T0; pos = mv3(pos, [0.5, 109 - 1.1 * d, 43], sel); look = mv3(look, [0, 2, 7.4], sel);
+  const a = path(t, [[T0 - 0.7, 0], [T0 + 1.5, 0.93], [CUT.runding + 0.6, 1]]);
+  const pos = mv3([-34, 44, 58], [0, 96, 33], a); const look = mv3([-13, 0, -2], [0, 0, -0.4], a);
   s.view = { pos, look, fov: 34, lens: 1.0, focus: Math.hypot(pos[0] - look[0], pos[1] - look[1] - 12 * sel, pos[2] - look[2]), up: [0, 1, 0] };
 };
 /* ------------------------------------------------------------------ the print they did not choose */
@@ -341,24 +343,53 @@ const notePose = (i: number) => {
   // five rows from under the title to the lower edge, each covering the empty half of the one above; columns wander like the real board's
   const n = NN - 1 - i; const top = n < 30; const j = top ? 29 - n : (i * 7) % 30; const col = j % 6; const row = Math.floor(j / 6);
   const id = top ? HAND[(j * 11 + 4) % 30] : 16 + (i % 4);
-  return { x: -26.8 + col * 10.7 + (rnd(i, 51) - 0.5) * 5.6 + (rnd(col, 50) - 0.5) * 2.4, z: -2.9 + row * 5.6 + (rnd(col, 49) - 0.5) * 4.2 + (rnd(i, 52) - 0.5) * 2.6, y: 0.45 + i * 0.055, yaw: (rnd(i, 55) - 0.5) * 21 + (rnd(col, 48) - 0.5) * 7, k: 0.010 + 0.026 * rnd(i, 59), lift: 0.4 + rnd(i, 60) * 1.0, uv: noteUV(id) };
+  // only the lowest row is free to curl; a note under another one lies nearly flat
+  const free = top && row === 4;
+  return { x: -26.8 + col * 10.7 + (rnd(i, 51) - 0.5) * 5.0 + (rnd(col, 50) - 0.5) * 2.4, z: -2.9 + row * 5.6 + (rnd(col, 49) - 0.5) * 4.2 + (rnd(i, 52) - 0.5) * 2.6, yaw: (rnd(i, 55) - 0.5) * 21 + (rnd(col, 48) - 0.5) * 7, k: free ? 0.012 + 0.014 * rnd(i, 59) : 0.002 + 0.007 * rnd(i, 59), lift: free ? 0.45 + rnd(i, 60) * 0.7 : top ? 0.10 + rnd(i, 60) * 0.20 : 0.05, uv: noteUV(id) };
 };
 const NN = 64;
+/** each note rests on the ones below it: its height is the highest point of every earlier note it covers */
+const POSE = (() => {
+  const q = Array.from({ length: NN }, (_, i) => ({ ...notePose(i), y: 0.4 }));
+  for (let i = 1; i < NN; i++) for (let j = 0; j < i; j++) if (Math.abs(q[i].x - q[j].x) < 8.3 && Math.abs(q[i].z - q[j].z) < 8.3) q[i].y = Math.max(q[i].y, q[j].y + 0.05 + q[j].lift * 0.9 + q[j].k * 7.2);
+  return q;
+})();
+const notesCam = (t: number) => { const p = move(t, NOTES_T.a - 0.4, NOTES_T.full + 1.4); const pos: V3 = [mix(-14, 5, p), mix(54, 72, p), mix(46, 27, p)]; const look: V3 = [mix(-4, 0, p), 0, mix(5, 1.5, p)]; return { pos, look }; };
 const notesShot = (t: number, s: Studio) => {
+  boardOnTable(t, s);
+  s.place('table', 0, -2, 0);
+  s.view = { ...notesCam(t), fov: 34, lens: 0.9, up: [0, 1, 0] };
+};
+const boardOnTable = (t: number, s: Studio) => {
   s.light = { dir: [-0.6, 0.72, 0.36], key: 1.12, sky: 0.58, gobo: 0.86, warm: 0.6, gx: 10, gz: -20 + (t - NOTES_T.a) * 1.4 };
   s.u.uHazeC.value.setRGB(0.7, 0.71, 0.67); s.u.uHaze.value = 0.0008; s.lampOff();
-  s.place('table', 0, -2, 0);
   s.put('board', { x: 0, y: 0.3, z: 0, w: 66, h: 44, wave: 0.03, k: 0.0001 });
   for (let i = 0; i < NN; i++) {
     const a = NOTES_T.a + 0.05 + (NOTES_T.full - NOTES_T.a) * Math.pow(i / NN, 0.62) * 0.96;
     if (t < a - 0.95) continue;
     const f = 1 - outX(lin(t, a - 0.95, a + 0.1));
-    const q = notePose(i);
+    const q = POSE[i];
     s.put('notes', { x: q.x + f * 46 * (rnd(i, 53) - 0.5), y: q.y + 40 * Math.pow(f, 1.1), z: q.z + f * 50 * (rnd(i, 54) - 0.2), yaw: q.yaw + f * 120 * (rnd(i, 56) - 0.5), rol: f * 50 * (rnd(i, 57) - 0.5), pitch: f * 46 * (rnd(i, 58) - 0.5), w: 7.6, h: 7.6, uv: q.uv, k: q.k + f * 0.06, phi: 90, lift: q.lift, corner: 2 + (i % 2) });
   }
-  const p = move(t, NOTES_T.a - 0.4, NOTES_T.full + 1.4);
-  const pos: V3 = [mix(-14, 5, p), mix(54, 72, p), mix(46, 27, p)]; const look: V3 = [mix(-4, 0, p), 0, mix(5, 1.5, p)];
-  s.view = { pos, look, fov: 34, lens: 0.9, up: [0, 1, 0] };
+};
+/* ------------------------------------------------------------------ the applause is one of six prints, all of them moving; then along the table to the board */
+const enamShot = (t: number, s: Studio) => {
+  const T0 = CUT.enam;
+  boardOnTable(t, s);
+  s.place('table', -46, -2, 0);
+  const u = t - T0;
+  const a = io(lin(u, 0, 1.45)); const b = io(lin(u, 1.75, CUT.notes - T0 + 0.05));
+  const wake = io(lin(u, 0.0, 0.55)); // the picture was a screen; now it is paper in the room's light
+  const X0 = -97; const PW2 = 31.2; const HH = (PW2 * 1168) / 2008;
+  const spot = (c: number, r: number, i: number): [number, number, number] => [X0 + (c - 1) * 34.2 + (rnd(i, 91) - 0.5) * 1.4, -11.2 + r * 21.4 + (rnd(i, 92) - 0.5) * 1.2, (rnd(i, 93) - 0.5) * 5.6];
+  const [mx, mz] = spot(2, 1, 5);
+  s.put('v-main', { x: mx, y: 0.32 + 1.2 * (1 - wake), z: mz, yaw: 1.3 * a, w: PW2, h: HH, k: 0.0016 * wake + 0.0001, phi: 60, lift: 0.8 * wake, corner: 1, wave: 0.08 * wake, ph: 5, gloss: 0.10 * wake, tint: wake, emit: 1 - wake * 0.9 });
+  for (let i = 0; i < 5; i++) { const [x, z, yaw] = spot(i % 3, Math.floor(i / 3), i); s.put('v-rest', { x, y: 0.16 + i * 0.03, z, yaw, w: PW2, h: HH, uv: [(i % 3) / 3, i < 3 ? 0.5 : 0, ((i % 3) + 1) / 3, i < 3 ? 1 : 0.5], k: 0.0018, phi: 90 * rnd(i, 94), lift: 0.7 + 0.8 * rnd(i, 95), corner: Math.floor(rnd(i, 96) * 4), wave: 0.10, ph: i, gloss: 0.10, emit: 0.10 }); }
+  const h0 = (PW2 * (1920 / 2008)) / 2 / (Math.tan((17 * Math.PI) / 180) * (16 / 9)); // the print fills the frame exactly
+  const y0 = 0.32 + 1.2 + h0;
+  let pos: V3 = [mix(mx, X0 + 1.5 * u, a), Math.exp(mix(Math.log(y0), Math.log(102), a)), mix(mz + 0.0001, 15, a)]; let look: V3 = [mix(mx, X0 + 1.5 * u, a), 0, mix(mz, 1.2, a)];
+  const n = notesCam(t); pos = mv3(pos, n.pos, b); look = mv3(look, n.look, b); pos[1] += 9 * Math.sin(b * Math.PI);
+  s.view = { pos, look, fov: 34, lens: 0.9 * wake, up: [0, Math.max(0.0001, a), -Math.max(0, 1 - a)] };
 };
 /* ------------------------------------------------------------------ the real board, close: what people wrote */
 const makroShot = (t: number, s: Studio) => {
@@ -387,7 +418,7 @@ const naikShot = (t: number, s: Studio) => {
   s.place('table', 0, -2, 0);
   s.put('board', { x: 0, y: 0.3, z: 0, w: 66, h: 44, wave: 0.03, k: 0.0001, emit: 0.10 * n });
   for (let i = 0; i < NN; i++) {
-    const q = notePose(i); const u = Math.max(0, t - RISE(i)); const up = 9 * u * u + 6 * u * (1 - Math.exp(-u * 3)); const sw = 1 - Math.exp(-u * 1.6);
+    const q = POSE[i]; const u = Math.max(0, t - RISE(i)); const up = 9 * u * u + 6 * u * (1 - Math.exp(-u * 3)); const sw = 1 - Math.exp(-u * 1.6);
     s.put('notes', { x: q.x * (1 + 0.22 * u) + Math.sin(u * 1.7 + i) * 4 * sw, y: q.y + up, z: q.z + Math.cos(u * 1.4 + i * 1.7) * 4 * sw - 5 * u, yaw: q.yaw + 60 * (rnd(i, 82) - 0.5) * u, pitch: 40 * Math.sin(u * 2.0 + i) * sw, rol: 38 * Math.sin(u * 1.6 + i * 2.1) * sw, w: 7.6, h: 7.6, uv: q.uv, k: q.k + 0.045 * sw * Math.sin(u * 3 + i), phi: 90, lift: q.lift, corner: 2 + (i % 2), emit: n * mix(0.10, 0.16, sw) });
   }
   const { pos, look, c } = naikCam(t);
@@ -401,9 +432,6 @@ const naikCam = (t: number) => {
   const pos: V3 = [mix(4, 0, c), mix(66, 30, c), mix(34, 74, c)]; const look: V3 = [0, mix(0, 34, c), mix(1.5, 0, c)];
   return { pos, look, c, tilt: (Math.asin((look[1] - pos[1]) / Math.hypot(look[0] - pos[0], look[1] - pos[1], look[2] - pos[2])) * 180) / Math.PI };
 };
-const gameText = (w: DayWorld, t: number) => {
-  paint(w.txt.pilih, `p${t < wd('s16', 'bagus') + 2 ? t.toFixed(3) : 'x'}`, (g, W) => { setFont(g, 250, 540, -0.015); const a = 'Enam foto, '; const b = 'pilih dua'; const wa = g.measureText(a).width; const x0 = W / 2 - (wa + g.measureText(b).width) / 2; words(g, a.trim(), x0, 290, 250, t - wd('s16', 'enam') - 0.22); words(g, b, x0 + wa, 290, 250, t - wd('s16', 'memilih') + 0.12); });
-};
 const cetakText = (w: DayWorld, t: number) => {
   paint(w.txt.kenapa, `k${t.toFixed(3)}`, (g) => { words(g, 'Kenapa bukan', 20, 330, 240, t - wd('s17', 'kenapa') + 0.26); words(g, 'yang ini?', 20, 600, 240, t - wd('s17', 'kenapa') - 0.18); });
 };
@@ -415,8 +443,13 @@ export const drawDay = (w: DayWorld, q: DayState, r: THREE.WebGLRenderer, pw: nu
   if (q.shot === 'pages') { pagesText(w, t); fb = [10, 10, 10, 235]; s.lampOff(); }
   if (q.shot === 'table') { if (t > DAY.scan - 0.1) { if (t > DAY.open - 0.05) { if (t > DAY.deal - 0.7) drawLake(w.lake, phoneSky(t), r, w.scr.width, w.scr.height, w.scr); if (t < DAY.deal + 0.2) { full(); drawLake(w.lake, { ...phoneSky(t), view: { az: 83 - 0.35 * (t - DAY.open), alt: 17.5, fov: 60 - 0.8 * (t - DAY.open), pos: [3, 2.2, 0] } }, r, pw, ph, w.wide); } } phoneUi(w, t); } fb = t < DAY.deal - 0.6 ? [0, 8, 10, 62] : [45, 0, 5, 125]; }
   if (q.shot === 'notes' || q.shot === 'makro') fb = [0, 2, 0, 62];
+  if (q.shot === 'enam') {
+    fb = [-66, 2, 0, 128];
+    const put = (x: THREE.CanvasTexture, i: HTMLImageElement | null) => { if (!i) return; const c = x.image as HTMLCanvasElement; (c.getContext('2d') as CanvasRenderingContext2D).drawImage(i, 0, 0, c.width, c.height); x.needsUpdate = true; };
+    put(w.vm, PRINTS.m); put(w.vr, PRINTS.r);
+  }
   if (q.shot === 'naik') { fb = [0, 20, 0, 80]; full(); drawLake(w.lake, finaleLake(t, { ...finaleView(CUT.langit), alt: naikCam(t).tilt * 0.5 - 5.5, fov: 46, az: 86 }), r, pw, ph, w.wide); }
-  if (q.shot === 'game') { gameText(w, t); fb = [0, 6, 2, 74]; }
+  if (q.shot === 'game') fb = [0, 6, 2, 74];
   if (q.shot === 'cetak') { cetakText(w, t); fb = [0, 4, 0, 74]; }
-  s.render(r, pw, ph, t, ({ pages: pagesShot, table: tableShot, game: gameShot, cetak: cetakShot, notes: notesShot, makro: makroShot, naik: naikShot })[q.shot], { samples: q.n, focusBox: fb, exposure: 1.1, bloom: q.shot === 'table' ? 0.10 : 0.04 });
+  s.render(r, pw, ph, t, ({ pages: pagesShot, table: tableShot, game: gameShot, cetak: cetakShot, notes: notesShot, makro: makroShot, naik: naikShot, enam: enamShot })[q.shot], { samples: q.n, focusBox: fb, exposure: 1.1, bloom: q.shot === 'table' ? 0.10 : 0.04 });
 };

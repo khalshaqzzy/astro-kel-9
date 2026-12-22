@@ -6,3 +6,7 @@ __pycache__/
 
 # rekaman mentah (709 MB, ada berkas di atas batas 100 MB GitHub, dan foto HEIC menyimpan lokasi)
 /documentations/
+
+# film: versi lama 4:11 dan master besar tidak masuk git (master ke GitHub Release)
+/film/lama/
+/film/*master.mp4

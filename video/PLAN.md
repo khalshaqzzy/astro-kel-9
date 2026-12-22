@@ -1,7 +1,7 @@
 # Rencana film: Malam Langit Semeru
 
 Video pengumpulan tugas Kelompok 9, proyek bersama AS3106 Astronomi dan Lingkungan × AS3107 Astrowisata.
-Bahasa Indonesia, 2560×1440 (2K), 60 fps, target sekitar 4 menit, batas atas 5 menit.
+Bahasa Indonesia. Bagian 1 sampai 6 adalah rencana versi pertama (4:11, 2K). Bagian 7 adalah rencana versi sekarang (4:56, 1080p60).
 
 ## 1. Analisis bahan
 
@@ -97,3 +97,20 @@ Studi sekitar 1½ menit, kegiatan sekitar 2 menit, penutup sekitar 20 detik.
 - Semua angka dari laporan. Tidak ada jumlah pengunjung atau suara karena tidak ada datanya.
 - Kartu akhir hanya berisi judul, kelompok, dan nama. Tanpa kredit klarifikasi (permintaan pemilik). Sumber dan lisensi dicatat di CREDITS.md.
 - Wajah pengunjung tampil hanya dalam konteks booth, tanpa nama.
+
+## 7. Rencana versi 4:56
+
+Dasar: dua tinjauan versi 4:11 (`docs/2-tinjauan-*.md`, 16/20 dan 16/20), saran untuk tambahan (`docs/3-saran-*.md`), dan permintaan pemilik.
+
+| Permintaan | Yang dibangun | Status |
+|---|---|---|
+| Perbaiki semua temuan | lihat "Perbaikan setelah tinjauan 16/20" di `BEATS.md` | selesai |
+| Sedikit isi lagi dari laporan | nilai naik ke 3,09; aturan tiap zona; pusat galaksi 69°, danau sebagai cermin, hujan meteor | selesai |
+| Lebih banyak rekaman booth | cerita film 5 cm, demo situs, skala Bortle, objek langit, berunding, tepuk tangan, enam foto bergerak | selesai |
+| Penutup lebih berkesan | kolom 11 nama yang tumbuh dari bintang, berputar menjadi satu garis, judul naik dari garis dengan pantulannya | selesai |
+| Caption di gambar | dibuat, lalu dihapus atas permintaan pemilik; `.srt` terpisah tetap ada | selesai |
+| Panjang sampai 5:00 | 4:55,99 | selesai |
+| 1080p60 | dirender 2K lalu dikecilkan | **render final belum dijalankan** |
+
+Tidak dipakai: rasi Semeru atau Skorpius untuk nama (ditolak pemilik), dampak cahaya pada satwa, kalender Tengger, kuota 200 orang
+per hari (terlalu banyak isi), kalimat narasi n4 dari Neon (tepuk tangan berbicara sendiri).

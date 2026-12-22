@@ -19,8 +19,10 @@ vec3 deform(vec2 q,vec2 s,vec4 bend,vec4 rl){ vec3 p=vec3(q.x*s.x,0.,-q.y*s.y);
   float cn=floor(rl.z+.5); vec2 cd=vec2(mod(cn,2.)<.5?1.:-1.,cn<1.5?1.:-1.); float l=clamp((dot(q,cd)-.42)/.58,0.,1.); p.y+=bend.z*l*l*(3.-2.*l);
   p.y+=bend.w*(1.+sin(q.x*3.4+rl.w)*cos(q.y*2.9+rl.w*1.7)+.35*sin(q.x*7.+q.y*5.+rl.w*3.)); return p; }`;
 const SHADE = `
-uniform vec3 uL,uL0,uD,uEye,uKeyC,uSkyC,uBounce; uniform float uGobo,uPassD,uT,uBias; uniform vec2 uGo; uniform mat4 uMK,uMS; uniform highp sampler2DShadow uSK,uSS; uniform vec4 uLampP,uLampN; uniform vec3 uLampC; uniform float uHaze; uniform vec3 uHazeC;
+uniform vec3 uL,uL0,uD,uEye,uKeyC,uSkyC,uBounce; uniform float uGobo,uPassD,uT,uBias; uniform vec2 uGo; uniform mat4 uMK,uMS; uniform highp sampler2DShadow uSK,uSS; uniform vec4 uLampP,uLampN; uniform vec3 uLampC; uniform float uHaze; uniform vec3 uHazeC; uniform vec4 uDof; uniform vec3 uFwd;
 ${NOISE}
+// out of focus, a print is read from a smaller picture, so the sub-renders never show as stacked copies of its lettering
+float soft(vec3 p){ float z=max(dot(p-uEye,uFwd),1.); return max(0.,log2(max(1e-4,uDof.x*abs(z-uDof.y)/uDof.y/(z*uDof.z)*uDof.w))); }
 float sh(highp sampler2DShadow m,mat4 M,vec3 p,float r){ vec4 q=M*vec4(p,1.); vec3 c=q.xyz/q.w*.5+.5; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.||c.z>1.) return 1.; float s=0.; float a=h21(gl_FragCoord.xy)*6.2831; for(int i=0;i<4;i++){ float b=a+float(i)*1.5708; s+=texture(m,vec3(c.xy+vec2(cos(b),sin(b))*r,c.z)); } return s*.25; }
 // light through a tall window with thin bars and a tree outside
 float gobo(vec3 p){ if(uGobo<.001) return 1.; float H=230.; vec2 q=p.xz+uL.xz*(H-p.y)/max(uL.y,.12)-uL0.xz*H/max(uL0.y,.12)-uGo; q=mat2(.94,-.34,.34,.94)*q; vec2 c=q/vec2(74.,112.); vec2 f=abs(fract(c)-.5); float bar=smoothstep(.0,.018,.5-max(f.x*1.,f.y*1.)-.035); vec2 g=abs(c-vec2(0.,0.)); float win=(1.-smoothstep(2.02,2.05,g.x))*(1.-smoothstep(1.51,1.54,g.y));
@@ -57,7 +59,7 @@ export class Studio {
     this.sk = dt(3072);
     this.ss = dt(1536);
     this.none = dt(4);
-    this.u = { uVP: { value: new THREE.Matrix4() }, uClipG: { value: new THREE.Vector4() }, uL: { value: new THREE.Vector3() }, uL0: { value: new THREE.Vector3() }, uD: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uKeyC: { value: new THREE.Color() }, uSkyC: { value: new THREE.Color() }, uBounce: { value: new THREE.Color() }, uGobo: { value: 0 }, uPassD: { value: 0 }, uT: { value: 0 }, uBias: { value: 0.1 }, uGo: { value: new THREE.Vector2() }, uMK: { value: new THREE.Matrix4() }, uMS: { value: new THREE.Matrix4() }, uSK: { value: null }, uSS: { value: null }, uLampP: { value: new THREE.Vector4() }, uLampN: { value: new THREE.Vector4() }, uLampC: { value: new THREE.Color(0, 0, 0) }, uHaze: { value: 0.0004 }, uHazeC: { value: new THREE.Color() } };
+    this.u = { uVP: { value: new THREE.Matrix4() }, uClipG: { value: new THREE.Vector4() }, uL: { value: new THREE.Vector3() }, uL0: { value: new THREE.Vector3() }, uD: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uKeyC: { value: new THREE.Color() }, uSkyC: { value: new THREE.Color() }, uBounce: { value: new THREE.Color() }, uGobo: { value: 0 }, uPassD: { value: 0 }, uT: { value: 0 }, uBias: { value: 0.1 }, uGo: { value: new THREE.Vector2() }, uMK: { value: new THREE.Matrix4() }, uMS: { value: new THREE.Matrix4() }, uSK: { value: null }, uSS: { value: null }, uLampP: { value: new THREE.Vector4() }, uLampN: { value: new THREE.Vector4() }, uLampC: { value: new THREE.Color(0, 0, 0) }, uHaze: { value: 0.0004 }, uHazeC: { value: new THREE.Color() }, uDof: { value: new THREE.Vector4(0, 1, 1, 0) }, uFwd: { value: new THREE.Vector3(0, 0, -1) } };
     this.white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
     this.white.needsUpdate = true;
     this.scene.matrixWorldAutoUpdate = false;
@@ -86,7 +88,7 @@ export class Studio {
       vertexShader: `in vec4 iA,iB,iC; in vec2 iS; in vec4 iU,iK,iR,iM; out vec3 vP; out vec3 vN; out vec2 vT; out vec4 vM; ${VSH}${DEFORM}
         void main(){ vec2 q=position.xy; vec3 a=deform(q,iS,iK,iR); vec3 b=deform(q+vec2(.012,0.),iS,iK,iR); vec3 c=deform(q+vec2(0.,.012),iS,iK,iR); vec3 n=normalize(cross(b-a,c-a)); mat3 R=mat3(iA.x,iB.x,iC.x,iA.y,iB.y,iC.y,iA.z,iB.z,iC.z); vP=R*a+vec3(iA.w,iB.w,iC.w); vN=R*n; vT=mix(iU.xy,iU.zw,q+.5); vM=iM; gl_Position=uVP*vec4(vP,1.); }`,
       fragmentShader: `${H} in vec3 vP,vN; in vec2 vT; in vec4 vM; out vec4 o; uniform sampler2D uTex; uniform vec3 uBack; ${SHADE}
-        void main(){ vec4 t=texture(uTex,vT); float al=${o.alpha ? 't.a*vM.y' : '1.'}; if(uPassD>.5){ ${o.alpha ? 'if(al<.5) discard;' : ''} o=vec4(1.); return; } if(al<.004) discard; vec3 n=normalize(vN); vec3 v=normalize(uEye-vP); bool fr=dot(n,v)>0.; vec3 a=pow(${o.alpha ? 't.rgb/max(t.a,.001)' : 't.rgb'},vec3(2.2)); if(!fr) a=mix(uBack,a,${o.alpha ? '1.' : '.05'}); vec3 e0=a; a*=vM.x; vec3 c=shade(a,n,vP,vM.w,1.); c+=e0*vM.z; c=haze(c,vP); o=vec4(c*al,al); }`,
+        void main(){ vec4 t=texture(uTex,vT,soft(vP)); float al=${o.alpha ? 't.a*vM.y' : '1.'}; if(uPassD>.5){ ${o.alpha ? 'if(al<.5) discard;' : ''} o=vec4(1.); return; } if(al<.004) discard; vec3 n=normalize(vN); vec3 v=normalize(uEye-vP); bool fr=dot(n,v)>0.; vec3 a=pow(${o.alpha ? 't.rgb/max(t.a,.001)' : 't.rgb'},vec3(2.2)); if(!fr) a=mix(uBack,a,${o.alpha ? '1.' : '.05'}); vec3 e0=a; a*=vM.x; vec3 c=shade(a,n,vP,vM.w,1.); c+=e0*vM.z; c=haze(c,vP); o=vec4(c*al,al); }`,
       ...(o.alpha ? { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor } : {}) });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.frustumCulled = false;
@@ -226,6 +228,7 @@ export class Studio {
       V.multiplyMatrices(Sh, c.matrixWorldInverse);
       u.uVP.value.multiplyMatrices(P, V);
       u.uEye.value.set(...view.pos);
+      u.uDof.value.set(view.lens ?? 0, f, (2 * Math.tan((view.fov * Math.PI) / 360)) / ph, 2.6 / Math.sqrt(N)); c.getWorldDirection(u.uFwd.value);
       r.setRenderTarget(this.hdr.main);
       r.setClearColor(u.uHazeC.value, 1);
       r.clear();

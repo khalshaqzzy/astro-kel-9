@@ -6,8 +6,8 @@ type Seg = { dur: number; text: string; words: [string, number, number][] };
 const V = vo as unknown as Record<string, Seg>;
 /** Order of voice segments and booth sound, with the breath before each (seconds). */
 const ORDER: [string, number, number?][] = [
-  ['s01', 1.2], ['s02', 0.75], ['s03', 3.5], ['s04', 0.7], ['s05', 0.7], ['s06', 1.1], ['s07', 1.5], ['s08', 0.8], ['s09', 1.9], ['s10', 0.55], ['s11', 0.6], ['s12', 0.6], ['s13', 0.6],
-  ['s14', 1.0], ['hai', 0.2, 2.95], ['s15', 0.35], ['s16', 0.5], ['tiga', 0.15, 2.7], ['s17', 0.45], ['sky', 0.25, 1.95], ['s18', 1.5], ['s19', 0.8], ['s20', 2.2],
+  ['s01', 1.2], ['s02', 0.75], ['s03', 3.5], ['s04', 0.7], ['s05', 0.7], ['s06', 1.45], ['s07', 1.5], ['s07b', 0.3], ['s08', 0.95], ['s08b', 0.45], ['s08c', 0.55], ['s09', 1.9], ['s10', 0.55], ['s11', 0.8], ['s12', 0.6], ['s13', 0.6],
+  ['s14', 1.0], ['hai', 0.2, 2.95], ['s15', 0.35], ['kisah', 0.15, 4.4], ['s15b', 0.3], ['s15c', 0.4], ['s16', 0.5], ['tiga', 0.15, 2.7], ['s17', 0.45], ['sky', 0.25, 1.95], ['tepuk', 0.1, 3.55], ['s18', 4.07], ['s19', 0.8], ['s20', 2.2],
 ];
 const S: Record<string, number> = {};
 const D: Record<string, number> = {};
@@ -23,7 +23,7 @@ export const wd = (id: string, word: string, n = 0) => {
   if (!hit[n]) throw new Error(`word "${word}" #${n} not in ${id}: ${V[id].words.map((w) => w[0]).join(' ')}`);
   return S[id] + hit[n][1];
 };
-export const END = en('s20') + 8.2;
+export const END = en('s20') + 16.8;
 export const F = (sec: number) => Math.round(sec * FPS);
 export const VO_IDS = Object.keys(V);
 export const voText = (id: string) => V[id].text;

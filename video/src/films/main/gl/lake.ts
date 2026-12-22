@@ -5,11 +5,11 @@ import { bin, dummyCam, Hdr, pass, runPass, tex } from './engine';
 import { BOARDS, type BoardSpec, loadFonts } from './boards';
 import { aim, NOISE, PROJ, sharedUniforms, SKY, skyKit, type SkyState, STAR_FRAG, STAR_VERT, type SU, UNPROJ, type View } from './sky';
 
-export type LakeState = { sky: SkyState; view: View; mist?: number; wind?: number; /** all-sky disc: 0 = full frame, 1 = round image */ disc?: number; reveal?: number; black?: number; /** exposure of the land only */ land?: number; warm?: number; boards?: BoardSpec[]; /** light inside the tents, 0..1 */ lamp?: number };
+export type LakeState = { sky: SkyState; view: View; mist?: number; wind?: number; /** all-sky disc: 0 = full frame, 1 = round image */ disc?: number; reveal?: number; black?: number; /** exposure of the land only */ land?: number; warm?: number; boards?: BoardSpec[]; /** light in the tents 0..1: one value, or the big and the small one apart */ lamp?: number | [number, number]; /** the hikers' red torch 0..1 */ red?: number };
 
 const HSCALE = 1.42; // height exaggeration of the relief
-const LAMPS = `uniform vec4 uLamp[2];
-vec3 lampAt(vec3 wp,vec3 n){ vec3 s=vec3(0.); for(int i=0;i<2;i++){ vec3 q=uLamp[i].xyz-wp; float d2=dot(q,q); s+=uLamp[i].w*mix(vec3(1.,.50,.17),vec3(1.,.74,.36),float(i))*(.30+.70*max(dot(n,q/sqrt(d2+.01)),0.))/(1.+d2*.55); } return s; }`;
+const LAMPS = `uniform vec4 uLamp[2]; uniform vec4 uRed;
+vec3 lampAt(vec3 wp,vec3 n){ vec3 s=vec3(0.); for(int i=0;i<2;i++){ vec3 q=uLamp[i].xyz-wp; float d2=dot(q,q); s+=uLamp[i].w*mix(vec3(1.,.50,.17),vec3(1.,.74,.36),float(i))*(.30+.70*max(dot(n,q/sqrt(d2+.01)),0.))/(1.+d2*.55); } vec3 q=uRed.xyz-wp; float d2=dot(q,q); s+=uRed.w*vec3(1.,.055,.025)*(.35+.65*max(dot(n,q/sqrt(d2+.01)),0.))/(1.+d2*1.5); return s; }`;
 const LIGHT = `${LAMPS}
 vec3 lit(vec3 alb,vec3 n,vec3 wp,float dist){
   vec3 up=skyBase(vec3(.12,.93,-.2)); vec3 ho=skyBase(normalize(vec3(.96,.14,-.25)));
@@ -28,13 +28,15 @@ const CAMP: Camp[] = [
   { pic: 'foto', x: -8.2, z: 3.1, h: 1.72, ar: 0.6, sink: 0.05 },
 ];
 /** where the camera stands behind the camp */
+/** where the red torch lies in the grass (x, z) */
+export const TORCH: [number, number] = [-11.0, 0.42];
 export const CAMP_CAM: [number, number, number] = [-17, 3.3, 0];
-type W = { u: SU & Record<string, THREE.IUniform>; land: THREE.Scene; water: THREE.Scene; mist: THREE.Scene; sky: THREE.Scene; hdr: Hdr; out: THREE.Mesh; grass: THREE.Mesh; camp: THREE.Group; lampAt: THREE.Vector3[]; boards: Slot[]; boardScene: THREE.Scene };
+type W = { u: SU & Record<string, THREE.IUniform>; land: THREE.Scene; water: THREE.Scene; mist: THREE.Scene; sky: THREE.Scene; hdr: Hdr; out: THREE.Mesh; grass: THREE.Mesh; camp: THREE.Group; lampAt: THREE.Vector3[]; torchY: number; tents: Record<string, THREE.IUniform>[]; boards: Slot[]; boardScene: THREE.Scene };
 type Slot = { c: HTMLCanvasElement; t: THREE.CanvasTexture; m: THREE.Mesh; key: string };
 
 export const loadLake = async (): Promise<W> => {
   const [k, ter, tr, tt, gt, ct] = await Promise.all([skyKit(), bin('lake/terrain.bin'), bin('lake/trees.bin'), tex('lake/trees.png'), tex('lake/grass.png'), Promise.all(CAMP.map((c) => tex(`lake/camp-${c.pic}.png`))), loadFonts()]);
-  const u = { ...sharedUniforms(k), uLand: { value: 1 }, uTree: { value: tt }, uGrass: { value: gt }, uRefl: { value: null }, uRes: { value: new THREE.Vector2() }, uMist: { value: 0.5 }, uWind: { value: 1 }, uWarm: { value: 0 }, uLamp: { value: [new THREE.Vector4(0, -50, 0, 0), new THREE.Vector4(0, -50, 0, 0)] }, uLampOn: { value: 0 } } as SU & Record<string, THREE.IUniform>;
+  const u = { ...sharedUniforms(k), uLand: { value: 1 }, uTree: { value: tt }, uGrass: { value: gt }, uRefl: { value: null }, uRes: { value: new THREE.Vector2() }, uMist: { value: 0.5 }, uWind: { value: 1 }, uWarm: { value: 0 }, uLamp: { value: [new THREE.Vector4(0, -50, 0, 0), new THREE.Vector4(0, -50, 0, 0)] }, uLampOn: { value: 0 }, uRed: { value: new THREE.Vector4(0, -50, 0, 0) } } as SU & Record<string, THREE.IUniform>;
   const mat = (vertexShader: string, fragmentShader: string, o: Partial<THREE.ShaderMaterialParameters> = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader, fragmentShader, uniforms: u, side: THREE.DoubleSide, ...o });
   const NR = 380;
   const NA = 1441;
@@ -180,12 +182,14 @@ export const loadLake = async (): Promise<W> => {
   const camp = new THREE.Group();
   camp.add(campGrass);
   const lampPos: THREE.Vector3[] = [];
+  const tents: Record<string, THREE.IUniform>[] = [];
+  const torchY = at(...TORCH) + 0.16;
   CAMP.forEach((c, i) => {
     const y = at(c.x, c.z) - (c.sink ?? 0);
     if (c.tent) lampPos.push(new THREE.Vector3(c.x, y + c.h * 0.42, c.z));
     ct[i].colorSpace = THREE.NoColorSpace;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 8, 8), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, alphaToCoverage: true,
-      uniforms: { ...u, uPic: { value: ct[i] }, uAt: { value: new THREE.Vector3(c.x, y, c.z) }, uSz: { value: new THREE.Vector2(c.h * c.ar, c.h) }, uTent: { value: c.tent ? 1 : 0 }, uTint: { value: new THREE.Vector3(...(c.tint ?? [1, 1, 1])) } },
+      uniforms: { ...u, uPic: { value: ct[i] }, uAt: { value: new THREE.Vector3(c.x, y, c.z) }, uSz: { value: new THREE.Vector2(c.h * c.ar, c.h) }, uTent: { value: c.tent ? 1 : 0 }, uLampOn: { value: 1 }, uTint: { value: new THREE.Vector3(...(c.tint ?? [1, 1, 1])) } },
       vertexShader: `out vec2 vT; out vec3 vP; out vec3 vR; uniform vec3 uAt; uniform vec2 uSz; uniform float uTent,uT; ${PROJ}
         void main(){ vT=vec2(position.x+.5,position.y+.5); vec3 d=uAt-uCam; vec2 r=normalize(vec2(-d.z,d.x)); float br=(1.-uTent)*sin(uT*1.15)*.006; float sw=(1.-uTent)*sin(uT*.42+1.)*.012*vT.y*vT.y;
           vec3 p=uAt+vec3(r.x,0.,r.y)*((vT.x-.5+sw)*uSz.x)+vec3(0.,vT.y*uSz.y*(1.+br*vT.y),0.); vR=vec3(r.x,0.,r.y); vP=p; gl_Position=proj(p); }`,
@@ -196,6 +200,7 @@ export const loadLake = async (): Promise<W> => {
           else { alb=mix(vec3(dot(alb,vec3(.33))),alb,.8)*1.15; c=lit(alb,n,vP,d); }
           o=vec4(c,a); }` }));
     m.frustumCulled = false;
+    if (c.tent) tents.push((m.material as THREE.ShaderMaterial).uniforms);
     camp.add(m);
   });
   land.add(camp);
@@ -220,7 +225,7 @@ export const loadLake = async (): Promise<W> => {
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { ...u, uI: { value: i } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       vertexShader: `in vec2 aV; in float aM; out float vM; out vec2 vV; out vec3 vP; ${PROJ} void main(){ vV=aV; vM=aM; vP=position; gl_Position=proj(position); }`,
       fragmentShader: `${H} in vec2 vV; in float vM; in vec3 vP; out vec4 o; uniform vec3 uCam; uniform float uMist,uT,uI; ${NOISE}${SKY}
-        void main(){ float n=vn(vec2(vV.x*.34+uT*.018*(1.+uI*.2)+uI*13.,vV.y*1.1-uT*.012))*.65+vn(vec2(vV.x*.9+uI*3.-uT*.02,vV.y*1.6))*.35; float n2=vn(vec2(vV.x*1.7-uT*.03,vV.y*2.2+uI*5.)); float top=.25+.75*n; float a=smoothstep(top,top*.15,vV.y)*smoothstep(0.,.04,vV.y+.02); a*=smoothstep(.36,.78,n*.7+n2*.3); a*=uMist*.42*vM;
+        void main(){ float n=vn(vec2(vV.x*.34+uT*.018*(1.+uI*.2)+uI*13.,vV.y*1.1-uT*.012))*.65+vn(vec2(vV.x*.9+uI*3.-uT*.02,vV.y*1.6))*.35; float n2=vn(vec2(vV.x*1.7-uT*.03,vV.y*2.2+uI*5.)); float top=.25+.75*n; float a=smoothstep(top,top*.15,vV.y)*smoothstep(0.,.25,vV.y); a*=smoothstep(.36,.78,n*.7+n2*.3); a*=uMist*.42*vM;
           vec3 vd=normalize(vP-uCam); vec3 c=skyBase(normalize(vec3(vd.x,.10,vd.z)))*1.25; o=vec4(c*a,a); }`, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
     m.frustumCulled = false;
     m.renderOrder = 20 + i;
@@ -248,7 +253,7 @@ export const loadLake = async (): Promise<W> => {
     const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, transparent: true, depthTest: true, depthWrite: false,
       uniforms: { ...u, uTex: { value: t }, uO: { value: new THREE.Vector3() }, uR: { value: new THREE.Vector3() }, uU: { value: new THREE.Vector3() }, uGain: { value: 1 }, uOp: { value: 1 } },
       vertexShader: `out vec2 vT; uniform vec3 uO,uR,uU; ${PROJ} void main(){ vT=position.xy; gl_Position=proj(uCam+uO+uR*(position.x-.5)+uU*(position.y-.5)); }`,
-      fragmentShader: `${H} in vec2 vT; out vec4 o; uniform sampler2D uTex; uniform float uGain,uOp; void main(){ vec4 t=texture(uTex,vT); vec3 c=t.a>.001?t.rgb/t.a:vec3(0.); c=pow(c,vec3(2.2))*uGain; o=vec4(c*t.a,t.a)*uOp; }`,
+      fragmentShader: `${H} in vec2 vT; out vec4 o; uniform sampler2D uTex; uniform float uGain,uOp,uMir; ${NOISE} void main(){ vec4 t=texture(uTex,vT); t=clamp(t+(h21(gl_FragCoord.xy*.731)+h21(gl_FragCoord.yx*.517)-1.)*(1.1/255.)*step(.0025,t.a),0.,1.); vec3 c=t.a>.001?clamp(t.rgb/t.a,0.,1.):vec3(0.); c=pow(c,vec3(2.2))*uGain*(uMir>.5?.55:1.); o=vec4(c*t.a,t.a)*uOp; }`,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }));
     m.frustumCulled = false;
     m.renderOrder = 5 + i;
@@ -264,7 +269,7 @@ export const loadLake = async (): Promise<W> => {
        c+=(h21(gl_FragCoord.xy+fract(uSd)*917.)+h21(gl_FragCoord.yx+fract(uSd)*331.)-1.)*(1.35/255.); c*=1.-uBlack; o=vec4(c*a,a); }`,
     { t: { value: null }, b: { value: null }, uExp: { value: 1 }, uBloom: { value: 0.35 }, uDisc: { value: 0 }, uAspect: { value: 1 }, uSd: { value: 0 }, uReveal: { value: 1 }, uBlack: { value: 0 }, uR: { value: 0.93 }, uShift: { value: new THREE.Vector2() } },
   );
-  return { u, land, water, mist, sky, hdr: new Hdr(), out, grass, camp, lampAt: lampPos, boards, boardScene };
+  return { u, land, water, mist, sky, hdr: new Hdr(), out, grass, camp, lampAt: lampPos, torchY, tents, boards, boardScene };
 };
 
 export type LakeWorld = W;
@@ -275,9 +280,10 @@ export const drawLake = (w: W, s: LakeState, r: THREE.WebGLRenderer, pw: number,
   u.uLand.value = s.land ?? 1;
   u.uMist.value = s.mist ?? 0.5;
   u.uWind.value = s.wind ?? 1;
-  const lamp = s.lamp ?? 1;
-  u.uLampOn.value = lamp;
-  w.lampAt.forEach((p, i) => (u.uLamp.value as THREE.Vector4[])[i].set(p.x, p.y, p.z, lamp * [0.95, 0.6][i]));
+  const lamp = typeof s.lamp === 'object' ? s.lamp : [s.lamp ?? 1, s.lamp ?? 1];
+  w.tents.forEach((q, i) => (q.uLampOn.value = lamp[i]));
+  (u.uRed.value as THREE.Vector4).set(TORCH[0], w.torchY, TORCH[1], (s.red ?? 0) * 1.0);
+  w.lampAt.forEach((p, i) => (u.uLamp.value as THREE.Vector4[])[i].set(p.x, p.y, p.z, lamp[i] * [0.95, 0.6][i]));
   w.boards.forEach((b, i) => {
     const q = s.boards?.[i];
     b.m.visible = !!q && q.op > 0.001;

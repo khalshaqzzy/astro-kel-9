@@ -2,10 +2,11 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { Set3D } from './gl/engine';
-import { CAMP_CAM, drawLake, type LakeState, loadLake } from './gl/lake';
+import { TORCH, CAMP_CAM, drawLake, type LakeState, loadLake } from './gl/lake';
 import { type CityState, drawCity, loadCity } from './gl/city';
 import { drawMap, EXAG, loadMap, mapPoint, type MapState, type MapView, PLACES } from './gl/map';
 import { CITIES, toFrame, type View } from './gl/sky';
+import { horizon, LINKS, scorpius } from './gl/scorpius';
 import { FACE } from './gl/boards';
 import { SCORE_PX, SCORE_T } from './gl/score';
 import { arr, cl, en, FPS, io, leave, lin, mix, move, outX, path, pathLog, st, wd } from './time';
@@ -40,13 +41,16 @@ const tUp = st('s04') - 0.9; // the camera starts to tilt to the zenith
 const tMapIn = wd('s04', 'sebagai') - 0.5;
 const tBack = st('s05') - 0.75;
 const tFlip2 = wd('s05', 'cakrawalanya') + 2.55;
-const tDive = en('s05') + 0.15;
+const tDive = en('s05') + 0.5;
 const tChart = st('s06') - 0.35; // map -> lake
 const tCross = wd('s06', '2035') + 0.35;
 const tScore = st('s07') - 0.75;
 const tZone = st('s08') - 0.55;
-const tGuide = wd('s08', 'pelatihan') - 0.62;
-const tPack = wd('s08', 'paket') - 0.1;
+const tCore = wd('s08', 'cukup') - 0.04; // map -> camp
+const tLook = st('s08b') + 0.05; // the camera looks up from the camp
+const tMirror = wd('s08b', 'memantul') - 0.22; // galactic centre -> the lake as a mirror
+const tGuide = st('s08c') - 0.5; // the mirror -> the constellation, in one move
+const tPack = wd('s08c', 'paket') - 0.1;
 export const tPaper = st('s09') - 0.62; // dawn has turned to paper
 
 const LST0 = 14.55;
@@ -94,9 +98,9 @@ const Lake: React.FC = () => {
   const fall = (o: number) => leave(t, o, 0.75);
   const drop = (o: number) => 17 * fall(o);
   const bd: LakeState['boards'] = [
-    { id: 'title', az: 80, alt: 15.6 - drop(st('s03') - 0.15), wide: 41, px: [1560, 340], op: t > tTitle && t < st('s03') + 0.75 ? 1 : 0, gain: 0.36, p: { t: cl(t - tTitle, 0, 3.2) } },
-    { id: 'line', az: 81.0, alt: 17.0 - drop(q2 - 0.55), wide: 47, px: [1700, 260], op: t > q1 && t < q2 + 0.3 ? 1 : 0, gain: 0.34, p: { t: cl(t - q1, 0, 3), text: 'Layak jadi tujuan astrowisata?' } },
-    { id: 'line', az: 81.0, alt: 17.0, wide: 47, px: [1700, 260], op: t > q2 ? 1 - lin(t, tUp + 0.9, tUp + 1.5) : 0, gain: 0.34, p: { t: cl(t - q2, 0, 3), text: 'Sampai kapan langitnya gelap?' } },
+    { id: 'title', az: 82.4, alt: 17.3 - drop(st('s03') - 0.15), wide: 38.5, px: [1560, 340], op: t > tTitle && t < st('s03') + 0.75 ? 1 : 0, gain: 0.36, p: { t: cl(t - tTitle, 0, 3.2) } },
+    { id: 'line', az: 82.6, alt: 18.4 - drop(q2 - 0.55), wide: 43.5, px: [1700, 260], op: t > q1 && t < q2 + 0.3 ? 1 : 0, gain: 0.34, p: { t: cl(t - q1, 0, 3), text: 'Layak jadi tujuan astrowisata?' } },
+    { id: 'line', az: 82.6, alt: 18.4, wide: 43.5, px: [1700, 260], op: t > q2 ? 1 - lin(t, tUp + 0.9, tUp + 1.5) : 0, gain: 0.34, p: { t: cl(t - q2, 0, 3), text: 'Sampai kapan langitnya gelap?' } },
     { id: 'line', az: 79.5, alt: 13.8 - drop(tTitle - 0.75), wide: 30, px: [1100, 200], op: t > wd('s02', 'ranu') && t < tTitle + 0.05 ? 1 : 0, gain: 0.34, p: { t: cl(t - wd('s02', 'ranu'), 0, 3), text: 'Ranu Kumbolo' } },
   ];
   const s: LakeState = { sky: { lst: lst(t), t, glow: 0.34, mw: 1.0, lim: 6.6, exposure: 2.15 * (1 - 0.35 * wake) }, view: v, mist: 0.35, wind: 0.8, land: 1.9, boards: bd, disc: io(lin(t, tUp + 0.8, tMapIn - 0.5)) };
@@ -104,6 +108,7 @@ const Lake: React.FC = () => {
 };
 
 /* ---------------------------------------------------------------- the disc of sky travels onto the map */
+const LAKE_H = 2.461 * EXAG; // the lake's height on the relief
 const DISC_R = 0.93 * 540; // radius in px of the all-sky image at full size
 const mapView = (t: number): MapView => {
   const kx = [[tMapIn - 0.6, 0], [wd('s04', 'taman') + 0.1, 405], [wd('s04', 'garis') + 1.2, 412], [tBack + 1.4, 0]] as [number, number][];
@@ -117,7 +122,7 @@ const mapView = (t: number): MapView => {
 /** all-sky image as an object: position, scale, flip */
 const disc = (t: number) => {
   const v = mapView(t);
-  const p = mapPoint(v, [0, 0], 0);
+  const p = mapPoint(v, [0, 0], LAKE_H);
   const a = io(lin(t, tMapIn - 0.35, tMapIn + 1.35)); // shrinks onto the map
   const b = io(lin(t, tBack - 0.1, tBack + 1.35)); // grows back
   const c = io(lin(t, tFlip2 - 0.1, tFlip2 + 1.5)); // lands for good
@@ -184,7 +189,7 @@ const MapPart: React.FC = () => {
   const px = Math.max(0.2, Math.min(1, d.scale * 1.15));
   const q = (n: keyof typeof PLACES, h = 0.3) => mapPoint(v, PLACES[n], h * EXAG);
   const rut = q('Ruteng', 0);
-  const rk = mapPoint(v, [0, 0], 2.4 * EXAG * 0.2);
+  const rk = mapPoint(v, [0, 0], LAKE_H);
   const tz = wd('s05', 'langit') - 0.15;
   const sayR = wd('s04', 'ruteng') - 0.55;
   const lineK = io(lin(t, wd('s04', 'taman') - 0.3, wd('s04', 'ruteng') + 0.5));
@@ -200,11 +205,11 @@ const MapPart: React.FC = () => {
         {t < tBack + 0.6 && lineK > 0.01 ? <g opacity={1 - lineO}>
           <polyline points={xs.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} fill="none" stroke={INK.sky} strokeWidth={2.5} strokeDasharray="2 12" strokeLinecap="round" />
           <Marker x={rut.x} y={rut.y} at={sayR + 0.2} out={tBack - 0.3} color={INK.star} />
-          <Tag x={rut.x} y={rut.y} at={sayR + 0.25} out={tBack - 0.3} title="Ruteng, Flores" sub="8,61° LS" dx={-22} dy={70} anchor="start" size={48} />
+          <Tag x={rut.x} y={rut.y} at={sayR + 0.25} out={tBack - 0.3} title="Ruteng, Flores" sub="8,61° LS" dx={40} dy={74} anchor="end" size={48} />
           <Tag x={rk.x} y={rk.y} at={tMapIn + 1.0} out={tBack - 0.3} title="Ranu Kumbolo" sub="8,05° LS" dy={86} size={48} />
           <Tag x={ln(620).x} y={ln(620).y} at={wd('s04', 'garis') - 0.1} out={tBack - 0.3} title="Garis lintang hampir sama" dy={-34} size={42} color={INK.sky} />
         </g> : null}
-        {t > tFlip2 ? CityOrder.map((c) => { const p = q(c); const o: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Malang: [-26, 40, 'end'], Batu: [-26, -14, 'end'], Pasuruan: [0, -78, 'middle'], Probolinggo: [26, -66, 'start'], Lumajang: [34, 10, 'start'] }; return <Tag key={c} x={p.x} y={p.y} at={LIT[c] - 0.05} out={tDive - 0.1} title={c} dx={o[c][0]} dy={o[c][1]} anchor={o[c][2]} size={46} />; }) : null}
+        {t > tFlip2 ? CityOrder.map((c) => { const p = q(c); const o: Record<string, [number, number, 'start' | 'middle' | 'end']> = { Malang: [-26, 40, 'end'], Batu: [-26, -14, 'end'], Pasuruan: [0, -78, 'middle'], Probolinggo: [26, -66, 'start'], Lumajang: [34, 10, 'start'] }; return <Tag key={c} x={p.x} y={p.y} at={LIT[c] - (c === 'Lumajang' ? 0.4 : 0.15)} out={tDive - 0.1} title={c} dx={o[c][0]} dy={o[c][1]} anchor={o[c][2]} size={46} />; }) : null}
         {t > tFlip2 + 0.8 ? <Tag x={rk.x} y={rk.y} at={tFlip2 + 1.25} out={tDive - 0.1} title="Ranu Kumbolo" dy={100} size={42} color={INK.sky} /> : null}
       </svg>
       <div style={{ position: 'absolute', left: d.x - 960, top: d.y - 540, width: 1920, height: 1080, transform: `perspective(2600px) scale(${d.scale}) rotateY(${d.flip}deg)`, opacity: t > tDive - 0.1 ? 1 - lin(t, tDive - 0.1, tDive + 0.35) : 1 }}>
@@ -229,8 +234,7 @@ const MapPart: React.FC = () => {
 const Night: React.FC = () => {
   const t = useT();
   const a = t >= tChart && t < tZone;
-  const b = t >= tGuide && t < tPaper;
-  if (!a && !b) return null;
+  if (!a && !(t >= tGuide && t < tPaper)) return null;
   if (a) {
     const yr = path(t, [[wd('s06', 'cahaya') - 0.1, 2012], [wd('s06', 'tahun') + 0.15, 2025], [wd('s06', 'tren'), 2025.6], [tCross, 2034.57], [tCross + 0.75, 2035.2], [en('s06') + 0.35, 2045]]);
     const B = 108 * Math.pow(1.0492, yr - 2025);
@@ -239,10 +243,11 @@ const Night: React.FC = () => {
     const land = io(lin(t, tChart - 0.6, tChart + 1.9));
     const ho = move(t, SCORE_T.hold - 0.35, SCORE_T.hold + 2.1);
     const up = move(t, SCORE_T.sky - 0.45, SCORE_T.sky + 1.35);
+    const re = io(lin(t, SCORE_T.re, SCORE_T.re + 1.7)); // the whole scale again
     const view: View = {
-      az: path(t, [[tChart, 85.5], [tCross, 87.5], [tScore, 88]]) - 7.4 * ho + 11.2 * up,
-      alt: mix(52, path(t, [[tChart, 12.5], [tScore, 11.4], [tScore + 2.4, 14.6], [SCORE_T.hold, 14.9]]), land) + 5.0 * ho + 0.6 * up,
-      fov: path(t, [[tChart, 50], [tChart + 2, 45], [tScore, 42.5], [tScore + 2.4, 45], [SCORE_T.hold, 44]]) - 12.5 * ho + 1.6 * up, pos: [path(t, [[tChart, 0], [tZone, 5]]), 2.2, 0],
+      az: path(t, [[tChart, 85.5], [tCross, 87.5], [tScore, 88]]) - 7.4 * ho + 11.2 * up - 2.6 * re,
+      alt: mix(52, path(t, [[tChart, 12.5], [tScore, 11.4], [tScore + 2.4, 14.6], [SCORE_T.hold, 14.9]]), land) + 5.0 * ho + 0.6 * up - 1.6 * re,
+      fov: path(t, [[tChart, 50], [tChart + 2, 45], [tScore, 42.5], [tScore + 2.4, 45], [SCORE_T.hold, 44]]) - 12.5 * ho + 1.6 * up + (5.6 - 0.9 * lin(t, SCORE_T.up, tZone + 1)) * re, pos: [path(t, [[tChart, 0], [tZone, 5]]), 2.2, 0],
     };
     const s: LakeState = {
       sky: { lst: lst(t) + 0.1, t, glow, mw: mix(path(t, [[tChart, 1], [wd('s06', 'tren'), 0.95], [tScore, 0.62]]), 0.42, back), lim: mix(6.5 - 1.5 * lin(yr, 2020, 2045), 5.4, back), exposure: mix(2.1 / Math.pow(1 + glow * 0.16, 0.9), 1.85, back) },
@@ -253,63 +258,122 @@ const Night: React.FC = () => {
     return <Set3D id="lake" load={loadLake} draw={drawLake} state={s} />;
   }
   // one evening, one night, one morning
-  const sun = path(t, [[tGuide, -30], [tPack - 0.1, -30], [wd('s08', 'malam', 1) - 0.5, -17], [en('s08') - 0.05, -9.5], [tPaper + 0.1, -3.4]]);
-  const view: View = { az: path(t, [[tGuide, 112], [tPack, 110], [en('s08') + 0.3, 82]]), alt: path(t, [[tGuide, 49], [tPack - 0.1, 47], [en('s08') - 0.4, 7.6], [tPaper + 0.4, 5.6]]), fov: path(t, [[tGuide, 56], [tPack, 54], [en('s08'), 47], [tPaper + 0.4, 45]]), pos: [path(t, [[tGuide, CAMP_CAM[0] - 0.9], [tPaper, CAMP_CAM[0] + 0.1]]), CAMP_CAM[1], 0] };
+  const W2 = (w: string, n = 0) => wd('s08c', w, n);
+  const sun = path(t, [[tGuide, -30], [tPack - 0.1, -30], [W2('malam', 1) - 0.4, -17], [en('s08c') - 0.05, -9.5], [tPaper + 0.1, -3.4]]);
+  const rise = io(lin(t, tGuide, tGuide + 2.1));
+  const m0 = mirrorView(t);
+  const view: View = { az: mix(m0.az, path(t, [[tGuide, 112], [tPack, 110], [en('s08c') + 0.3, 82]]), rise), alt: mix(m0.alt, path(t, [[tGuide, 49], [tPack - 0.1, 47], [en('s08c') - 0.4, 7.6], [tPaper + 0.4, 5.6]]), rise), fov: mix(m0.fov, path(t, [[tGuide, 56], [tPack, 54], [en('s08c'), 47], [tPaper + 0.4, 45]]), rise),
+    pos: t < tGuide + 1.75 ? m0.pos : [path(t, [[tGuide, CAMP_CAM[0] - 0.9], [tPaper, CAMP_CAM[0] + 0.1]]), CAMP_CAM[1], 0] };
   const s: LakeState = {
-    sky: { lst: path(t, [[tGuide, 14.4], [tPack, 14.55], [en('s08') + 0.4, 18.6]]), t, glow: 0.25, mw: 1.0, lim: 6.6, sun, exposure: pathLog(t, [[tGuide, 2.1], [wd('s08', 'malam', 1), 2.0], [en('s08') - 0.05, 1.35], [tPaper - 0.6, 1.0], [tPaper + 0.6, 0.94]]) },
-    view, mist: path(t, [[tPack, 0.3], [en('s08'), 0.95]]), land: mix(1.8, 1, lin(sun, -18, -4)), wind: 0.8, lamp: 1 - io(lin(sun, -15, -5)),
+    sky: { lst: path(t, [[tGuide, 14.4], [tPack, 14.55], [en('s08c') + 0.4, 18.6]]), t, glow: 0.25, mw: 1.0, lim: 6.6, sun, exposure: pathLog(t, [[tGuide, 2.1], [W2('malam', 1), 2.0], [en('s08c') - 0.05, 1.35], [tPaper - 0.6, 1.0], [tPaper + 0.6, 0.94]]) },
+    view, mist: path(t, [[tPack, 0.3], [en('s08c'), 0.95]]), land: mix(1.8, 1, lin(sun, -18, -4)), wind: mix(0.12, 0.8, rise), lamp: 0, red: 1 - io(lin(sun, -14, -6)),
   };
   // the guide's line: Scorpius drawn over its real stars
-  const SCO: [number, number][] = [[241.36, -19.8], [240.08, -22.62], [239.71, -26.11], [245.3, -25.59], [247.35, -26.43], [248.97, -28.22], [252.54, -34.29], [252.97, -38.05], [253.65, -42.36], [258.04, -43.24], [264.33, -43.0], [266.9, -40.13], [265.62, -39.03], [263.4, -37.1]];
-  const LINKS = [[0, 1], [1, 2], [1, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13]];
-  const L = s.sky.lst;
-  const pt = (ra: number, de: number) => { const la = -0.140435; const H = ((L * 15 - ra) * Math.PI) / 180; const d = (de * Math.PI) / 180; const al = Math.asin(Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(H)); const A = Math.atan2(-Math.sin(H) * Math.cos(d), Math.sin(d) * Math.cos(la) - Math.cos(d) * Math.sin(la) * Math.cos(H)); const q = toFrame(view, (A * 180) / Math.PI, (al * 180) / Math.PI); return q ? { x: q.x * 1920, y: q.y * 1080 } : { x: -999, y: -999 }; };
-  const P = SCO.map(([r, d]) => pt(r, d));
-  const gone = io(lin(t, wd('s08', 'paket') - 0.1, wd('s08', 'paket') + 0.7));
-  const day = [{ x: 'Hari pertama', a: wd('s08', '2') - 0.15 }, { x: 'Malam', a: wd('s08', 'malam') - 0.35 }];
-  void day;
+  const P = scorpius(view, s.sky.lst);
+  const gone = io(lin(t, W2('paket') - 0.1, W2('paket') + 0.7));
+  const g0 = W2('mengajak') - 0.05;
   return (
     <AbsoluteFill>
       <Set3D id="lake" load={loadLake} draw={drawLake} state={s} />
+      <Torch view={view} k={s.red ?? 0} />
       <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', width: 1920, height: 1080 }} opacity={1 - gone}>
-        {LINKS.map(([i, j], n) => { const k = io(lin(t, wd('s08', 'pelatihan') - 0.35 + n * 0.085, wd('s08', 'pelatihan') + 0.15 + n * 0.085)); return k > 0 ? <line key={n} x1={P[i].x} y1={P[i].y} x2={mix(P[i].x, P[j].x, k)} y2={mix(P[i].y, P[j].y, k)} stroke={INK.star} strokeWidth={2.4} strokeLinecap="round" opacity={0.85} /> : null; })}
-        {P.map((p, i) => { const k = arr(t, wd('s08', 'pelatihan') - 0.4 + i * 0.08, 0.7); return <circle key={i} cx={p.x} cy={p.y} r={(i === 4 ? 9 : 5.5) * k} fill={i === 4 ? '#ffc79b' : INK.star} />; })}
-        <Tag x={P[4].x} y={P[4].y} at={wd('s08', 'pelatihan') + 0.3} out={wd('s08', 'paket') - 0.3} title="Skorpius" dx={44} dy={-6} anchor="start" size={44} />
+        {LINKS.map(([i, j], n) => { const k = io(lin(t, g0 + n * 0.085, g0 + 0.5 + n * 0.085)); return k > 0 ? <line key={n} x1={P[i].x} y1={P[i].y} x2={mix(P[i].x, P[j].x, k)} y2={mix(P[i].y, P[j].y, k)} stroke={INK.star} strokeWidth={2.4} strokeLinecap="round" opacity={0.85} /> : null; })}
+        {P.map((p, i) => { const k = arr(t, g0 - 0.05 + i * 0.08, 0.7); return <circle key={i} cx={p.x} cy={p.y} r={(i === 4 ? 9 : 5.5) * k} fill={i === 4 ? '#ffc79b' : INK.star} />; })}
+        <Tag x={P[4].x} y={P[4].y} at={W2('membaca') + 0.1} out={W2('paket') - 0.2} title="Skorpius" dx={44} dy={-6} anchor="start" size={48} />
       </svg>
-      <div style={{ position: 'absolute', left: 150, top: 850 }}><Line text="Pelatihan pemandu lokal" at={wd('s08', 'pelatihan') - 0.1} out={wd('s08', 'paket') - 0.25} size={58} /></div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
-        <Line text="Malam Langit Semeru" at={wd('s08', 'malam', 1) - 0.3} out={en('s08') + 0.12} size={128} track={-0.018} step={0.12} />
-        <Line text="Dua hari satu malam" at={wd('s08', '2') - 0.1} out={en('s08') + 0.08} size={44} weight={450} />
-      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 196, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textShadow: '0 1px 18px rgba(4,11,16,.45)' }}><Line text="Malam Langit Semeru" at={W2('malam', 1) - 0.25} out={en('s08c') + 0.25} size={120} track={-0.018} step={0.12} /><Line text="Dua hari satu malam" at={W2('2') - 0.1} out={en('s08c') + 0.2} size={56} weight={460} /></div>
+    </AbsoluteFill>
+  );
+};
+/** the lens of the red torch in the grass */
+const Torch: React.FC<{ view: View; k: number }> = ({ view, k }) => {
+  if (k < 0.01) return null;
+  const [px, py, pz] = view.pos as [number, number, number]; const dx = TORCH[0] - px; const dz = TORCH[1] - pz;
+  const q = toFrame(view, (Math.atan2(dx, -dz) * 180) / Math.PI, (Math.atan2(0.52 - py, Math.hypot(dx, dz)) * 180) / Math.PI);
+  return q ? <div style={{ position: 'absolute', left: q.x * 1920 - 90, top: q.y * 1080 - 90, width: 180, height: 180, mixBlendMode: 'screen', opacity: k, background: 'radial-gradient(circle, #ffd9cc 0, #ff5a3c 4px, rgba(255,54,30,.55) 9px, rgba(255,40,20,.16) 30px, rgba(255,40,20,0) 88px)' }} /> : null;
+};
+
+/* ---------------------------------------------------------------- the camp without lamps, the galactic centre, the lake as a mirror */
+const GC: [number, number] = [266.42, -29.0]; // galactic centre
+const mirrorView = (t: number): View => ({ az: path(t, [[tMirror, 83.4], [tGuide + 1.5, 81.6]]), alt: path(t, [[tMirror, 0.2], [tGuide + 1.5, 1.5]]), fov: path(t, [[tMirror, 50], [tGuide + 1.5, 47]]), pos: [path(t, [[tMirror, 1], [tGuide + 2, 9]]), 1.7, 0] });
+/** short trails out of one radiant low in the east: seconds, from az/alt to az/alt */
+const METEOR: [number, [number, number], [number, number], number][] = [[-0.05, [79.5, 12.2], [71.4, 21.2], 1], [0.62, [87.6, 13.4], [94.6, 21.4], 0.75], [1.16, [82.6, 14.2], [81.6, 23.6], 0.9]];
+const Dark: React.FC = () => {
+  const t = useT();
+  if (t < tCore || t >= tGuide) return null;
+  if (t < tMirror) {
+    // the core zone: lamps out, a red torch is enough; then the sky turns until the galactic centre stands highest
+    const turn = io(lin(t, tLook + 0.3, wd('s08b', 'derajat') + 0.35));
+    const ls = mix(14.72, 17.7, turn); const [ga, gh] = horizon(...GC, ls);
+    const look = io(lin(t, tLook, tLook + 2.9));
+    const view: View = { az: mix(path(t, [[tCore, 82.5], [tLook + 1, 82]]), 166, look), alt: mix(path(t, [[tCore, 6.2], [tLook + 1, 7]]), 41, look), fov: mix(path(t, [[tCore, 49], [tLook + 1, 46]]), 82, look), pos: [CAMP_CAM[0] + path(t, [[tCore, 0], [tMirror, 1.4]]), CAMP_CAM[1], 0] };
+    const off = (a: number) => 1 - pathLog(t, [[a, 0.001], [a + 0.1, 0.8], [a + 0.5, 1]]);
+    const red = arr(t, wd('s08', 'senter') + 0.06, 0.8);
+    const s: LakeState = { sky: { lst: ls, t, glow: mix(0.3, 0.14, look), mw: 1.08, lim: 6.8, exposure: mix(1.95, 2.25, look) }, view, mist: 0.3, wind: 0.5, land: 1.75, lamp: [off(tCore + 0.30), off(tCore + 0.14)], red };
+    const k = arr(t, tLook + 1.35, 1.2) * (1 - leave(t, tMirror - 0.22, 0.22));
+    const arc = Array.from({ length: 48 }, (_, i) => toFrame(view, ga, 6 + (gh - 6 - 5.2) * (i / 47) * k)).filter(Boolean) as { x: number; y: number }[];
+    const c = toFrame(view, ga, gh);
+    return (
+      <AbsoluteFill>
+        <Set3D id="lake" load={loadLake} draw={drawLake} state={s} />
+        <Torch view={view} k={red} />
+        {k > 0.01 && c ? <>
+          <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', width: 1920, height: 1080 }}>
+            {arc.slice(1).map((p, i) => <line key={i} x1={arc[i].x * 1920} y1={arc[i].y * 1080} x2={p.x * 1920} y2={p.y * 1080} stroke={INK.star} strokeWidth={3} opacity={0.92 * io(lin(i, 0, 26))} />)}
+            <circle cx={c.x * 1920} cy={c.y * 1080} r={mix(90, 46, k)} fill="none" stroke={INK.star} strokeWidth={3} opacity={k} />
+          </svg>
+          <div style={{ position: 'absolute', left: c.x * 1920 + 78, top: c.y * 1080 - 78, ...face(132, 480, -0.02), color: '#f7fbf7', opacity: cl(k * 1.4), textShadow: '0 0 34px rgba(4,11,16,.75), 0 0 8px rgba(4,11,16,.5)', fontVariantNumeric: 'tabular-nums' }}>{Math.min(69, Math.round(gh))}°</div>
+        </> : null}
+      </AbsoluteFill>
+    );
+  }
+  const view = mirrorView(t);
+  const s: LakeState = { sky: { lst: 14.4, t, glow: 0.2, mw: 1.12, lim: 6.9, exposure: 2.2 }, view, mist: 0.22, wind: 0.12, land: 1.7 };
+  const m0 = wd('s08b', 'hujan');
+  return (
+    <AbsoluteFill>
+      <Set3D id="lake" load={loadLake} draw={drawLake} state={s} />
+      <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', width: 1920, height: 1080 }}>
+        {METEOR.map(([d, a, b, w], i) => [1, -1].map((up) => {
+          const u = (t - m0 - d) / 0.55; if (u <= 0 || u >= 1.9) return null;
+          const h = outX(cl(u) * 0.9); const q = io(cl(u - 0.35) / 1.1); const fade = 1 - io(lin(u, 0.7, 1.9));
+          const p0 = toFrame(view, mix(a[0], b[0], q), mix(a[1], b[1], q) * up); const p1 = toFrame(view, mix(a[0], b[0], h), mix(a[1], b[1], h) * up); if (!p0 || !p1) return null;
+          const [x0, y0, x1, y1] = [p0.x * 1920, p0.y * 1080, p1.x * 1920, p1.y * 1080]; const L = Math.hypot(x1 - x0, y1 - y0); if (L < 2) return null; const id = `me${i}${up > 0 ? 'a' : 'b'}`;
+          const nx = (-(y1 - y0) / L) * 4.4 * w; const ny = ((x1 - x0) / L) * 4.4 * w; const k = (up > 0 ? 1 : 0.5) * fade * w;
+          return (<g key={id} opacity={k} style={up < 0 ? { filter: 'blur(1.6px)' } : undefined}><linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x0} y1={y0} x2={x1} y2={y1}><stop offset="0" stopColor="#bfe3f2" stopOpacity={0} /><stop offset="0.7" stopColor="#e2f3fa" stopOpacity={0.62} /><stop offset="1" stopColor="#fff" stopOpacity={1} /></linearGradient>
+            <path d={`M${x0} ${y0}L${x1 + nx} ${y1 + ny}Q${x1 + ((x1 - x0) / L) * 7 * w} ${y1 + ((y1 - y0) / L) * 7 * w} ${x1 - nx} ${y1 - ny}Z`} fill={`url(#${id})`} /></g>);
+        }))}
+      </svg>
     </AbsoluteFill>
   );
 };
 
+/** the path from Ranupani down to the lake, km from the lake: small lamps stand along it */
+const TRAIL: [number, number][] = [[2.5, -3.66], [2.02, -3.42], [1.52, -3.2], [1.06, -2.88], [0.72, -2.46], [0.36, -2.06], [0.02, -1.66], [-0.14, -1.2], [-0.02, -0.76]];
 const Zones: React.FC = () => {
   const t = useT();
-  if (t < tZone || t >= tGuide) return null;
-  const zi = wd('s08', 'inti') - 0.15;
-  const zp = wd('s08', 'penyangga') - 0.15;
+  if (t < tZone || t >= tCore) return null;
   const zl = wd('s08', 'luar') - 0.15;
-  const v: MapView = { x: 0, z: path(t, [[tZone, 1.5], [zl + 1, -1]]), dist: pathLog(t, [[tZone - 0.8, 50], [zi, 46], [zp + 0.1, 70], [zl + 0.5, 178], [tGuide + 0.4, 192]]), tilt: path(t, [[tZone, 34], [zl + 0.4, 25]]), rot: path(t, [[tZone, -14], [tGuide, 6]]), fov: 34 };
-  const k = [arr(t, zi, 1.1), arr(t, zp, 1.1), arr(t, zl, 1.2)];
-  const m: MapState = { t, view: v, lights: 1, exposure: 1.95, rings: [[1.35 * k[0] + 0.02, k[0]], [7 * k[1] + 0.02, k[1]], [48 * k[2] + 0.02, k[2] * 0.85]], ringFill: 1, shield: io(lin(t, zl + 0.05, zl + 1.0)) };
-  const lab = (r: number, ang: number) => mapPoint(v, [Math.sin(ang) * r, -Math.cos(ang) * r], 2.0);
-  const p0 = lab(1.35 * k[0], 5.55);
-  const p1 = lab(7, 1.75);
-  const p2 = lab(48, 2.35);
-  const o = tGuide - 0.32;
+  const zp = wd('s08', 'penyangga') - 0.15;
+  const zi = wd('s08', 'inti') - 0.42;
+  const v: MapView = { x: path(t, [[tZone, 0], [zp + 1, 0.9], [zi, 0.5], [tCore, -0.05]]), z: path(t, [[tZone, -4], [zp + 1, -1.5], [zi, -1.1], [tCore, 0]]), dist: pathLog(t, [[tZone - 0.8, 232], [zl, 200], [zp - 0.35, 176], [zp + 1.0, 25.5], [zi - 0.2, 22], [tCore + 0.3, 11.5]]), tilt: path(t, [[tZone, 22], [zp - 0.3, 26], [zp + 1.2, 33], [tCore, 26]]), rot: path(t, [[tZone, 7], [tCore + 0.3, -13]]), fov: 34 };
+  const w0 = wd('s08', 'tiga') - 0.2;
+  const k = [arr(t, w0 + 0.42, 1.1), arr(t, w0 + 0.22, 1.1), arr(t, w0, 1.3)]; // all three at "tiga zona", then one after the other
+  const say = [io(lin(t, zi - 0.1, zi + 0.5)), io(lin(t, zp - 0.3, zp + 0.4)) * (1 - 0.7 * io(lin(t, zi - 0.1, zi + 0.5))), io(lin(t, zl - 0.2, zl + 0.5)) * (1 - io(lin(t, zp - 0.2, zp + 0.5)))];
+  const shut = io(lin(t, wd('s08', 'menata') + 0.05, wd('s08', 'jalannya') + 0.75)); // the towns' lamps get their hoods
+  const hood = io(lin(t, wd('s08', 'lampunya') + 0.25, wd('s08', 'tertutup') + 0.55)); // and so do the ones along the path
+  const m: MapState = { t, view: v, lights: 1, exposure: mix(1.95, 1.55, io(lin(t, zp, zp + 1.2))), rings: [[1.35 * k[0] + 0.02, k[0] * (0.55 + 0.45 * say[0])], [7 * k[1] + 0.02, k[1] * (0.5 + 0.5 * say[1])], [48 * k[2] + 0.02, k[2] * (0.45 + 0.5 * say[2])]], ringFill: 1, shield: shut, ex: mix(1, 0.34, io(lin(t, zp - 0.5, zp + 0.9))), hot: [0.62, 0.5, 0.55, 0.55, 0.5].map((x) => x * (1 - shut) * arr(t, tZone, 0.4)),
+    pools: TRAIL.map(([x, z], i) => { const on = arr(t, zp + 0.35 + i * 0.07, 0.7); return [x, z, mix(0.50, 0.24, hood), on * mix(1.0, 0.95, hood)] as [number, number, number, number]; }) };
+  const lab = (r: number, ang: number, h = 2.0) => mapPoint(v, [Math.sin(ang) * r, -Math.cos(ang) * r], h);
+  const p0 = lab(1.35 * k[0], 4.9, 1.6); const p1 = lab(7, 1.9, 1.1); const p2 = lab(48, 2.12);
   return (
     <AbsoluteFill>
       <Set3D id="map" load={loadMap} draw={drawMap} state={m} />
       <svg viewBox="0 0 1920 1080" style={{ position: 'absolute', width: 1920, height: 1080 }}>
-        <Lead x={p0.x} y={p0.y} dx={-92} dy={-118} at={zi} out={o} color="#bfe6f4" />
-        <Tag x={p0.x} y={p0.y} at={zi} out={o} title="Zona inti" sub="danau dan kemah" dx={-108} dy={-126} anchor="end" size={46} color="#bfe6f4" />
-        <Tag x={p1.x} y={p1.y} at={zp} out={o} title="Zona penyangga" sub="jalur pendakian" dx={26} dy={2} anchor="start" size={46} color="#d5e8b0" />
-        <Tag x={p2.x} y={p2.y} at={zl} out={o} title="Zona luar" sub="kota di sekitarnya" dx={30} dy={0} anchor="start" size={46} color="#ffd3a4" />
+        <Tag x={p2.x} y={p2.y} at={zl} out={zp - 0.35} title="Zona luar" dx={34} dy={10} anchor="start" size={64} color="#ffd3a4" />
+        <Tag x={p1.x} y={p1.y} at={zp + 0.1} out={zi - 0.25} title="Zona penyangga" dx={56} dy={16} anchor="start" size={64} color="#d5e8b0" />
+        <Tag x={p0.x} y={p0.y} at={zi} out={tCore + 1} title="Zona inti" dx={-34} dy={16} anchor="end" size={64} color="#bfe6f4" />
       </svg>
-      <div style={{ position: 'absolute', left: -200, top: 640, width: 1300, height: 640, background: 'radial-gradient(closest-side, rgba(6,16,23,.86), rgba(6,16,23,.62) 45%, rgba(6,16,23,0))', opacity: arr(t, wd('s08', 'tiga') - 0.2, 1.2) * (1 - io(lin(t, o, o + 0.6))) }} />
-      <div style={{ position: 'absolute', left: 130, top: 830 }}><Line text="Tiga zona" at={wd('s08', 'tiga') - 0.1} out={o} size={64} /><Line text="penataan cahaya" at={wd('s08', 'penataan') - 0.1} out={o} size={64} /></div>
     </AbsoluteFill>
   );
 };
@@ -321,6 +385,7 @@ export const NightPart: React.FC = () => (
     <MapPart />
     <Night />
     <Zones />
+    <Dark />
   </AbsoluteFill>
 );
-export const NIGHT_T = { tCut, tTitle, tUp, tMapIn, tBack, tFlip2, tDive, tChart, tCross, tScore, tZone, tGuide, tPack, tPaper };
+export const NIGHT_T = { tCore, tLook, tMirror, tCut, tTitle, tUp, tMapIn, tBack, tFlip2, tDive, tChart, tCross, tScore, tZone, tGuide, tPack, tPaper };
