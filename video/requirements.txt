@@ -1,0 +1,9 @@
+mapbox-vector-tile==2.3.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+OpenEXR==3.5.5
+pillow==13.0.0
+protobuf==7.37.1
+pyclipper==1.4.0
+scipy==1.18.1
+shapely==2.2.0

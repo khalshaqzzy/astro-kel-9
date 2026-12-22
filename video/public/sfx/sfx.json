@@ -1,0 +1,152 @@
+{
+  "mixkit-2384": {
+    "src": "sfx/mixkit-2384.wav",
+    "leadMs": 8,
+    "align": "onset",
+    "durS": 0.348,
+    "title": "Paper quick slice",
+    "role": "paper",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/paper/"
+  },
+  "kenney-rpg-cloth4": {
+    "src": "sfx/kenney-rpg-cloth4.ogg",
+    "leadMs": 31,
+    "align": "onset",
+    "durS": 0.3843,
+    "title": "RPG Audio: cloth4",
+    "role": "paper",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "kenney-rpg-cloth3": {
+    "src": "sfx/kenney-rpg-cloth3.ogg",
+    "leadMs": 51,
+    "align": "onset",
+    "durS": 0.4766,
+    "title": "RPG Audio: cloth3",
+    "role": "paper",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "kenney-rpg-cloth1": {
+    "src": "sfx/kenney-rpg-cloth1.ogg",
+    "leadMs": 131,
+    "align": "peak",
+    "durS": 0.661,
+    "title": "RPG Audio: cloth1",
+    "role": "whoosh.short",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "mixkit-1530": {
+    "src": "sfx/mixkit-1530.wav",
+    "leadMs": 280,
+    "align": "onset",
+    "durS": 1.094,
+    "title": "Paper slide",
+    "role": "paper",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/paper/"
+  },
+  "kenney-rpg-bookflip3": {
+    "src": "sfx/kenney-rpg-bookflip3.ogg",
+    "leadMs": 3,
+    "align": "onset",
+    "durS": 0.2306,
+    "title": "RPG Audio: bookflip3",
+    "role": "paper",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "kenney-rpg-bookflip2": {
+    "src": "sfx/kenney-rpg-bookflip2.ogg",
+    "leadMs": 37,
+    "align": "onset",
+    "durS": 0.4304,
+    "title": "RPG Audio: bookflip2",
+    "role": "paper",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "kenney-rpg-bookopen": {
+    "src": "sfx/kenney-rpg-bookopen.ogg",
+    "leadMs": 18,
+    "align": "onset",
+    "durS": 0.1511,
+    "title": "RPG Audio: bookopen",
+    "role": "paper",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/50-rpg-sound-effects"
+  },
+  "mixkit-1433": {
+    "src": "sfx/mixkit-1433.wav",
+    "leadMs": 2,
+    "align": "onset",
+    "durS": 1.419,
+    "title": "Camera lens shutter",
+    "role": "shutter",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/camera/"
+  },
+  "mixkit-1133": {
+    "src": "sfx/mixkit-1133.wav",
+    "leadMs": 41,
+    "align": "onset",
+    "durS": 0.351,
+    "title": "Camera shutter click",
+    "role": "shutter",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/camera/"
+  },
+  "kenney-interface-click_001": {
+    "src": "sfx/kenney-interface-click_001.ogg",
+    "leadMs": 0,
+    "align": "onset",
+    "durS": 0.1,
+    "title": "Interface Sounds: click 001",
+    "role": "click.soft",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/interface-sounds"
+  },
+  "kenney-interface-switch_001": {
+    "src": "sfx/kenney-interface-switch_001.ogg",
+    "leadMs": 0,
+    "align": "onset",
+    "durS": 0.6148,
+    "title": "Interface Sounds: switch 001",
+    "role": "click.soft",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/interface-sounds"
+  },
+  "kenney-interface-tick_001": {
+    "src": "sfx/kenney-interface-tick_001.ogg",
+    "leadMs": 0,
+    "align": "onset",
+    "durS": 0.045,
+    "title": "Interface Sounds: tick 001",
+    "role": "tick",
+    "licence": "kenney-cc0",
+    "page": "https://opengameart.org/content/interface-sounds"
+  },
+  "mixkit-2182": {
+    "src": "sfx/mixkit-2182.wav",
+    "leadMs": 30,
+    "align": "onset",
+    "durS": 0.417,
+    "title": "Wood hard hit",
+    "role": "impact",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/hit/"
+  },
+  "mixkit-2070": {
+    "src": "sfx/mixkit-2070.wav",
+    "leadMs": 1,
+    "align": "onset",
+    "durS": 1.017,
+    "title": "Light impact on the ground",
+    "role": "impact",
+    "licence": "mixkit-sfx",
+    "page": "https://mixkit.co/free-sound-effects/impact/?page=2"
+  }
+}

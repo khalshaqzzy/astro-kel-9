@@ -1,0 +1,1639 @@
+LAPORAN PROYEK STUDI POTENSI DAN PERENCANAAN
+          ASTROWISATA RANU KUMBOLO
+
+
+
+                        Disusun oleh:
+                       KELOMPOK 09
+            Putu Agustya Dharma​​          10324033
+            Mohamad Dimas Raditya​         10523005
+            Novri Yani Safitri​        ​   11423035
+            Syifa Alya Putri​      ​       13623047
+            Deswita Amanda Putri​          15424037
+            Nurul Na’im Natifah​ ​         18223106
+            Marsya Gadi Priyatna​​         10324048
+            Rajendra Aryasuta​     ​       10323025
+            Irene Wardhani Ichsan​         12923019
+            M Khalfani Shaquille I.​       18223104
+
+
+
+
+             PROGRAM STUDI ASTRONOMI
+  FAKULTAS MATEMATIKA DAN ILMU PENGETAHUAN ALAM
+           INSTITUT TEKNOLOGI BANDUNG
+                                2026
+                                    BAB I​
+                              PENDAHULUAN
+
+
+1.1 ​    Latar Belakang
+
+         Langit malam yang gelap merupakan sumber daya alam sekaligus warisan
+budaya yang kian langka. Atlas global kecerahan langit buatan menunjukkan bahwa
+lebih dari 80% penduduk dunia hidup di bawah langit yang tercemar cahaya dan Bima
+Sakti tidak lagi tampak bagi lebih dari sepertiga umat manusia (Falchi et al., 2016).
+Laju degradasinya pun cepat: luas permukaan Bumi yang diterangi cahaya buatan
+bertambah sekitar 2,2% per tahun pada periode 2012–2016 (Kyba et al., 2017),
+sedangkan analisis lebih dari 51.000 pengamatan warga dalam proyek Globe at Night
+mengindikasikan kenaikan kecerahan langit sebesar 7–10% per tahun pada rentang
+2011–2022 (Kyba et al., 2023). Selain menghambat pengamatan astronomi, cahaya
+buatan pada malam hari (artificial light at night/ALAN) mengganggu siklus
+terang–gelap alami yang menjadi acuan ritme biologis organisme sehingga dipandang
+sebagai ancaman bagi keanekaragaman hayati (Hölker et al., 2010; Gaston et al.,
+2012).
+
+         Indonesia menghadapi persoalan serupa. Observatorium Bosscha di Lembang,
+yang memiliki teleskop modern pertama di Indonesia, mengalami penurunan kualitas
+langit seiring pertumbuhan Bandung dan Lembang. Pengukuran Sky Quality Meter
+selama 2011–2018 menghasilkan kecerahan langit rata-rata pada malam tanpa Bulan
+sekitar 19,0–19,7 mag/arcsec² dan menunjukkan kontribusi kuat sumber cahaya tak
+terlindung dari kota-kota di sekitarnya (Herdiwijaya et al., 2020). Pemetaan kecerahan
+langit Bandung Raya berbasis pengukuran lapangan dan citra satelit VIIRS-DNB juga
+telah dilakukan sebagai langkah awal mitigasi polusi cahaya sekaligus untuk menilai
+prospek astrowisata di kawasan tersebut (Priyatikanto et al., 2019).
+
+         Di sisi lain, langit gelap justru merupakan modal utama astrowisata, yaitu
+kegiatan wisata yang memanfaatkan langit malam yang terjaga untuk rekreasi dan
+perolehan pengetahuan terkait astronomi (Fayos-Solá et al., 2014). Studi di Bryce
+Canyon National Park menunjukkan bahwa program astronomi berbasis langit gelap
+dapat menjadi segmen pariwisata berkelanjutan yang menarik pengunjung (Collison
+& Poe, 2013), sementara studi di kawasan Karoo, Afrika Selatan, memosisikan
+astrowisata sebagai wahana pembangunan perdesaan berkelanjutan (Jacobs et al.,
+2020). Namun, wisatawan astrowisata menuntut muatan pengetahuan dan kualitas
+layanan yang tinggi sehingga destinasinya memerlukan kebijakan dan tata kelola yang
+matang (Fayos-Solá et al., 2014). Tanpa perlindungan langit malam yang terencana,
+potensi astrowisata suatu kawasan dapat hilang sebelum sempat berkembang
+(Kunjaya et al., 2026).
+
+       Oleh karena itu, diperlukan pendekatan lintas disiplin yang memadukan
+analisis kuantitatif polusi cahaya dengan evaluasi produk dan kesiapan destinasi
+wisata. Proyek kolaborasi mata kuliah AS3106 Astronomi dan Lingkungan dan
+AS3107 Astrowisata ini menjawab kebutuhan tersebut melalui penyusunan Studi
+Kelayakan Destinasi Astrowisata di Indonesia.
+
+
+1.2​   Rumusan Masalah
+
+Berikut merupakan rumusan masalah dari studi kelayakan destinasi astrowisata.
+
+    1.​ Bagaimana kualitas langit malam dan sebaran sumber polusi cahaya di
+       kawasan studi berdasarkan parameter ilmiah?
+    2.​ Bagaimana dampak ALAN terhadap kualitas langit dan ekosistem nokturnal di
+       kawasan studi?
+    3.​ Bagaimana    potensi daya    tarik astronomi,     aksesibilitas, infrastruktur
+       pendukung, keamanan, pasar, dan kesiapan masyarakat lokal untuk
+       mendukung astrowisata?
+    4.​ Bagaimana tingkat kelayakan kawasan sebagai destinasi astrowisata apabila
+       parameter teknis lingkungan dan operasional pariwisata dipadukan, serta
+       strategi mitigasi polusi cahaya apa yang sesuai?
+
+
+1.3​   Tujuan Kegiatan
+
+Berikut merupakan tujuan dari studi kelayakan destinasi astrowisata.
+
+    1.​ Mengevaluasi kualitas langit malam dan mengidentifikasi sumber polusi
+       cahaya di kawasan studi beserta dampaknya terhadap ekosistem nokturnal.
+    2.​ Menilai potensi dan kesiapan kawasan sebagai destinasi astrowisata,
+       mencakup daya tarik, aksesibilitas, infrastruktur, keamanan, pasar sasaran, dan
+       kesiapan masyarakat.
+    3.​ Menyusun matriks kelayakan yang memadukan dark-sky metric dan parameter
+       operasional pariwisata.
+    4.​ Merumuskan rekomendasi mitigasi polusi cahaya, termasuk usulan zonasi
+       pelindung dan panduan pencahayaan ramah langit gelap.
+
+
+1.4​   Manfaat Kegiatan
+
+Berikut merupakan manfaat dari kegiatan studi kelayakan destinasi astrowisata.
+
+    1.​ Memberikan pengalaman menerapkan teori kedua mata kuliah pada persoalan
+       lingkungan dan pariwisata yang nyata bagi mahasiswa
+    2.​ Menyediakan dasar berbasis data untuk pengembangan produk astrowisata dan
+       kebijakan pencahayaan luar ruang bagi pengelola kawasan dan pemerintah
+       daerah.
+    3.​ Membuka peluang ekonomi baru serta meningkatkan kesadaran akan
+       pentingnya langit malam yang gelap bagi masyarakat lokal.
+
+
+1.5​   Ruang Lingkup dan Batasan Studi
+
+Berikut merupakan ruang lingkup dan batasan studi kelayakan destinasi astrowisata.
+
+    1.​ Lokasi studi difokuskan pada kandidat kawasan wisata alam di Indonesia.
+    2.​ Data kualitas langit diperoleh dari data sekunder berbasis citra satelit,
+       observasi warga melalui Globe at Night, dan literatur, tanpa pengukuran
+       langsung di lokasi.
+    3.​ Dampak ALAN terhadap ekosistem nokturnal dikaji secara kualitatif melalui
+       observasi dan kajian pustaka, tanpa pengukuran biologis langsung.
+    4.​ Aspek pariwisata mencakup daya tarik, aksesibilitas, infrastruktur, keamanan,
+       pasar, dan kesiapan masyarakat. Kelayakan ekonomi dinilai pada tingkat
+       indikatif, bukan analisis finansial terperinci.
+    5.​ Kegiatan berlangsung pada Semester 1 2026/2027 sehingga hasil pengukuran
+       terbatas pada kondisi cuaca, musim, dan fase Bulan selama periode tersebut.
+                                    BAB II​
+                           TINJAUAN PUSTAKA
+
+
+2.1​   Polusi Cahaya
+
+       Polusi cahaya secara umum didefinisikan sebagai setiap dampak merugikan
+yang dapat dikaitkan dengan penggunaan cahaya buatan pada malam hari (Green et
+al., 2022). Dark Sky International menyebutnya sebagai penggunaan cahaya buatan
+yang tidak tepat dan berlebihan (Linares Arroyo et al., 2024). Cahaya buatan dianggap
+sebagai polusi ketika ia keluar dari tujuan penggunaannya, misalnya menyilaukan,
+tumpah ke area yang tidak perlu, atau naik ke atmosfer dan mencerahkan langit.
+
+       Polusi cahaya merupakan persoalan global yang terus meningkat. Sekitar 80%
+penduduk dunia kini tinggal di bawah langit yang tercemar cahaya, dan luas
+permukaan bumi yang diterangi cahaya buatan di luar ruangan bertambah sekitar
+2,2% per tahun pada 2012–2016 (Kyba et al., 2017). Dampaknya tidak terbatas pada
+hilangnya pemandangan bintang. Cahaya buatan dapat mengganggu perilaku migrasi
+dan reproduksi hewan, bahkan pada tingkat pencahayaan rendah dari skyglow yang
+menyebar. Selain itu, pencahayaan dalam dan luar ruangan menyumbang sekitar 20%
+konsumsi listrik dunia dan 6% emisi CO₂ (Linares Arroyo et al., 2024). Karena itu,
+polusi cahaya menjadi perhatian lintas bidang, termasuk ekologi, kesehatan,
+perencanaan wilayah, dan astronomi (Falchi et al., 2016).
+
+2.1.1​ Artificial Light at Night (ALAN) dan Skyglow
+
+       Artificial Light at Night (ALAN) adalah segala bentuk pencahayaan buatan
+yang dihasilkan manusia dan tetap ada setelah matahari terbenam, sehingga
+mengganggu siklus gelap alami lingkungan, misalnya dari penerangan jalan,
+bangunan, kawasan komersial, dan industri. ALAN pada dasarnya merupakan produk
+sampingan yang dibuat manusia untuk menerangi lingkungannya. Ketika cahaya itu
+berlebihan dan atau tidak tepat sasaran, maka ia disebut polusi cahaya. Dark Sky
+International mendefinisikan polusi cahaya sebagai penggunaan cahaya buatan yang
+tidak tepat dan berlebihan (Linares Arroyo et al., 2024).
+
+       National Park Service Amerika Serikat membagi polusi cahaya menjadi tiga
+bentuk, yaitu silau (glare), cahaya yang tumpah ke area lain (light trespass), dan
+skyglow. Skyglow adalah pencerahan langit malam akibat cahaya buatan yang
+dihamburkan oleh molekul dan partikel di atmosfer (Linares Arroyo et al., 2024). Dari
+ketiga bentuk tersebut, skyglow buatan adalah bentuk polusi cahaya yang paling
+memengaruhi observatorium astronomi berbasis darat (Green et al., 2022).
+
+       Intensitas skyglow tidak hanya bergantung pada jumlah cahaya yang
+dipancarkan, tetapi juga pada kondisi atmosfer. Polusi udara dan partikel lain
+menghamburkan cahaya lebih banyak sehingga langit tampak lebih terang, dan awan
+di atas kubah cahaya kota dapat meningkatkan kecerahan langit hingga sekitar 1000
+kali dibandingkan malam cerah. Skyglow juga merambat jauh dari sumbernya
+sehingga membuat cahaya kota tercatat masih terlihat dari jarak lebih dari 200 mil
+(sekitar 320 km), dan secara empiris kecerahannya diperkirakan sebanding dengan
+jumlah penduduk dan berbanding terbalik dengan jarak pangkat 2,5.
+
+       Kecerahan langit malam dinyatakan dalam magnitudo per detik busur kuadrat
+(mag/arcsec²) atau mikrokandela per meter persegi (µcd/m²). Skala magnitudo
+bersifat terbalik, sehingga angka yang lebih besar berarti langit yang lebih gelap.
+Sebagai rujukan, langit alami tanpa gangguan cahaya buatan bernilai sekitar 22
+mag/arcsec² pada bagian tergelapnya, dan nilai di bawah 20 mag/arcsec² dianggap
+sangat menyimpang dari kondisi alami. Falchi (2016) memakai ambang 1% di atas
+latar alami (sekitar 1,7 µcd/m²) untuk menyebut suatu langit masih "asli" (pristine).
+
+       Skala global skyglow dipetakan oleh Falchi (2016) melalui atlas kecerahan
+langit buatan yang disusun dari data satelit VIIRS Day/Night Band dan pengukuran
+Sky Quality Meter (SQM). Atlas itu menunjukkan bahwa lebih dari 80% penduduk
+dunia, dan lebih dari 99% penduduk Amerika Serikat dan Eropa, hidup di bawah
+langit yang tercemar cahaya. Galaksi Bima Sakti tidak lagi terlihat oleh lebih dari
+sepertiga umat manusia (Falchi et al., 2016). Penelitian pad tahun 2017 melaporkan
+bahwa pada 2012–2016 luas permukaan bumi yang diterangi cahaya buatan di luar
+ruangan tumbuh 2,2% per tahun, dengan radiansi total naik 1,8% per tahun. Tren
+peningkatan ini juga didukung data sains warga yang menunjukkan penurunan jumlah
+bintang yang terlihat pada 2011–2022 (Kyba et al., 2023). Penelitian yang dilakukan
+tahun 2016 memperingatkan bahwa peralihan ke lampu LED tanpa memperhatikan
+warna dan tingkat pencahayaan dapat meningkatkan skyglow dua hingga tiga kali
+pada malam cerah.
+2.1.2​ Dampak ALAN terhadap pengamatan astronomi
+
+       Bagi astronomi optik berbasis darat, dampak utama ALAN adalah
+meningkatnya kecerahan langit malam. Cahaya buatan sampai ke teleskop, baik
+langsung dari armatur lampu maupun setelah dipantulkan permukaan tanah lalu
+dihamburkan oleh molekul dan aerosol atmosfer (Luginbuhl et al., 2009). Ketika
+radiansi latar meningkat, sumber cahaya titik yang redup menjadi tidak terlihat (Kyba
+et al., 2023). Kontras antara objek langit dan latar menurun, magnitudo batas (limiting
+magnitude) turun, dan objek redup seperti galaksi, nebula, serta komet menjadi sulit
+atau mustahil diamati. Pengaruhnya terutama terasa pada panjang gelombang tampak.
+Di atas sekitar 700 nm, emisi airglow dari hidroksil (OH) makin dominan sehingga
+kontribusi cahaya buatan menjadi relatif kecil (Green et al., 2022). Pada pengamatan
+objek yang sangat redup, kenaikan latar langit 10% berarti waktu pengamatan harus
+10% lebih lama untuk mencapai rasio sinyal terhadap derau yang sama. Di
+Observatorium Palomar, langit pada fase gelap bulan sudah lebih dari 50% lebih
+terang daripada tanpa cahaya buatan, sehingga efektivitas teleskop 5 m turun menjadi
+setara teleskop 4 m (Luginbuhl et al., 2009).
+
+       Degradasi kualitas langit ini dapat dibaca melalui skala Bortle (Bortle, 2001).
+Pada kelas 1 (langit gelap sempurna), magnitudo batas mata telanjang (NELM)
+berkisar 7,6–8,0 dengan pembacaan SQM sekitar 21,7–22,0 mag/arcsec². Pada kelas 6
+(langit suburban terang) NELM turun menjadi 5,1–5,5 (SQM 18,0–19,1), dan pada
+kelas 8 (langit kota) menjadi 4,1–4,5 (SQM di bawah 18,0). Secara global, hilangnya
+bintang dari pandangan sejalan dengan data sains warga: penurunan jumlah bintang
+yang terlihat pada 2011–2022 setara dengan kenaikan kecerahan langit sekitar 7–10%
+per tahun (Kyba et al., 2023).
+
+       Observatorium profesional pun terdampak. Sejak 1970-an, Persatuan
+Astronomi Internasional (IAU) menetapkan batas kenaikan kecerahan buatan sebesar
+10% di atas latar alami untuk observatorium besar, sedangkan ambang yang lebih
+ketat adalah 1%. Falchi et al. (2023) membandingkan 28 observatorium yang
+memiliki teleskop berdiameter lebih dari 3 m. Hasilnya, hanya 7 lokasi yang
+kecerahan buatannya di zenit berada di bawah 1%, dan dua pertiga observatorium
+besar sudah melewati batas 10%. Selisih radiansi buatan di zenit antara lokasi paling
+dan paling tidak tercemar lebih dari 600 kali lipat. Arah terendah yang dapat dituju
+teleskop darat berada sekitar 30° di atas horizon, dan di arah itu hanya satu dari 28
+observatorium yang masih di bawah 1% (Falchi et al., 2023). Banyak observatorium
+berteleskop kelas 4 m dibangun beberapa dekade lalu di dekat kota kecil, sementara
+kegiatan manusia di dekat observatorium baru, seperti pertambangan terbuka dan
+pembangunan jalan raya, juga menambah ALAN (Green et al., 2022). Memindahkan
+seluruh pengamatan ke luar angkasa bukan solusi karena biaya misi antariksa yang
+sangat besar (Luginbuhl et al., 2009).
+
+       Studi di wilayah Coquimbo, Chile, memberi contoh konkret. Angeloni et al.
+(2024) mengukur kecerahan langit dengan kamera all-sky pada malam tanpa awan
+dan tanpa bulan. Di Taman Nasional Fray Jorge, hanya sekitar 4% kecerahan langit
+berasal dari cahaya buatan. Di Observatorium Las Campanas, cahaya buatan
+menyumbang sekitar 11% dari kecerahan langit teramati, terutama dari kota La
+Serena dan Vallenar yang berjarak sekitar 117 km dan 49 km. Tingkat polusi cahaya
+di Andacollo, kota kecil berpenduduk sekitar 11.000 jiwa, setara dengan Flagstaff,
+Arizona, yang berpenduduk jauh lebih besar. Temuan ini menunjukkan bahwa cahaya
+kota dapat memengaruhi lokasi pengamatan yang jauh. Namun, ancaman baru muncul
+dari konstelasi satelit orbit rendah, yang memantulkan cahaya Matahari dan menjadi
+sumber peningkatan kecerahan langit yang berkembang cepat (Green et al., 2022).
+
+
+2.2​   Parameter Kualitas Langit Malam
+
+       Kualitas langit malam merupakan kondisi kegelapan langit yang menentukan
+kemampuan pengamat dalam mengamati objek astronomi. Kualitas tersebut
+dipengaruhi oleh kecerlangan alami langit, kondisi atmosfer, serta keberadaan cahaya
+buatan dari aktivitas manusia. Peningkatan kecerlangan latar belakang langit dapat
+mengurangi kontras objek astronomi sehingga objek yang redup menjadi lebih sulit
+diamati (Barentine, 2022). Penilaian kualitas langit malam dapat dilakukan melalui
+beberapa parameter, yaitu kecerlangan langit menggunakan Sky Quality Meter (SQM),
+klasifikasi visual menggunakan Bortle Dark-Sky Scale, dan batas magnitudo bintang
+yang dapat diamati dengan mata telanjang atau Naked-Eye Limiting Magnitude
+(NELM).
+2.2.1​ Kecerlangan langit (SQM, mag/arcsec²) dan skala Bortle
+
+        Kecerlangan langit malam atau night sky brightness merupakan ukuran
+intensitas cahaya yang diterima dari latar belakang langit. Parameter ini digunakan
+untuk mengevaluasi tingkat kegelapan langit dan pengaruh polusi cahaya terhadap
+kondisi pengamatan astronomi. Salah satu instrumen yang umum digunakan untuk
+mengukurnya adalah Sky Quality Meter (SQM) (Sánchez de Miguel et al., 2017).
+SQM merupakan fotometer portabel yang mengukur kecerlangan langit dan
+menghasilkan nilai dalam satuan magnitudo per detik busur persegi (mag/arcsec²).
+Satuan tersebut menggunakan skala logaritmik terbalik. Semakin besar nilai
+pengukuran, semakin gelap kondisi langit. Sebaliknya, nilai yang lebih kecil
+menunjukkan kondisi langit yang lebih terang. Penggunaan SQM memiliki beberapa
+keterbatasan. Respons spektral instrumen dapat memengaruhi hasil pengukuran,
+terutama ketika sumber cahaya buatan di suatu wilayah memiliki karakteristik
+spektrum yang      berbeda. Oleh karena       itu, hasil pengukuran SQM perlu
+mempertimbangkan karakteristik instrumen dan kondisi pengamatan agar dapat
+digunakan untuk membandingkan kualitas langit antarwilayah.
+
+2.2.2​ Bortle Dark-Sky Scale
+
+        Bortle Dark-Sky Scale merupakan sistem klasifikasi kualitas langit malam
+berdasarkan pengamatan visual. Sistem ini diperkenalkan oleh John E. Bortle pada
+tahun 2001 dan terdiri atas sembilan kelas, mulai dari Kelas 1 hingga Kelas 9. Kelas 1
+menunjukkan kondisi langit yang sangat gelap dengan gangguan polusi cahaya yang
+minimal. Sebaliknya, Kelas 9 menggambarkan kondisi langit perkotaan yang sangat
+terang. Penentuan kelas mempertimbangkan karakteristik visual, seperti visibilitas
+Bima Sakti, jumlah bintang yang terlihat, serta kemampuan mengamati objek
+astronomi yang redup (Bortle, 2001). Bortle Scale dapat digunakan untuk memberikan
+gambaran mengenai kondisi langit berdasarkan pengalaman pengamatan langsung.
+Namun, penilaiannya bersifat kualitatif dan dapat dipengaruhi oleh kemampuan
+pengamat serta kondisi atmosfer. Oleh karena itu, klasifikasi ini dapat digunakan
+sebagai pelengkap pengukuran kuantitatif menggunakan SQM.
+2.2.3​ Naked-Eye Limiting Magnitude (NELM)
+
+          Naked-Eye Limiting Magnitude (NELM) merupakan nilai magnitudo bintang
+paling redup yang masih dapat diamati menggunakan mata telanjang. Parameter ini
+digunakan untuk menggambarkan batas kemampuan pengamat dalam mendeteksi
+bintang pada kondisi langit tertentu. Semakin besar nilai NELM, semakin redup
+bintang yang masih dapat terlihat oleh pengamat (Cinzano et al., 2001). Nilai NELM
+dipengaruhi oleh kecerlangan latar belakang langit, transparansi atmosfer, sensitivitas
+mata, serta tingkat adaptasi mata terhadap kondisi gelap. Dengan demikian, hasil
+pengamatan NELM dapat berbeda antarindividu dan antarwaktu pengamatan. Cinzano
+et al. (2001) menjelaskan bahwa hubungan antara kecerlangan langit dan batas
+magnitudo visual tidak bersifat linear karena kemampuan mata dalam mendeteksi
+bintang juga dipengaruhi oleh karakteristik penglihatan pengamat.
+          NELM dapat diestimasi melalui pengamatan langsung maupun pencocokan
+pola bintang dengan peta bintang yang memiliki batas magnitudo tertentu. Metode
+pencocokan tersebut memungkinkan pengumpulan data kualitas langit malam melalui
+pengamatan masyarakat, seperti yang diterapkan dalam program Globe at Night.
+Ketiga parameter tersebut memiliki karakteristik pengukuran yang berbeda. SQM
+menghasilkan    data   kuantitatif   mengenai   kecerlangan    langit,   Bortle   Scale
+mengklasifikasikan kondisi langit berdasarkan indikator visual, sedangkan NELM
+menunjukkan batas magnitudo bintang yang dapat diamati oleh mata telanjang.
+Penggunaan ketiganya dapat memberikan gambaran yang lebih menyeluruh dalam
+mengevaluasi kualitas langit malam suatu lokasi.
+
+
+2.3​   Astrowisata
+
+       Astrowisata (astrotourism) merupakan bentuk kegiatan pariwisata yang
+memanfaatkan fenomena astronomi dan lingkungan langit sebagai daya tarik utama
+untuk tujuan rekreasi, edukasi, serta pengembangan pengetahuan. Kegiatan
+astrowisata dapat berupa pengamatan benda langit dengan mata telanjang maupun
+menggunakan instrumen optik, pengamatan fenomena astronomi, astrofotografi, serta
+kunjungan ke fasilitas astronomi seperti observatorium dan planetarium. Fayos-Solá
+et al. (2014) menjelaskan bahwa astrowisata menggabungkan pengalaman berwisata
+dengan pengembangan pengetahuan ilmiah dan pelestarian sumber daya alam serta
+budaya.
+       Dalam astrowisata, kualitas langit malam menjadi salah satu sumber daya
+utama yang menentukan daya tarik suatu destinasinya. Namun, kualitas langit yang
+baik tidak secara langsung menjamin keberhasilan suatu destinasi. Pengembangan
+astrowisata juga memerlukan dukungan aksesibilitas, infrastruktur, keamanan, sumber
+daya manusia, serta pengelolaan lingkungan yang memadai.
+
+       Astrowisata memiliki keterkaitan erat dengan konsep pariwisata berkelanjutan
+karena keberlangsungan daya tariknya bergantung pada terjaganya kualitas
+lingkungan. Pemanfaatan langit malam sebagai sumber daya wisata dapat
+memberikan manfaat ekonomi dan edukasi kepada masyarakat sekaligus mendorong
+upaya pengendalian polusi cahaya. Oleh karena itu, pengembangan destinasi
+astrowisata perlu mempertimbangkan keseimbangan antara kebutuhan wisatawan,
+kepentingan masyarakat lokal, dan perlindungan lingkungan malam.
+
+2.3.1​ Konsep dan perkembangan astrowisata
+
+       Pemanfaatan langit malam telah menjadi bagian dari kehidupan manusia sejak
+dahulu, antara lain dalam kegiatan navigasi, penentuan waktu, pertanian, serta
+pembentukan tradisi dan kebudayaan. Seiring dengan perkembangan ilmu astronomi
+dan industri pariwisata, ketertarikan manusia terhadap fenomena langit berkembang
+menjadi    kegiatan wisata yang menawarkan pengalaman rekreasi sekaligus
+pembelajaran ilmiah.
+
+       Astrowisata tidak hanya berorientasi pada pengamatan objek astronomi, tetapi
+juga mencakup kegiatan yang memberikan pemahaman mengenai hubungan manusia
+dengan alam semesta. Kegiatan tersebut dapat berupa pengenalan rasi bintang,
+pengamatan Bulan dan planet, pengamatan galaksi Bima Sakti, hujan meteor,
+astrofotografi,   serta   interpretasi   pengetahuan     astronomi   dalam kebudayaan
+masyarakat    setempat.     Keragaman      kegiatan    ini   memungkinkan   astrowisata
+dikembangkan untuk berbagai kelompok wisatawan, mulai dari masyarakat umum,
+pelajar, hingga komunitas astronomi amatir.
+
+       Perkembangan astrowisata juga berkaitan dengan semakin terbatasnya akses
+masyarakat terhadap langit malam yang gelap akibat peningkatan polusi cahaya.
+Falchi et al. (2016) menunjukkan bahwa lebih dari sepertiga populasi dunia tidak lagi
+dapat melihat galaksi Bima Sakti dari tempat tinggalnya. Kondisi tersebut menjadikan
+kawasan dengan kualitas langit malam yang masih terjaga memiliki nilai tambah
+sebagai destinasi wisata.
+
+          Salah satu contoh pengembangan astrowisata adalah program astronomi di
+Bryce Canyon National Park, Amerika Serikat. Kawasan tersebut memanfaatkan
+kualitas langit malamnya melalui kegiatan pengamatan astronomi, program edukasi,
+dan festival astronomi. Collison dan Poe (2013) menunjukkan bahwa kegiatan
+astronomi dapat menjadi daya tarik tambahan bagi kawasan wisata alam sekaligus
+mendukung pengembangan pariwisata berkelanjutan.
+
+2.3.2​ Faktor penentu keberhasilan
+
+          Keberhasilan suatu kawasan sebagai destinasi astrowisata dipengaruhi oleh
+berbagai faktor, baik dari aspek astronomi, lingkungan, maupun kesiapan kawasan
+dalam mendukung kegiatan pariwisata. Kualitas langit malam yang baik merupakan
+modal utama dalam pengembangan astrowisata, tetapi bukan satu-satunya faktor yang
+menentukan kelayakan suatu destinasi. Kondisi meteorologis, karakteristik fisik
+kawasan,      aksesibilitas,   serta   ketersediaan   fasilitas   pendukung   juga   perlu
+dipertimbangkan untuk menjamin keberlangsungan kegiatan dan kualitas pengalaman
+wisatawan.
+
+          Selain kondisi lingkungan, aspek operasional pariwisata perlu diperhatikan,
+antara lain akses menuju lokasi, kontur tanah, ketersediaan fasilitas penginapan,
+keamanan, serta keberadaan pemandu wisata yang memiliki pengetahuan astronomi.
+Potensi budaya dan pengetahuan astronomi masyarakat setempat juga dapat menjadi
+nilai tambah dalam pengembangan kegiatan astrowisata.
+
+2.3.3​ Konsep dark sky place dan perlindungan langit gelap
+
+          Dark Sky Place merupakan konsep kawasan yang memiliki komitmen
+terhadap perlindungan kualitas langit malam melalui pengendalian pencahayaan
+buatan,     konservasi    lingkungan, edukasi, dan         pengelolaan kawasan       secara
+berkelanjutan. Konsep ini dikembangkan secara formal melalui program International
+Dark Sky Places oleh DarkSky International sejak tahun 2001. Program tersebut
+memberikan pengakuan kepada kawasan yang memenuhi persyaratan tertentu dalam
+menjaga kualitas langit malam dan lingkungan nokturnal.
+       DarkSky International (2023) membagi sertifikasi International Dark Sky
+Places menjadi lima kategori berdasarkan karakteristik wilayah, kualitas langit
+malam, dan bentuk pengelolaannya, sebagaimana disajikan pada Tabel 2.1.
+
+       Tabel 2.1 Kategori International Dark Sky Places
+
+
+            Kategori                               Karakteristik
+
+
+                              Kawasan yang memiliki kualitas langit malam yang
+International Dark Sky Park baik dan dikelola untuk kepentingan konservasi,
+                              pendidikan, penelitian, serta rekreasi.
+
+
+                              Kawasan yang terdiri atas zona inti dengan kualitas
+International Dark Sky
+                              langit gelap dan zona penyangga yang mendukung
+Reserve
+                              perlindungan zona inti.
+
+
+International Dark Sky        Kawasan terpencil dengan kualitas langit malam yang
+Sanctuary                     sangat baik dan relatif jauh dari sumber polusi cahaya.
+
+
+                              Kawasan permukiman yang menerapkan kebijakan
+International Dark Sky
+                              pencahayaan ramah lingkungan serta melibatkan
+Community
+                              masyarakat dalam perlindungan langit malam.
+
+
+                              Kawasan di sekitar perkotaan yang dikelola untuk
+Urban Night Sky Place         memberikan pengalaman menikmati langit malam di
+                              tengah keberadaan pencahayaan buatan.
+
+
+
+
+2.4​   Studi Kelayakan Destinasi Wisata (aspek teknis, pasar, dan ekonomi)
+
+       Studi kelayakan destinasi wisata dilakukan untuk mengetahui sejauh mana
+suatu kawasan dapat dikembangkan sebagai tujuan wisata. Dalam astrowisata,
+kualitas langit malam yang baik perlu didukung oleh perencanaan dan pengelolaan
+kawasan    yang memadai agar potensi tersebut dapat dimanfaatkan secara
+berkelanjutan (Fayos-Solá et al., 2014). Studi kelayakan ini ditinjau melalui tiga
+aspek, yaitu teknis, pasar, dan ekonomi.
+
+        Aspek teknis mencakup kondisi yang menunjang kegiatan pengamatan
+astronomi, seperti kualitas langit malam, cuaca, keterbukaan langit, kontur tanah,
+aksesibilitas, ketersediaan fasilitas, dan keamanan wisatawan. Sementara itu, aspek
+pasar berkaitan dengan daya tarik kawasan, minat wisatawan, serta kesesuaian
+karakteristik destinasi dengan target wisatawan yang dituju.
+
+        Aspek ekonomi mempertimbangkan biaya pengembangan dan operasional
+serta potensi manfaat ekonomi bagi masyarakat setempat. Pengembangan astrowisata
+dapat membuka peluang usaha melalui penyediaan jasa pemandu, penginapan, dan
+fasilitas pendukung wisata (Jacobs et al., 2020). Dalam studi ini, aspek ekonomi
+ditinjau secara umum berdasarkan peluang pengembangan wisata tanpa melakukan
+analisis finansial secara terperinci.
+
+
+2.5​    Gambaran Umum Kawasan Studi
+
+        Kawasan Bromo–Tengger–Semeru merupakan salah satu kawasan konservasi
+dan destinasi wisata alam di Jawa Timur yang memiliki daya tarik berupa bentang
+alam vulkanik, pegunungan, danau, serta kebudayaan masyarakat Tengger. Dalam
+studi ini, Ranu Kumbolo dipilih sebagai lokasi utama evaluasi potensi astrowisata
+karena memiliki lingkungan pegunungan, area perkemahan terbuka, serta kondisi
+pencahayaan buatan lokal yang relatif terbatas.
+
+        Karakteristik tersebut memberikan peluang pengembangan kegiatan wisata
+berbasis pengamatan astronomi yang dapat diintegrasikan dengan kegiatan wisata
+alam yang telah tersedia. Evaluasi kawasan dilakukan dengan mempertimbangkan
+kondisi geografis, meteorologis, ekosistem, serta kesiapan pengelolaan wisata. Taman
+Wisata Alam Ruteng, Nusa Tenggara Timur, digunakan sebagai kawasan pembanding
+dalam evaluasi kualitas langit malam.
+2.5.1​ Letak geografis dan administratif Bromo–Ranu Kumbolo
+
+       Kawasan studi berada di Taman Nasional Bromo Tengger Semeru (TNBTS),
+Jawa Timur, yang wilayahnya mencakup Kabupaten Malang, Lumajang, Pasuruan,
+dan Probolinggo. Sejarah perlindungan kawasan ini cukup panjang. Kawasan Laut
+Pasir Tengger ditetapkan sebagai cagar alam pada 1919, dan Ranu Kumbolo
+ditetapkan sebagai cagar alam seluas 1.340 ha pada 1936, sebelum seluruhnya dilebur
+menjadi taman nasional (Sajogyo Institute, 2017). Di dalam kawasan TNBTS terdapat
+enam danau, salah satunya Ranu Kumbolo (Sawitri & Takandjandji, 2019). Titik
+sampel kecerlangan langit pada studi ini berada di Ranu Kumbolo pada koordinat
+8,04633° LS; 112,92328° BT dengan elevasi 2.461 mdpl (subbab 4.1.2). Ranu
+Kumbolo merupakan bagian dari ruang hidup masyarakat Suku Tengger Desa
+Ranupani, Kecamatan Senduro, Kabupaten Lumajang, sekaligus lokasi yang ramai
+dikunjungi pendaki (Putranto, 2019). Desa Ranupani menjadi pintu masuk
+satu-satunya karena Ranu Kumbolo hanya dapat dicapai dengan berjalan kaki melalui
+jalur pendakian Gunung Semeru (Balai Besar TNBTS, 2026). Secara regional,
+kawasan ini dikelilingi pusat-pusat perkotaan dengan jarak garis lurus sekitar 30–50
+km (diukur dari koordinat titik sampel), yaitu Malang dan Batu di barat, Pasuruan dan
+Probolinggo di utara, serta Lumajang di tenggara. Kota-kota inilah yang
+teridentifikasi sebagai sumber skyglow pada diagram all-sky (subbab 4.1.3).
+
+       Taman Wisata Alam (TWA) Ruteng secara administratif berada di Kabupaten
+Manggarai dan Manggarai Timur, Nusa Tenggara Timur, Pulau Flores. Secara
+geografis, kawasan ini terletak pada 8°30′–8°42′ LS dan 120°15′–120°50′ BT, dengan
+luas sekitar 32.245,6 ha (Balai Besar KSDA NTT, t.t.). Kawasan ini semula berupa
+hutan lindung dan hutan produksi, lalu berubah fungsi menjadi taman wisata alam
+melalui SK Menteri Kehutanan No. 456/Kpts-II/1993. Topografinya berupa rangkaian
+pegunungan dengan tujuh puncak, sebagian besar di atas 1.000 mdpl dan banyak
+lereng melebihi 40%. Ketinggian puncaknya berkisar dari 1.790 m hingga 2.350 m di
+Poco Mandasawu (Balai Besar KSDA NTT, t.t.). Titik sampel kecerlangan langit pada
+studi ini (8,60865° LS; 120,46525° BT; 1.157 mdpl) berada di dekat permukiman
+Kota Ruteng (subbab 4.1.4). Karena itu, nilainya lebih mewakili kondisi tepi kawasan
+yang berbatasan dengan kota daripada bagian dalam TWA yang lebih jauh dari
+permukiman.
+2.5.2​ Karakteristik iklim dan cuaca
+
+       Desa Ranupani merupakan kawasan dataran tinggi di sekitar Ranu Kumbolo.
+Secara regional, TNBTS termasuk tipe iklim B (basah) menurut klasifikasi
+Schmidt–Ferguson (Direktorat Jenderal KSDAE, t.t.). Pada puncak musim kemarau,
+kawasan dataran tinggi TNBTS rutin mengalami embun beku (frost), termasuk di
+Ranupani dan Ranu Kumbolo (Balai Besar TNBTS, 2024). Data klimatologi bulanan
+dan jumlah bulan kering khusus di titik Ranu Kumbolo belum terverifikasi. Oleh
+karena itu, karakteristik iklim regional digunakan sebagai gambaran awal, bukan
+sebagai pengganti pengukuran meteorologis setempat.
+
+Implikasi bagi astrowisata:
+
+   1.​ Musim kemarau menjadi periode pengamatan yang potensial, tetapi
+       waktu terbaik perlu dikonfirmasi dengan data tutupan awan malam
+       setempat. Periode ini juga bertepatan dengan posisi pusat galaksi Bima Sakti
+       yang tinggi di langit malam.
+   2.​ Musim hujan membawa tutupan awan tinggi dan sering bertepatan dengan
+       penutupan jalur pendakian, sehingga tidak ideal untuk produk astrowisata.
+   3.​ Risiko keselamatan: suhu malam yang sangat rendah menuntut perlengkapan
+       anti-hipotermia.
+   4.​ Elevasi tinggi menempatkan pengamat di atas sebagian besar lapisan
+       penghambur atmosfer. Hal ini sejalan dengan hasil pada subbab 4.1, yaitu
+       zenit yang tetap relatif gelap.
+
+       Menurut klasifikasi Schmidt–Ferguson, TWA Ruteng beriklim tipe B (basah).
+Curah hujan rata-rata 3.339,8 mm per tahun dengan 174 hari hujan, terdiri atas 9
+bulan basah dan 3 bulan kering (Juni–Agustus), dan suhu rata-rata sekitar 18–21°C
+(Balai Besar KSDA NTT, t.t.). Pola hujan di Ruteng termasuk pola monsun (Ambi et
+al., 2020). Perbandingan jumlah bulan kering dan hari hujan dengan Ranu Kumbolo
+belum dapat dilakukan secara setara karena keterbatasan data lokal. Akibatnya,
+jendela pengamatan efektif praktis terbatas pada Juni–Agustus.
+2.5.3​ Kondisi ekosistem dan fauna nokturnal
+
+       Danau-danau di TNBTS menghadapi tekanan dari intensifikasi pemanfaatan
+lahan di sekitarnya, berupa permukiman, pertanian, dan pariwisata alam (Sawitri &
+Takandjandji, 2019). Pemanfaatan air Ranu Kumbolo untuk konsumsi dan rekreasi
+pendaki juga menjadi bagian dari interaksi masyarakat Tengger dengan danau ini
+(Putranto, 2019).
+
+       TNBTS merupakan habitat penting bagi kelangsungan hidup macan tutul jawa
+(Panthera pardus melas), subspesies endemik dengan sebaran terbatas di Pulau Jawa
+dan beberapa pulau kecil di sekitarnya (Minarto et al., 2025). Macan tutul jawa adalah
+predator puncak terakhir di Pulau Jawa dan menghadapi ancaman dari aktivitas
+manusia, seperti perburuan, hilangnya habitat, dan berkurangnya satwa mangsa
+(Ariyanto et al., 2024). Selain itu, ekosistem pegunungan dan perairan seperti Ranu
+Kumbolo umumnya dihuni kelompok satwa nokturnal lain, seperti serangga malam,
+kelelawar, burung hantu, dan amfibi. Satwa nokturnal sensitif terhadap cahaya buatan.
+Meta-analisis terhadap studi-studi yang telah terbit menunjukkan bahwa paparan
+cahaya buatan pada malam hari memicu respons kuat pada aspek fisiologis, pola
+aktivitas harian, dan sifat sejarah hidup organisme (Sanders et al., 2021). Pada hewan
+pengerat yang sebagian besar nokturnal, durasi aktivitasnya cenderung berkurang
+akibat pencahayaan malam (Sanders et al., 2021). Sesuai batasan studi (subbab 1.5),
+kondisi fauna nokturnal di lokasi dikaji secara kualitatif melalui pustaka.
+
+       Koleksi flora TWA Ruteng selama 25 tahun mencatat 252 jenis tumbuhan,
+dengan tipe hutan submontana dan montana. Kawasan ini juga dihuni sedikitnya 65
+jenis burung serta mamalia seperti kera, landak, babi hutan, dan musang. Satwa
+endemiknya didominasi tikus dan kelelawar, antara lain tikus raksasa Papagomys
+armandvillei, Rattus hainaldi, dan kelelawar buah Flores Cynopterus nusatenggara
+(Balai Besar KSDA NTT, t.t.). Kawasan ini juga merupakan habitat celepuk flores
+(Otus alfredi), burung hantu endemik Flores berstatus Genting (Endangered). Spesies
+ini ditemukan kembali pada 1994 di lereng utara Poco Mandasawu, di dalam TWA
+Ruteng, pada ketinggian 1.400 m (Widodo et al., 1999; BirdLife International, 2001).
+Sebagai satwa nokturnal endemik dengan sebaran sempit, celepuk flores termasuk
+kelompok yang paling perlu dipertimbangkan dalam kajian dampak ALAN.
+2.5.4​ Kondisi wisata dan pengelolaan kawasan
+
+        Kawasan ini dikelola oleh Balai Besar TNBTS. Data pengelola menunjukkan
+bahwa destinasi paling populer di TNBTS adalah Gunung Bromo, disusul pendakian
+Gunung Semeru. Jumlah wisatawan meningkat dari 474.011 orang (2015) menjadi
+825.206 orang (2018) (Kurniawan, 2024). Pada 2023, kunjungan ke Gunung Bromo
+tercatat 368.507 orang (Balai Besar TNBTS dalam Antara, 2024). Pada semester I
+2025, kunjungan ke Gunung Bromo mencapai 321.732 orang, terdiri atas 309.564
+wisatawan nusantara dan 12.168 wisatawan mancanegara (Balai Besar TNBTS dalam
+Antara, 2025).
+
+        Pendakian Gunung Semeru, satu-satunya jalur menuju Ranu Kumbolo,
+dikelola dengan ketat. Berdasarkan pengumuman resmi pengelola:
+
+    ●​ Jalur pendakian dibuka kembali dengan batas akhir di Ranu Kumbolo (tidak
+        sampai puncak), kuota 200 orang per hari, dan durasi 2 hari 1 malam.
+        Setiap rombongan wajib didampingi pemandu terdaftar (PPGST) (Balai
+        Besar TNBTS, 2025a).
+    ●​ Pengumuman tahun 2026 mempertahankan batas Ranu Kumbolo dan kuota
+        200 orang per hari (Balai Besar TNBTS, 2026).
+    ●​ Penutupan sementara dapat dilakukan atas permohonan Kepala Desa
+        Ranupani, misalnya untuk keperluan adat (Balai Besar TNBTS, 2025b).
+
+        Sebagai destinasi pendakian, Gunung Semeru termasuk wisata gunung api,
+yaitu bentuk ekowisata atau geowisata yang pengunjungnya lebih mencari
+pengalaman fisik merasakan ketinggian gunung daripada sekadar menikmati
+pemandangan (Putra et al., 2023). Di sisi budaya, upacara adat Tengger seperti
+Kasada, Karo, dan Unan-unan telah dikaji sebagai objek wisata berkelanjutan (Astina
+et al., 2021).
+
+        TWA Ruteng dikelola oleh Balai Besar KSDA NTT. Kawasan ini dapat
+dicapai melalui penerbangan ke Ruteng, atau saat musim hujan melalui Labuan Bajo,
+Soa, atau Ende yang disambung perjalanan darat 3–6 jam (Balai Besar KSDA NTT,
+t.t.). Danau Ranamese, danau bekas kawah seluas sekitar 5 ha pada ketinggian 1.200
+mdpl, berjarak sekitar 25 km (30 menit) dari Ruteng dan terletak di jalur Trans Flores
+(Pasang et al., 2022). Daya tarik lain meliputi Poco Ranaka dan gunung api aktif
+         Anak Ranaka (erupsi 1987), puncak Golo Lusang, Air Terjun Cunca Werak,
+situs budaya Todo dan Ruteng Lama, serta lingko, sistem pembagian lahan adat
+Manggarai yang berbentuk jaring laba-laba (Balai Besar KSDA NTT, t.t.). Studi
+ekowisata di Danau Ranamese menilai kawasan ini layak dikembangkan, dengan skor
+rata-rata 89,85%. Namun, kunjungannya masih rendah karena promosi yang lemah
+dan belum adanya paket wisata yang menarik. Sebagian fasilitas di lokasi juga rusak,
+dan kawasan menghadapi ancaman pembalakan liar serta perambahan (Pasang et al.,
+2022).
+                                 BAB III​
+                             METODOLOGI
+
+
+3.1​   Kerangka Penelitian dan Alur Kerja
+
+       Studi kelayakan ini memadukan evaluasi kualitas langit malam dan penilaian
+kesiapan destinasi astrowisata. Kawasan Bromo–Ranu Kumbolo menjadi wilayah
+studi utama, dengan Ranu Kumbolo sebagai titik evaluasi kecerlangan langit. Taman
+Wisata Alam (TWA) Ruteng, Nusa Tenggara Timur, digunakan sebagai kawasan
+pembanding. Alur studi dimulai dengan penetapan lokasi, kriteria penilaian, dan
+sumber data, lalu dilanjutkan dengan pemeriksaan cakupan data untuk setiap kawasan.
+
+       Pada jalur lingkungan, estimasi kecerlangan langit dan sebaran pendaran
+cahaya buatan dikaji menggunakan lapisan Sky brightness berbasis data NASA Black
+Marble pada Light Pollution Map (Stare, 2025). Observasi warga dari Globe at Night
+melengkapi analisis jika tersedia (Kyba et al., 2023). Potensi dampak cahaya buatan
+pada malam hari terhadap ekosistem nokturnal dikaji melalui pustaka, tanpa
+pengukuran biologis langsung. Jalur pariwisata menilai daya tarik astronomi,
+aksesibilitas, fasilitas, keamanan, pasar sasaran, dan kesiapan masyarakat. Jika
+datanya tersedia, tutupan awan dan kabut dipertimbangkan sebagai faktor visibilitas
+pengamatan yang terpisah dari polusi cahaya.
+
+       Profil kualitas langit dan kesiapan destinasi menjadi masukan bagi matriks
+kelayakan. Keterbatasan cakupan data dicatat dalam perbandingan antarkawasan.
+Ketiadaan observasi tidak digunakan sebagai indikator kualitas langit. Penilaian
+kelayakan menjadi dasar untuk merumuskan rekomendasi pengembangan astrowisata
+dan mitigasi polusi cahaya, termasuk usulan zonasi pelindung dan panduan
+pencahayaan ramah langit gelap. Urutan tahapannya ditunjukkan pada Gambar 3.1.
+                   Gambar 3.1 Alur kerja studi kelayakan destinasi astrowisata.
+
+
+     3.2​     Lokasi dan Waktu Studi
+
+
+Kawasan               Peran                  Koordinat              Elevasi
+
+Bromo–Ranu            Kawasan studi          8,04633° LS;           2.461 mdpl
+Kumbolo (TNBTS,       utama                  112,92328° BT
+Jawa Timur)
+
+TWA Ruteng            Pembanding kualitas 8,60865° LS;              1.157
+(Manggarai, NTT)      langit                 120,46525° BT
+
+
+              Kedua kawasan dinilai dengan parameter dan matriks kelayakan yang sama.
+     Ranu Kumbolo sebagai kawasan studi utama dibahas paling rinci, sedangkan TWA
+     Ruteng berperan sebagai pembanding, baik untuk kualitas langit maupun kelayakan
+     astrowisata. Studi dilaksanakan pada Semester 1 Tahun Akademik 2026/2027 sesuai
+     tahapan KAK (Kunjaya et al., 2026).
+
+
+     3.3​     Metode Evaluasi Kualitas Langit
+
+     3.3.1 Kerangka Evaluasi
+
+              Kualitas langit malam dievaluasi pada kawasan Ranu Kumbolo dengan
+     kawasan TWA Ruteng sebagai pembanding.Evaluasi memakai dua komponen.
+Komponen pertama adalah kecerlangan langit berbasis model dan citra satelit, yang
+memberikan nilai kuantitatif kegelapan langit dan arah sumber skyglow.Komponen
+kedua adalah observasi langsung oleh Citizen melalui Globe at Night, yang memberi
+gambaran empiris dari lapangan.
+
+3.3.2 Evaluasi Kecerlangan Langit Berbasis Satelit (Light Pollution Map)
+
+       Light Pollution Map merupakan platform pemetaan kecerlangan langit malam
+berbasis web. Studi ini menggunakan lapisan Sky Brightness, yaitu model
+kecerlangan langit buatan berbasis produk cahaya malam NASA Black Marble 2.0
+(VNP46A4/VJ146A4). Lapisan ini berbeda dari World Atlas 2015 (Falchi et al.,
+2016). Nilai yang ditampilkan merupakan estimasi model, bukan pengukuran SQM
+langsung (Stare, 2025; Stare, t.t.). Parameter yang diekstraksi adalah:
+   1.​ Kecerlangan langit zenit (SQM,mag/arcsec^2)
+   2.​ Kecerlangan total (B_total,mcd/m^2)
+   3.​ Kecerlangan cahaya buatan (B_artif, μcd/m²)
+   4.​ Rasio cahaya buatan terhadap langit alami
+   5.​ Kelas Bortle (1-9)
+   6.​ Laju perubahan kecerlangan tahunan.
+
+       Selanjutnya dari parameter-parameter ini akan diambil data pada kawasan
+studi serta pembandingnya.Peta spasial skala regional dan diagram all-sky yang
+diperoleh akan dibaca secara kualitatif untuk mengidentifikasikan pusat perkotaan
+yang menjadi sumber skyglow dan arah dominannya pada ketinggian horizon
+rendah.Sementara kurva timeline akan dibaca untuk menunjukan laju pertumbuhan
+cahaya buatan setiap titik.
+
+3.3.3 Evaluasi Berbasis Globe at Night
+
+       Globe at Night (GaN) adalah proyek citizen yang mengumpulkan estimasi
+kecerlangan    langit   malam    dari   pengamat    di berbagai negara.   Pengamat
+membandingkan tampilan rasi bintang target dengan serangkaian peta bintang
+bermagnitudo batas 1 hingga 7, lalu melaporkan limiting magnitudo (LM) bersama
+lokasi,waktu, dan tutupan awan. Semakin besar LM, semakin gelap langit di lokasi
+tersebut. Studi ini memakai dataset GaN tahun 2020-2025 dengan variabel koordinat,
+ketinggian, tanggal dan waktu pengamatan, LM, dan tutupan awan.
+3.3.4 Pengolahan dan Integrasi Data
+
+       Hasil Light Pollution Map dan GaN disajikan berdampingan untuk setiap
+kawasan. Data satelit menjadi dasar kuantitatif utama, sedangkan GaN dipakai
+sebagai pembanding empiris dan pembacaan all-sky sebagai penjelas arah sumber
+skyglow. Hasil kedua komponen ini akan menjadi gambaran kualitas langit di setiap
+kawasan dan akan diteruskan sebagai masukan ke matriks kelayakan.
+
+3.3.5 Keterbatasan Metode
+
+       Pertama, nilai dari langit Light Pollution Map adalah estimasi dan bukan
+pengukuran langsung di lapangan. Kedua, dua kawasan studi dibaca pada epok yang
+berbeda, sehingga nilai TWA Ruteng pada tahun 2025 merupakan estimasi dari kurva
+tren. Ketiga, GaN bersifat subjektif dan jumlah observasinya kecil, dengan sebagian
+nilai LM = 0 yang tidak dapat ditafsirkan, sehingga tidak mendukung inferensi
+statistik. Keempat, setiap kawasan hanya diwakili oleh satu titik sampel.
+
+
+3.4​   Metode Penilaian Potensi Astrowisata
+
+       Penilaian potensi astrowisata dilakukan secara deskriptif-kualitatif yang
+dilengkapi skoring. Data yang digunakan adalah data sekunder, yaitu hasil evaluasi
+kualitas langit AS3106 (subbab 3.3), artikel jurnal, laporan penelitian, data dan
+pengumuman resmi Balai Besar TNBTS, serta data posisi benda langit.
+
+       Penilaian mengacu pada kerangka komponen destinasi 4A (attraction,
+accessibility, amenity, ancillary) (Cooper et al., 2008). Kerangka ini disesuaikan
+dengan kebutuhan astrowisata, karena kualitas langit saja tidak menjamin
+keberhasilan destinasi dan wisatawan astrowisata menuntut muatan pengetahuan serta
+mutu layanan yang tinggi. Aspek yang dinilai adalah:
+    1.​ Daya tarik astronomi: kualitas langit (SQM, Bortle), keterlihatan Bima Sakti,
+       objek langit selatan, hujan meteor, keterbukaan cakrawala, dan etnoastronomi
+       lokal.
+    2.​ Aksesibilitas: moda dan waktu tempuh, serta pembatasan akses (kuota,
+       perizinan, penutupan).
+    3.​ Amenitas: penginapan, fasilitas dasar, listrik, dan fasilitas pengamatan.
+    4.​ Keamanan dan keselamatan: risiko alam, pengawasan, dan pendampingan.
+    5.​ Pasar dan profil wisatawan sasaran: besaran pasar eksisting, segmentasi
+        berdasarkan studi astrowisata terdahulu, dan kesesuaian produk.
+    6.​ Kesiapan masyarakat lokal: kelembagaan wisata, ketersediaan pemandu,
+        dan peran adat.
+
+Sesuai kesepakatan dengan peserta AS3106, parameter polusi cahaya, polusi udara,
+dan keterbukaan langit memakai hasil evaluasi yang sama (subbab 4.1–4.5).
+Kelayakan ekonomi ditinjau secara indikatif tanpa analisis finansial terperinci (subbab
+1.5).
+
+
+3.5​    Metode Penyusunan Matriks Kelayakan (AS3107)
+
+        Matriks kelayakan memadukan parameter teknis lingkungan (dark-sky metric)
+dengan parameter operasional pariwisata, sesuai tujuan KAK (Kunjaya et al., 2026).
+Setiap kriteria diberi bobot dan skor 1–5 menurut rubrik pada Tabel 3.1.
+
+Tabel 3.1 Rubrik penilaian dan bobot matriks kelayakan
+
+                                       Skor 1 (sangat
+        Kriteria           Bobot                          Skor 3 (cukup) Skor 5 (sangat baik)
+                                           kurang)
+
+Kondisi musim                                                              ≥ 6 bulan kering,
+                            10%        ≤ 1 bulan kering 3-4 bulan kering
+tahunan                                                                    langit cerah dominan
+
+                                         Kabut/awan                        Malam cerah hampir
+                                                           Malam cerah
+Kondisi cuaca harian         8%         hampir setiap                      setiap hari saat
+                                                           cukup sering
+                                            malam                          kemarau
+                                         Hanya jalan        Kendaraan      Kendaraan hingga
+Akses                        8%         kaki > 4 jam,      hingga dekat    lokasi, terbuka untuk
+                                        sangat dibatasi        lokasi      semua usia
+
+                                                               SQM
+                                        SQM < 20,00                        SQM ≥ 21,90 (Bortle
+Polusi cahaya               15%                            21,00–21,69
+                                         (Bortle ≥ 6)                      1–2)
+                                                             (Bortle 4)
+
+                                        Dekat sumber         Sesekali      Jauh dari sumber
+Polusi udara                 7%
+                                         industri/asap    terganggu (asap, polutan
+                                                        abu vulkanik)
+                                                        Zenit terbuka,
+                                       Hanya zenit        sebagian       Cakrawala terbuka
+Keterbukaan langit         10%
+                                          terlihat       cakrawala       hampir 360°
+                                                          terhalang
+                                       Curam, tidak      Area datar      Area datar luas dan
+Kontur tanah                5%
+                                      ada area datar       terbatas      stabil
+Ketersediaan
+pemandu wisata                                          Ada pemandu Pemandu terlatih
+                            7%          Tidak ada
+berpengetahuan                                             umum          astronomi
+astronomi
+                                        Tidak ada
+Budaya masyarakat                                        Ada, belum      Etnoastronomi kuat
+                            5%        budaya terkait
+setempat                                                  dikemas        dan sudah dikemas
+                                          langit
+                                                       Berkemah/home Penginapan ramah
+Fasilitas penginapan        7%          Tidak ada        stay di luar    langit malam di
+                                                            lokasi       lokasi
+                                                                         Lengkap, termasuk
+Fasilitas pendukung                                    Fasilitas dasar
+                            8%          Tidak ada                        alat dan pusat
+wisata                                                     terbatas
+                                                                         informasi
+Keamanan dan                           Risiko tinggi
+                                                       Ada risiko, ada Risiko rendah, SOP
+keselamatan                10%            tanpa
+                                                       pendampingan darurat lengkap
+wisatawan                              pengawasan
+Total                     100%
+
+Skor 2 dan 4 diberikan untuk kondisi di antara deskriptor yang berdekatan. Bulan
+kering pada kriteria 1 mengacu pada klasifikasi Schmidt–Ferguson, dan ambangnya
+disesuaikan dengan iklim dataran tinggi Indonesia yang umumnya hanya memiliki
+3–4 bulan kering. Ambang SQM pada kriteria polusi cahaya mengikuti klasifikasi
+Bortle (Bortle, 2001) sebagaimana dipakai Light Pollution Map.
+
+Perhitungan: Nilai Kelayakan = Σ (bobot × skor). Hasilnya berada pada skala 1–5 dan
+langsung dibaca kategorinya:
+Nilai Kelayakan (1–5)      Kategori
+       ≥ 4,00            Sangat layak
+      3,00–3,99             Layak
+      2,00–2,99         Layak bersyarat
+       < 2,00            Belum layak
+                                     BAB IV​
+                        HASIL DAN PEMBAHASAN
+
+
+4.1​    Data Lightpollutionmap
+
+4.1.1​ Deskripsi Data
+
+       Light Pollution Map merupakan platform pemetaan kecerlangan langit malam
+berbasis web. Lapisan Sky Brightness yang digunakan dalam studi ini merupakan
+model berbasis produk cahaya malam NASA Black Marble 2.0 (VNP46A4/VJ146A4),
+yang berbeda dari lapisan World Atlas 2015 (Falchi et al., 2016). Platform
+menyediakan estimasi kecerlangan langit zenit serta diagram all-sky untuk membantu
+interpretasi distribusi cahaya buatan (Stare, 2025; Stare, t.t.).
+
+       Parameter kuantitatif yang diekstraksi pada studi ini meliputi kecerlangan
+                                                                                   2
+langit zenit dalam satuan magnitudo per detik busur kuadrat (𝑆𝑄𝑀, 𝑚𝑎𝑔/𝑎𝑟𝑐𝑠𝑒𝑐 ),
+                                            2
+kecerlangan total (𝐵𝑡𝑜𝑡𝑎𝑙 dalam 𝑚𝑐𝑑/𝑚 ), kontribusi cahaya buatan murni (𝐵𝑎𝑟𝑡𝑖𝑓
+
+dalam μcd/m2,      rasio cahaya buatan terhadap kecerlangan langit alami (
+                                                                    2
+𝑅 = 𝐵𝑎𝑟𝑡𝑖𝑓/𝐵𝑎𝑙𝑎𝑚𝑖, dengan latar alami standar ≈ 0, 171 𝑚𝑐𝑑/𝑚 ), kelas skala Bortle
+
+(1–9) (Bortle, 2001), serta laju perubahan kecerlangan tahunan (timeline) pada rentang
+2012–2025.
+
+4.1.2​ Pengolahan dan Ekstraksi Data
+
+       Pada Ekstraksi nilai piksel dilakukan pada dua titik sampel yang
+merepresentasikan masing-masing kandidat kawasan studi:
+
+    1.​ Kawasan Bromo–Ranu Kumbolo, diwakili oleh titik pengamatan Ranu
+                                                   ◦                ◦
+        Kumbolo pada koordinat − 8, 04633 𝐿𝑆; 112, 92328 𝐵𝑇 dengan elevasi
+        2. 461𝑚𝑑𝑝𝑙.
+
+    2.​ Kawasan Pembanding TWA Ruteng, diwakili oleh titik di sekitar pusat
+                                                            ◦            ◦
+        kawasan Ruteng pada koordinat − 8, 60865 𝐿𝑆; 120, 46525 𝐵𝑇 dengan
+        elevasi 1. 157𝑚𝑑𝑝𝑙.
+       Sebagai catatan analisis sensitivitas temporal, ekstraksi pada Ranu Kumbolo
+menggunakan epok proyeksi tahun 2025, sedangkan data titik TWA Ruteng terekam
+pada epok dasar tahun 2012. Untuk menjaga kesetaraan perbandingan, nilai SQM
+TWA Ruteng pada tahun 2025 turut diestimasi menggunakan kurva tren degradasi
+tahunan (timeline) yang tersedia pada platform tersebut. Selain nilai numerik pada
+arah zenit, dilakukan pula pembacaan kualitatif terhadap peta spasial skala regional
+serta diagram All-sky untuk mengidentifikasi arah sumber skyglow dominan pada
+ketinggian horizon rendah.
+
+4.1.3​ Hasil Kawasan Bromo, Ranu Kumbolo
+
+   Tabel 4.1 Ringkasan parameter kecerlangan langit dari Light pollution map pada
+                                     kedua kawasan studi
+
+                                      Kawasan Bromo–Ranu     Kawasan Pembanding TWA
+            Parameter
+                                             Kumbolo                   Ruteng
+
+  Koordinat (LS;BT)                -8,04633o; 112,92328o     -8,60865o; 120,46525o
+
+  Elevasi                          2.461 mdpl                1.157 mdpl
+
+  Tahun Referensi Data             2025                      2012 (estimasi 2025)
+
+                                                       2                         2
+  Nilai SQM Zenit                  21, 47 𝑚𝑎𝑔/𝑎𝑟𝑐𝑠𝑒𝑐         21, 71 𝑚𝑎𝑔/𝑎𝑟𝑐𝑠𝑒𝑐
+
+                                                             Kelas 3 (2012); estimasi kelas
+  Skala Bortle                     Kelas 4
+                                                           4 (2025)
+
+  Total Brightness (𝐵𝑡𝑜𝑡𝑎𝑙)        0, 279 𝑚𝑐𝑑/𝑚
+                                                   2
+                                                             0, 223 𝑚𝑐𝑑/𝑚
+                                                                             2
+
+
+
+  Artificial Brightness (𝐵𝑎𝑟𝑡𝑖𝑓)   108 μcd/m2                51,9 μcd/m2
+
+
+  Rasio Cahaya Buatan (𝑅)          0, 632                    0, 303
+
+  Laju Pertumbuhan Cahaya          +4,92%/ tahun             +7,16%/ tahun
+
+
+       Pada epok 2025, titik Ranu Kumbolo memiliki kecerlangan langit zenit
+sebesar 21,47 mag/arcsec2 yang tergolong ke dalam Kelas Bortle 4 (langit transisi
+perdesaan/langit gelap pegunungan). Kontribusi cahaya buatan tercatat sebesar 108
+μcd/m2 dengan rasio 0, 632 terhadap kecerlangan alami, yang menandakan bahwa
+pendaran cahaya buatan telah menambah sekitar 63,2% kecerlangan di atas latar
+belakang langit alami pada arah zenit.
+
+
+
+
+ Gambar 4.1 Sebaran spasial kecerlangan langit regional di sekitar kawasan Taman
+                          Nasional Bromo Tengger Semeru
+
+
+
+
+ Gambar 4.2 Parameter kecerlangan langit zenit, diagram All-sky, dan tren temporal
+                             Ranu Kumbolo tahun 2025.
+
+       Secara spasial (Gambar 4.1), kawasan Taman Nasional Bromo Tengger
+Semeru (TNBTS) berada di tengah kepungan beberapa pusat aglomerasi perkotaan
+besar di Jawa Timur, yaitu Malang dan Batu di sisi barat, Pasuruan dan Probolinggo
+di sisi utara, serta Lumajang di sisi tenggara. Elevasi lokasi yang mencapai
+2. 461 𝑚𝑑𝑝𝑙 mengurangi ketebalan kolom atmosfer penghambur di atas pengamat
+sehingga area tepat di sekitar zenit masih terjaga relatif gelap (ditunjukkan oleh zona
+biru pada pusat diagram All-sky Gambar 4.2). Namun, cincin merah pekat yang
+mengelilingi seluruh tepi luar diagram All-sky mengonfirmasi bahwa pendaran
+skyglow horizontal dari kota-kota besar tersebut tetap merambat masuk dan
+mengganggu visibilitas objek astronomi pada sudut elevasi rendah di hampir seluruh
+arah mata angin. Dari sisi temporal, kawasan ini mengalami tren peningkatan
+kecerlangan buatan sebesar +4,92% per tahun sejak 2012.
+
+4.1.4​ Hasil Kawasan Pembanding TWA Ruteng
+
+       Berbeda dengan TNBTS yang dikelilingi aglomerasi perkotaan luas, peta
+spasial TWA Ruteng (Gambar 4.3) memperlihatkan pola kubah cahaya terisolasi
+(isolated light dome) yang berpusat di area permukiman Kota Ruteng dan dikelilingi
+oleh bentang alam gelap yang sangat luas di sisi luarnya. Pada basis data tahun 2012
+(Gambar 4.4), titik ini mencatat nilai SQM sebesar 21,71 mag/arcsec2 (Kelas Bortle 3)
+dengan kontribusi cahaya buatan hanya 51,9 μcd/m2 dan rasio 0, 303.
+
+
+
+
+Gambar 4.3 Sebaran spasial kecerlangan langit terlokalisasi di sekitar kawasan TWA
+                           Ruteng, Nusa Tenggara Timur.
+ Gambar 4.4 Parameter kecerlangan langit zenit, diagram All-sky, dan tren temporal
+                                  kawasan Ruteng.
+
+       Keunggulan utama TWA Ruteng terlihat pada diagram All-sky (Gambar 4.4):
+pendaran cahaya merah hanya terkonsentrasi tipis pada sebagian kecil sisi horizon
+yang mengarah langsung ke pusat kota, sedangkan mayoritas kubah langit hingga
+ketinggian sudut rendah masih didominasi zona biru dan hijau. Meski demikian, kurva
+timeline menunjukkan bahwa laju pertumbuhan polusi cahaya di titik ini mencapai
++7,16% per tahun yang mana lebih cepat dibandingkan Ranu Kumbolo, sehingga pada
+tahun 2025 nilai SQM di titik pusatnya telah terdegradasi ke kisaran 21,44
+mag/arcsec2. Kondisi ini mengindikasikan bahwa meskipun titik di dekat permukiman
+Ruteng mulai mengalami tekanan urbanisasi lokal, wilayah penyangga hutan lindung
+TWA Ruteng di luar pusat kota masih menyimpan potensi langit gelap alami yang
+jauh lebih bebas dari gangguan skyglow regional.
+
+
+4.2​   Data Globe at Night
+
+4.2.1​ Deskripsi Data
+
+       Globe at Night (GaN) adalah proyek citizen science yang mengumpulkan
+estimasi kecerlangan langit malam dari pengamat di berbagai negara. Pengamat
+membandingkan tampilan rasi bintang target dengan serangkaian peta bintang
+bermagnitudo batas 1 hingga 7, kemudian melaporkan limiting magnitude (LM)
+bersama lokasi, waktu, dan tutupan awan (Kyba et al., 2023). Semakin besar nilai
+LM, semakin banyak bintang redup yang terlihat dan semakin gelap langit di lokasi
+tersebut.
+
+        Studi ini menggunakan dataset GaN tahun 2020–2025 yang berisi 124.105
+observasi global, dengan 1.615 observasi berasal dari Indonesia. Variabel yang
+dimanfaatkan adalah koordinat, ketinggian, tanggal dan waktu pengamatan, LM, dan
+tutupan awan.
+
+4.2.2​ Pengolahan Data
+
+        Observasi diekstraksi berdasarkan jarak lingkaran besar (rumus Haversine)
+dari titik pusat tiap kawasan. Tahapan penyaringan data adalah sebagai berikut.
+
+             1.​ Nilai penanda data kosong (−9999) dikeluarkan.
+
+             2.​ Nilai LM = 0 dikeluarkan dari analisis utama karena berada di luar
+                  skala peta bintang GaN (1–7). Jumlahnya tetap dilaporkan sebagai
+                  analisis sensitivitas.
+
+             3.​ Radius 25 km digunakan sebagai batas kawasan inti, sedangkan radius
+                  50 km digunakan sebagai batas analisis utama untuk mengimbangi
+                  sebaran data yang jarang.
+
+4.2.3​ Hasil Kawasan Bromo-Ranu Kumbolo
+
+                     Tabel 4.2 Ringkasan observasi GaN di sekitar Bromo
+
+            Parameter                      Radius 25 km            Radius 50 km
+
+
+  Jumlah observasi                              3                         13
+
+
+  Jumlah LM valid (1–7)                         3                          6
+
+
+  Jumlah LM = 0                                 0                          7
+
+
+  Rata-rata LM valid                           3,33                       2,67
+
+
+  Median LM valid                               3                         2,5
+  Rentang LM valid                        2–5                          1–5
+
+
+
+       Pada radius 25 km terdapat tiga observasi, yaitu LM 5 pada jarak 10,7 km
+(Agustus 2024) serta LM 3 dan LM 2 pada jarak 24,3 km (Maret 2022). Ketiganya
+berada pada ketinggian sekitar 1.100 m dan seluruhnya dilaporkan dalam kondisi
+langit cerah. Pada radius 50 km terdapat 13 observasi; enam di antaranya valid
+(rata-rata LM 2,67) dan tujuh bernilai 0. Ketujuh nilai nol berasal dari pengamatan
+bulan September 2023 di sisi barat kawasan (±33–44 km dari Bromo) pada ketinggian
+450–750 m dan tidak dapat ditafsirkan sebagai kualitas langit.
+
+       LM tertinggi (5) berasal dari titik berketinggian sekitar 1.100 m, sedangkan
+tiga titik berketinggian rendah (di bawah 60 m, berjarak 34–45 km) melaporkan LM
+1–3. Namun dua observasi lain pada ketinggian sekitar 1.100 m hanya mencatat LM
+2–3, sehingga hubungan antara ketinggian atau jarak dari permukiman dan LM belum
+dapat disimpulkan. Rata-rata LM GaN (2,7–3,3) juga tampak lebih rendah daripada
+kondisi langit Bortle 4 pada data satelit (subbab 4.1). Dengan jumlah data sekecil ini,
+hasilnya hanya dapat dibaca sebagai indikasi, bukan kesimpulan statistik.
+
+
+
+
+                 Gambar 4.5 Sebaran LM terhadap jarak dari Bromo
+4.2.4​ Hasil Kawasan Pembanding TWA Ruteng
+
+       Tidak ditemukan satu pun observasi GaN dalam radius 150 km dari Ruteng
+pada periode 2020–2025. Observasi terdekat berada di Flores bagian timur
+(Magepanda) pada jarak sekitar 173 km, dan seluruh rentang wilayah Nusa Tenggara
+(115°–125° BT) hanya memiliki 16 observasi pada periode yang sama. Dengan
+demikian, kualitas langit TWA Ruteng tidak dapat dinilai dari data GaN.
+
+       Ketiadaan data ini sendiri merupakan temuan: kawasan tersebut belum
+tercakup oleh partisipasi warga dalam proyek GaN. Kualitas langit TWA Ruteng
+karenanya dinilai melalui data satelit pada subbab 4.1 (SQM zenit 21,71 mag/arcsec²
+pada epok 2012 dan estimasi 21,44 pada 2025), dan kesenjangan ini menjadi alasan
+untuk mendorong kampanye pengamatan di kawasan tersebut sebagai bagian dari
+rekomendasi.
+
+
+4.3​   Perbandingan dan Validasi Data
+
+Nilai SQM dari Light Pollution Map dibandingkan dengan LM dari Globe at Night
+melalui klasifikasi Bortle. Klasifikasi ini memuat rentang magnitudo batas mata
+telanjang (NELM) untuk setiap kelas (Bortle, 2001).
+
+            Parameter                    Ranu Kumbolo             TWA Ruteng
+                                                              21,71 (2012); estimasi
+  SQM zenit (Light Pollution Map) 21,47 mag/arcsec² (2025)
+                                                                   21,44 (2025)
+                                                               3 (2012); estimasi 4
+            Kelas Bortle                         4
+                                                                      (2025)
+                                                                  6,6–7,0 (2012);
+  NELM yang diharapkan (Bortle,
+                                              6,1–6,5            estimasi 6,1–6,5
+               2001)
+                                                                      (2025)
+  LM rata-rata GaN (radius 25 / 50
+                                            3,33 / 2,67           Tidak ada data
+                km)
+
+Selisih terhadap batas bawah NELM      ≈ 2,8–3,4 magnitudo                —
+LM rata-rata GaN di sekitar Bromo (2,7–3,3) jauh lebih rendah daripada NELM yang
+diharapkan untuk Bortle kelas 4, dan setara dengan langit perkotaan terang (Bortle,
+2001). Selisih ini tidak menunjukkan bahwa data satelit keliru. Perbedaan tersebut
+terutama disebabkan oleh hal-hal berikut.
+
+1.​    Lokasi berbeda. Tidak ada observasi GaN di Ranu Kumbolo. Observasi
+terdekat berjarak 10–45 km dari pusat kawasan, berada pada ketinggian sekitar
+50–1.100 m, dan dekat permukiman. Titik satelit berada di 2.461 mdpl.
+2.​    Hubungan tak linear. Kemampuan mata mendeteksi bintang tidak hanya
+bergantung pada kecerlangan langit, tetapi juga pada transparansi atmosfer dan
+karakteristik penglihatan pengamat (Cinzano et al., 2001).
+3.​    Kondisi pengamatan. LM GaN dipengaruhi fase Bulan, awan tipis, dan
+adaptasi gelap, sedangkan model satelit merepresentasikan malam tanpa Bulan pada
+arah zenit.
+4.​    Sampel kecil. Hanya terdapat 3–6 LM valid, dan 7 nilai LM = 0 tidak dapat
+ditafsirkan.
+
+Dengan demikian, data Light Pollution Map tetap menjadi dasar kuantitatif utama.
+Observasi GaN dibaca sebagai indikasi bahwa permukiman di sekeliling TNBTS
+sudah memiliki langit terang, sejalan dengan cincin skyglow pada diagram all-sky
+(Gambar 4.2). Untuk TWA Ruteng, validasi silang tidak dapat dilakukan karena tidak
+ada observasi GaN dalam radius 150 km.
+
+
+4.4​    Dampak ALAN terhadap Ekosistem Nokturnal dan Kualitas Langit
+
+        Rasio R = 0,632 berarti cahaya buatan sudah menambah sekitar 63%
+kecerlangan di atas langit alami pada zenit Ranu Kumbolo. Nilai ini jauh melampaui
+batas 10% yang ditetapkan IAU untuk observatorium besar (subbab 2.1.2), meskipun
+langitnya masih tergolong Bortle 4. Jika laju +4,92% per tahun bertahan, SQM zenit
+akan turun menjadi sekitar 21,24 pada 2035 (R ≈ 1,02) dan 20,94 pada 2045 (R ≈
+1,65). Perhitungan ini mengasumsikan laju konstan, B_alami = 0,171 mcd/m², dan m
+= −2,5 log₁₀(B_total / 108.000 cd/m²). Artinya, dalam sekitar sepuluh tahun cahaya
+buatan akan melampaui kecerlangan alami. Proyeksi ini sejalan dengan tren global:
+luas permukaan yang diterangi cahaya buatan bertambah sekitar 2,2% per tahun
+(Kyba et al., 2017), dan kecerlangan langit naik 7–10% per tahun menurut data warga
+(Kyba et al., 2023). Cahaya di TWA Ruteng tumbuh lebih cepat (+7,16% per tahun),
+sehingga keunggulannya pada 2012 menyusut menjadi setara Ranu Kumbolo pada
+2025.
+
+         Cahaya buatan juga mengganggu siklus terang–gelap alami yang menjadi
+acuan ritme biologis, dan dipandang sebagai ancaman bagi keanekaragaman hayati
+(Hölker et al., 2010; Gaston et al., 2012). Meta-analisis Sanders et al. (2021)
+menemukan respons kuat pada kadar hormon, waktu mulai aktivitas harian, dan sifat
+sejarah hidup, bahkan pada tingkat cahaya rendah. Di Ranu Kumbolo, sumber ALAN
+ada dua. Yang pertama adalah skyglow regional dari kota-kota sekitar, yang redup
+tetapi menyebar dan berlangsung terus-menerus. Yang kedua adalah cahaya lokal dari
+senter, lampu tenda, dan Ranupani. Cahaya lokal ini terang pada jarak dekat dan
+berpotensi mengganggu serangga, amfibi, dan burung di tepi danau, serta macan tutul
+jawa yang sudah tertekan oleh aktivitas manusia (Ariyanto et al., 2024). Dengan kuota
+hingga 200 pendaki per hari di satu cekungan danau, pengendalian cahaya lokal
+menjadi mitigasi yang paling cepat berdampak dan sepenuhnya berada dalam kendali
+pengelola. Meski begitu, besaran dampak biologisnya di lokasi masih memerlukan
+survei ekologi lanjutan.
+
+
+4.5​     Pembahasan Umum Kualitas Langit Kawasan
+
+         Kualitas langit Ranu Kumbolo tergolong baik pada zenit tetapi terdegradasi
+di cakrawala. Nilai SQM 21,47 mag/arcsec² (Bortle 4) memungkinkan Bima Sakti
+terlihat jelas dengan mata telanjang (Bortle, 2001), dan elevasi 2.461 mdpl menjadi
+faktor pelindung utama. Namun, kawasan ini dikepung aglomerasi perkotaan Jawa
+Timur sehingga skyglow masuk dari hampir segala arah pada elevasi rendah dan
+tumbuh sekitar 5% per tahun. Pola ini serupa dengan Observatorium Bosscha, yang
+kualitas langitnya turun seiring pertumbuhan kota di sekitarnya (Herdiwijaya et al.,
+2020).
+
+         TWA Ruteng memperlihatkan kubah cahaya yang terisolasi pada satu arah,
+sehingga lebih mudah dimitigasi. Meski demikian, pertumbuhan cahayanya lebih
+cepat. Perbandingan ini menunjukkan bahwa pola sebaran sumber cahaya sama
+pentingnya dengan nilai SQM zenit. Hasil ini diteruskan ke matriks kelayakan sebagai
+berikut: polusi cahaya mendapat skor 3, keterbukaan langit skor 3, dan polusi udara
+skor 4.
+
+4.6 ​     Profil Potensi Astrowisata dan Analisis Pasar
+
+          Dari sisi daya tarik, pusat galaksi mencapai ketinggian sekitar 69° saat transit
+pada lintang ±8° LS dan berada tinggi di langit selama musim kemarau. Awan
+Magellan Besar hanya mencapai sekitar 28°, sehingga mudah terhalang punggungan
+bukit dan skyglow. Daya tarik khas lainnya adalah:
+    ●​ pantulan langit di permukaan danau pada malam tanpa angin;
+    ●​ hujan meteor musim kemarau, yaitu Eta Aquariid dan Delta Aquariid Selatan;
+    ●​ embun beku pada puncak kemarau (Balai Besar TNBTS, 2024);
+    ●​ kalender lunisolar Tengger (Ihtiyati, 2021), yang menentukan Yadnya Kasada
+          saat purnama dan Unan-unan setiap lima tahun (Sejati et al., 2023), sehingga
+          dapat menjadi materi interpretasi budaya–langit.
+
+          Kendala utamanya ada pada sisi operasional. Akses hanya dengan berjalan
+kaki, kuotanya 200 orang per hari, pemandu wajib, dan jalur ditutup secara berkala
+(Balai Besar TNBTS, 2025a, 2026). Akomodasi di lokasi hanya berupa tenda, dan
+risiko utamanya adalah hipotermia serta aktivitas Semeru.
+
+          Pasar wisata Bromo cukup besar: kunjungannya lebih dari 320 ribu orang pada
+semester I 2025 (Balai Besar TNBTS dalam Antara, 2025), dan Semeru menjadi
+tujuan terpopuler kedua setelah Bromo (Kurniawan, 2024). Dengan kuota 200 orang
+per hari, batas teoritis kunjungan Ranu Kumbolo adalah 73.000 orang per tahun jika
+jalur dibuka selama 365 hari. Angka ini bukan kapasitas efektif maupun proyeksi
+kunjungan karena belum memperhitungkan penutupan jalur dan realisasi permintaan.
+Karena keterbatasan akses dan kuota, strategi yang diusulkan adalah nilai tinggi
+dengan volume rendah. Sasaran utamanya adalah pendaki sebagai wisatawan
+pelengkap, ditambah active stargazer dan astrofotografer, yang menjadi segmen
+terbesar di Alqueva (Rodrigues et al., 2015). Komunitas astronomi amatir
+(Escario-Sierra et al., 2026) dan wisatawan mancanegara minat khusus menjadi
+segmen sekunder. Produk yang diusulkan adalah paket "Malam Langit Semeru" 2 hari
+1 malam pada musim kemarau sekitar Bulan baru. Isinya pengenalan langit oleh
+        pemandu PPGST terlatih, lokakarya astrofotografi, dan cerita langit Tengger bersama
+        komunitas adat, dengan Ranupani sebagai basecamp.
+
+                 Masyarakat Tengger Ranupani memiliki ikatan kuat dengan Ranu Kumbolo
+        (Putranto, 2019) dan kelembagaan adat yang berpengaruh (Balai Besar TNBTS,
+        2025b). Pengetahuan ekologi mereka juga sudah disebarkan melalui sekolah dan
+        program taman nasional (Susanto & Numata, 2023), sehingga jalur yang sama dapat
+        dipakai untuk pelatihan interpretasi langit. Pengalaman di Karoo, Afrika Selatan
+        (Jacobs et al., 2020), menunjukkan bahwa pendapatan tambahan dapat mengalir ke
+        pemandu, porter, dan homestay tanpa harus menambah jumlah pengunjung.
+
+                 TWA Ruteng menawarkan model yang berbeda. Danau Ranamese dan puncak
+        Golo Lusang dapat dicapai melalui jalan Trans Flores sekitar 30 menit dari Kota
+        Ruteng, dan kawasan ini menjadi habitat celepuk flores yang endemik. Namun,
+        iklimnya lebih basah (174 hari hujan per tahun), kaitan budaya Manggarai dengan
+        langit belum terdokumentasi, dan jumlah kunjungannya masih rendah (Pasang et al.,
+        2022).
+
+        4.7 ​    Matriks Kelayakan Ranu Kumbolo dan TWA Ruteng
+
+                 Kedua kawasan dinilai dengan rubrik dan bobot yang sama (Tabel 3.1), dan
+        hasilnya disajikan pada Tabel 4.4.
+
+                                              Ranu                      Dasar skor (RK /
+        Kriteria             Bobot                          Ruteng
+                                             Kumbolo                          Ruteng)
+                                                                      RK: iklim regional
+Kondisi musim                                                         basah, skor
+                              10%               3             3
+tahunan                                                               sementara; Ruteng: 3
+                                                                      bulan kering
+                                                                      Malam kemarau cerah
+Kondisi cuaca harian           8%               3             2       / 174 hari hujan per
+                                                                      tahun
+                                                                      Jalan kaki berkuota /
+Akses                          8%               2             4
+                                                                      jalan raya
+Polusi cahaya                 15%               3             3       SQM 21,47 / ≈21,44
+                                                                        (titik dekat kota)
+                                                                        Jauh dari kawasan
+Polusi udara                   7%               4               4
+                                                                        industri
+                                                                        Skyglow dari banyak
+Keterbukaan langit            10%               3               4
+                                                                        arah / dari satu arah
+                                                                        Tepi danau datar /
+Kontur tanah                   5%               4               3
+                                                                        lereng curam
+Ketersediaan
+                                                                        PPGST belum terlatih
+pemandu wisata
+                               7%               2               1       / belum ada sistem
+berpengetahuan
+                                                                        pemandu
+astronomi
+                                                                        Kalender Tengger /
+Budaya masyarakat
+                               5%               4               3       kaitan langit belum
+setempat
+                                                                        terdokumentasi
+                                                                        Tenda / penginapan di
+Fasilitas penginapan           7%               2               3
+                                                                        Kota Ruteng
+Fasilitas pendukung                                                     Terbatas / dekat
+                               8%               2               3
+wisata                                                                  layanan kota
+
+                                                                         Hipotermia dan
+Keamanan dan
+                                                                         vulkanik / dekat
+keselamatan                   10%               3               4
+                                                                         jalan dan layanan
+wisatawan
+                                                                         kesehatan
+
+Nilai Kelayakan              100%              2,87           3,13
+
+                                              Layak
+Kategori                                                     Layak
+                                            Bersyarat
+
+
+
+
+                Ranu Kumbolo memperoleh nilai 2,87 (layak bersyarat), sedangkan TWA
+         Ruteng memperoleh nilai 3,13 (layak). Pada kriteria lingkungan seperti musim, polusi
+         cahaya, dan polusi udara, skor kedua kawasan hampir sama, sehingga perbedaannya
+         terutama berasal dari akses, penginapan, fasilitas, dan keamanan. Modal langit Ranu
+         Kumbolo sudah ada, tetapi tertahan oleh akses, pemandu, dan fasilitas. Kelemahan ini
+relatif mudah diperbaiki. Pelatihan pemandu (skor 2 → 4) dan penyediaan fasilitas
+sederhana (2 → 3) saja sudah menaikkan nilainya menjadi sekitar 3,09, atau kategori
+layak. Sebaliknya, polusi cahaya adalah kriteria berbobot terbesar dan terus
+memburuk, sehingga perlindungan langit menjadi syarat mutlak. Skor polusi cahaya
+TWA Ruteng kemungkinan terlalu rendah karena titik sampelnya berada dekat kota.
+Jika skor itu naik menjadi 4, nilainya menjadi sekitar 3,28, tetapi pertumbuhan cahaya
++7,16% per tahun membuat keunggulan tersebut rentan hilang. Pelajaran bagi Ranu
+Kumbolo adalah bahwa titik pengamatan yang dapat dijangkau kendaraan sangat
+menentukan kelayakan, sehingga Ranupani penting sebagai basecamp. Skor kedua
+kawasan masih merupakan usulan berbasis data sekunder dan perlu disepakati
+kelompok.
+
+
+4.8 ​   Rekomendasi Mitigasi Polusi Cahaya dan Pengembangan Astrowisata
+
+        Mitigasi diusulkan mengikuti pola zona inti–penyangga International Dark
+Sky Reserve (DarkSky International, 2023):
+    ●​ Zona inti (danau dan area kemah): tanpa lampu luar ruang permanen, hanya
+        senter merah atau redup yang diarahkan ke bawah, dan pembatasan lampu
+        terang   setelah pukul 20.00,      dengan   pengecualian untuk kebutuhan
+        keselamatan, medis, dan keadaan darurat.
+    ●​ Zona penyangga (jalur pendakian dan Ranupani): lampu tertutup penuh,
+        berwarna hangat, seperlunya, dan memakai pengatur waktu. Ketentuan ini
+        sesuai dengan praktik yang dirumuskan Falchi et al. (2011): tidak
+        memancarkan cahaya ke atas, tidak berlebih, dan hanya menyala di area dan
+        waktu yang perlu. Ketentuan ini juga sesuai dengan lima prinsip pencahayaan
+        luar ruang yang bertanggung jawab (DarkSky International & IES, 2020).
+    ●​ Zona luar (kota dan kabupaten sekitar): advokasi regulasi penerangan jalan
+        umum dan reklame.
+
+Langkah pendukungnya adalah:
+    ●​ Stasiun SQM permanen dan laporan Globe at Night oleh pendaki dan PPGST
+        (Kyba et al., 2023), juga di Ruteng;
+    ●​ Pelatihan interpretasi astronomi bagi pemandu (Fayos-Solá et al., 2014);
+    ●​ Pengemasan etnoastronomi Tengger bersama tokoh adat (Astina et al., 2021);
+●​ Dalam jangka panjang, penjajakan status International Dark Sky Park atau
+   Reserve untuk TNBTS.
+                                          BAB V
+                                     PENUTUP
+
+
+5.1​   Kesimpulan
+
+    1.​ Kualitas langit Ranu Kumbolo tergolong baik pada zenit, dengan SQM 21,47
+       mag/arcsec² (Bortle 4). Namun, cahaya buatan telah menambah sekitar 63%
+       kecerlangan di atas langit alami dan tumbuh +4,92% per tahun. Sumbernya
+       adalah aglomerasi Malang–Batu, Pasuruan–Probolinggo, dan Lumajang. TWA
+       Ruteng semula lebih gelap (21,71 pada 2012), tetapi pertumbuhan cahayanya
+       yang lebih cepat (+7,16% per tahun) membuat kualitasnya pada 2025
+       diperkirakan setara Ranu Kumbolo. Data Globe at Night di sekitar Bromo
+       terbatas dan hanya dapat menjadi indikasi pendukung.
+    2.​ ALAN menurunkan kontras langit terutama di cakrawala. Jika tren berlanjut,
+       cahaya buatan akan melampaui kecerlangan alami dalam sekitar satu dekade.
+       Berdasarkan kajian pustaka, ALAN dari skyglow regional maupun aktivitas
+       berkemah berpotensi mengganggu fisiologi dan pola aktivitas satwa nokturnal,
+       termasuk di habitat macan tutul jawa.
+    3.​ Ranu Kumbolo memiliki daya tarik astronomi yang kuat (Bima Sakti,
+       pantulan danau, dan etnoastronomi Tengger) serta dekat dengan pasar wisata
+       Bromo yang besar. Meski demikian, akses yang terbatas kuota, pemandu yang
+       belum terlatih astronomi, dan fasilitas yang minim membatasi kesiapannya.
+    4.​ Matriks kelayakan menghasilkan nilai 2,87 dari skala 1–5 (layak bersyarat).
+       Hambatan utamanya ada pada akses, pemandu, dan fasilitas, bukan pada
+       kualitas   langitnya.   Strategi    mitigasi   yang   sesuai   adalah   zonasi
+       inti–penyangga–luar, penerapan prinsip pencahayaan ramah langit gelap, dan
+       pemantauan kualitas langit secara berkala. Sebagai pembanding, TWA Ruteng
+       memperoleh nilai 3,13 (layak). Kriteria lingkungannya hampir setara dengan
+       Ranu Kumbolo, dan keunggulannya terutama berasal dari akses jalan raya
+       serta kedekatan dengan fasilitas kota. Kelemahannya terletak pada cuaca yang
+       lebih sering hujan dan belum adanya sistem pemandu.
+5.2​   Saran
+
+    1.​ Pengelola (BB TNBTS): menetapkan aturan cahaya di zona inti, melatih
+       PPGST dalam interpretasi astronomi, dan memasang stasiun SQM.
+    2.​ Pemerintah daerah: menyusun regulasi penerangan jalan umum ramah langit
+       gelap di kabupaten/kota sekitar TNBTS dan mendukung retrofit lampu di
+       Ranupani.
+    3.​ Masyarakat lokal: mengembangkan paket astrowisata berbasis desa dan
+       etnoastronomi Tengger sesuai aturan adat.
+    4.​ Studi lanjutan: melakukan pengukuran SQM langsung di lokasi, memakai
+       data tutupan awan bulanan, melakukan survei ekologi dampak ALAN,
+       menyebarkan kuesioner pasar kepada pendaki, serta melakukan pengamatan di
+       TWA Ruteng.
+                                        REFERENSI
+
+Ambi, F. N., Sutadji, H. I., Geru, A. S., & Louk, A. C. (2020). Analisis kecenderungan
+           (trend) suhu udara dan curah hujan di Pulau Flores (Labuan Bajo, Ruteng,
+           Maumere, dan Larantuka). Jurnal Fisika: Fisika Sains dan Aplikasinya, 5(1),
+           42–56. https://doi.org/10.35508/fisa.v5i1.1962
+
+Angeloni, R., Uchima-Tamayo, J. P., Jaque Arancibia, M., Ruiz-Carmona, R., Fernández
+           Olivares, D., Sanhueza, P., Damke, G., Moyano, R., Firpo, V., Fuentes, J., &
+           Sayago, J. (2024). Toward a spectrophotometric characterization of the
+           Chilean night sky: A first quantitative assessment of ALAN across the
+           Coquimbo      region.       The   Astronomical        Journal,      167(2),   67.
+           https://doi.org/10.3847/1538-3881/ad165c
+
+Antara. (2024, 24 Januari). Kunjungan wisatawan ke Bromo pada 2023 [Data Balai Besar
+           TNBTS].
+           https://www.antaranews.com/berita/3930348/kunjungan-wisatawan-ke-bromo-
+           pada-2023-capai-368507-orang
+
+Antara. (2025). Kunjungan wisatawan ke Bromo di semester I 2025 meningkat [Data
+           Balai                             Besar                                  TNBTS].
+           https://jatim.antaranews.com/berita/944269/kunjungan-wisatawan-ke-bromo-d
+           i-semester-i-2025-meningkat
+
+Ariyanto, A. C., Wang, T., Skidmore, A. K., Wibisono, H. T., Widodo, F. A., Firdaus, A.
+           Y., Wiharisno, Y., Koliq, N., & Murdyatmaka, W. (2024). Range-wide camera
+           traps reveal potential prey species for Javan leopards. Global Ecology and
+           Conservation, 53, e03020.
+
+Astina, I. K., Sumarmi, Felicia, M. Y., & Kurniawati, E. (2021). The traditional
+           ceremonies of Tengger tribe as a sustainable tourism object in Indonesia.
+           GeoJournal     of    Tourism      and     Geosites,     39(4spl),     1371–1378.
+           https://doi.org/10.30892/gtg.394spl07-780
+
+Balai Besar Konservasi Sumber Daya Alam Nusa Tenggara Timur. (t.t.). Profil TWA
+           Ruteng.
+           http://bbksdantt.menlhk.go.id/kawasan-konservasi/twa/twa-ruteng/profil-twa-r
+           uteng
+
+Balai Besar Taman Nasional Bromo Tengger Semeru. (2024). Keterangan resmi tentang
+           fenomena embun beku (frost) di kawasan TNBTS. Diakses melalui
+           https://www.detik.com/jatim/berita/d-7448633/embun-upas-selimuti-ranupani
+
+Balai Besar Taman Nasional Bromo Tengger Semeru. (2025a). Pengumuman Nomor
+           PG.9/T.8/BIDTEK/KSA.5.1/B/05/2025 tentang pembukaan kembali pendakian
+           Gunung        Semeru      sampai    Ranu       Kumbolo.         Diakses      melalui
+           https://megapolitan.antaranews.com/berita/396561/tnbts-buka-kembali-jalur-p
+           endakian-semeru-hingga-ranu-kumbolo
+
+Balai Besar Taman Nasional Bromo Tengger Semeru. (2025b). Pengumuman penutupan
+           sementara     jalur    pendakian   Gunung     Semeru     17–26     Agustus     2025
+           (menindaklanjuti         surat     Kepala         Desa          Ranupani        No.
+           400.10.2/150/427.92.12/2025).                    Diakses                     melalui
+           https://www.detik.com/jatim/wisata/d-8015237/pendakian-semeru-ditutup-sela
+           ma-10-hari-kedepan
+
+Balai Besar Taman Nasional Bromo Tengger Semeru. (2026). Pengumuman Nomor
+           PG.6/T.8/TU/KSA.04.01/B/04/2026 tentang pendakian Gunung Semeru.
+           Diakses                                                                      melalui
+           https://www.idntimes.com/travel/destination/pendakian-gunung-semeru-buka-l
+           agi-ini-aturan-terbarunya-00-z5hk4-w15tf2
+
+Barentine, J. C. (2022). Night sky brightness measurement, quality assessment and
+           monitoring.            Nature        Astronomy,            6,         1120–1132.
+           https://doi.org/10.1038/s41550-022-01756-2
+
+BirdLife International. (2001). Threatened birds of Asia: The BirdLife International Red
+           Data                   Book.                BirdLife                 International.
+           https://datazone.birdlife.org/userfiles/file/Species/AsRDBPDFs/species/otusalf
+           r.pdf
+Bortle, J. E. (2001). Introducing the Bortle Dark-Sky Scale. Sky & Telescope, 101(2),
+           126–129.
+
+Cinzano, P., Falchi, F., & Elvidge, C. D. (2001). Naked-eye star visibility and limiting
+           magnitude mapped from DMSP-OLS satellite data. Monthly Notices of the
+           Royal            Astronomical           Society,            323(1),        34–46.
+           https://doi.org/10.1046/j.1365-8711.2001.04213.x
+
+Collison, F. M., & Poe, K. (2013). "Astronomical tourism": The astronomy and dark sky
+           program at Bryce Canyon National Park. Tourism Management Perspectives,
+           7, 1–15. https://doi.org/10.1016/j.tmp.2013.01.002
+
+Cooper, C., Fletcher, J., Fyall, A., Gilbert, D., & Wanhill, S. (2008). Tourism: Principles
+           and practice (4th ed.). Pearson Education.
+
+DarkSky         International.       (2023).        Dark         Sky        Place      types.
+           https://darksky.org/what-we-do/international-dark-sky-places/dark-sky-place-t
+           ypes/
+
+DarkSky International & Illuminating Engineering Society. (2020). Five principles for
+           responsible                             outdoor                           lighting.
+           https://darksky.org/resources/guides-and-how-tos/lighting-principles/
+
+Direktorat Jenderal Konservasi Sumber Daya Alam dan Ekosistem (KSDAE). (t.t.). Profil
+           TN                     Bromo                      Tengger                 Semeru.
+           https://ksdae.kehutanan.go.id/kawasan-konservasi/100242021/
+
+Escario-Sierra, F., Sanagustin-Fons, V., & Moseñe-Fierro, J. A. (2026). The profile of the
+           astrotourist in Aragon—Keys to guide sustainable tourism. Societies, 16(4),
+           117. https://doi.org/10.3390/soc16040117
+
+Falchi, F., Cinzano, P., Duriscoe, D., Kyba, C. C. M., Elvidge, C. D., Baugh, K., Portnov,
+           B. A., Rybnikova, N. A., & Furgoni, R. (2016). The new world atlas of
+           artificial   night    sky brightness.   Science Advances, 2(6),          e1600377.
+           https://doi.org/10.1126/sciadv.1600377
+Falchi, F., Cinzano, P., Elvidge, C. D., Keith, D. M., & Haim, A. (2011). Limiting the
+           impact of light pollution on human health, environment and stellar visibility.
+           Journal     of    Environmental      Management,       92(10),        2714–2722.
+           https://doi.org/10.1016/j.jenvman.2011.06.029
+
+Falchi, F., Ramos, F., Bará, S., Sanhueza, P., Jaque Arancibia, M., Damke, G., & Cinzano,
+           P. (2023). Light pollution indicators for all the major astronomical
+           observatories. Monthly Notices of the Royal Astronomical Society, 519(1),
+           26–33. https://academic.oup.com/mnras/article/519/1/26/6936422
+
+Fayos-Solá, E., Marín, C., & Jafari, J. (2014). Astrotourism: No requiem for meaningful
+           travel. PASOS. Revista de Turismo y Patrimonio Cultural, 12(4), 663–671.
+           https://doi.org/10.25145/j.pasos.2014.12.048
+
+Gaston, K. J., Davies, T. W., Bennie, J., & Hopkins, J. (2012). Reducing the ecological
+           consequences of night-time light pollution: Options and developments. Journal
+           of          Applied            Ecology,            49(6),             1256–1266.
+           https://doi.org/10.1111/j.1365-2664.2012.02212.x
+
+Green, R. F., Luginbuhl, C. B., Wainscoat, R. J., & Duriscoe, D. (2022). The growing
+           threat of light pollution to ground-based observatories. The Astronomy and
+           Astrophysics            Review,              30,            Article           1.
+           https://doi.org/10.1007/s00159-021-00138-3
+
+Herdiwijaya, D., Satyaningsih, R., Luthfiandari, Prastyo, H. A., Arumaningtyas, E. P.,
+           Sulaeman, M., Setiawan, A., & Yulianti, Y. (2020). Measurements of sky
+           brightness at Bosscha Observatory, Indonesia. Heliyon, 6(8), e04635.
+           https://doi.org/10.1016/j.heliyon.2020.e04635
+
+Hölker, F., Wolter, C., Perkin, E. K., & Tockner, K. (2010). Light pollution as a
+           biodiversity threat. Trends in Ecology & Evolution, 25(12), 681–682.
+           https://doi.org/10.1016/j.tree.2010.09.007
+
+Ihtiyati, M. (2021). Perspektif astronomis sistem penanggalan kalender Tengger dan
+           manfaatnya dalam peribadatan umat Hindu [Skripsi, Universitas Islam Negeri
+           Walisongo Semarang]. https://eprints.walisongo.ac.id/id/eprint/16314/
+Jacobs, L., Du Preez, E. A., & Fairer-Wessels, F. (2020). To wish upon a star: Exploring
+           astro tourism as vehicle for sustainable rural development. Development
+           Southern                  Africa,                37(1),                 87–104.
+           https://doi.org/10.1080/0376835X.2019.1609908
+
+Kunjaya, C., Fitriana, I. K., & Vierdayanti, K. (2026). Kerangka acuan kegiatan proyek
+           kolaborasi pembelajaran berbasis kasus: Studi kelayakan destinasi astrowisata
+           – Evaluasi perlindungan ekosistem langit malam dan penilaian potensi
+           astrowisata (AS3106 & AS3107). Institut Teknologi Bandung.
+
+Kurniawan, N. P. (2024, 9 Agustus). Kesiapsiagaan menghadapi erupsi Gunung Bromo
+           [Materi webinar Teknik Geofisika ITS]. Balai Besar Taman Nasional Bromo
+           Tengger                                                                 Semeru.
+           https://its.ac.id/tgeofisika/wp-content/uploads/sites/33/2024/08/Materi-Webina
+           r-Teknik-Geofisika-ITS-Kesiapsiagaan-menghadapi-Erupsi-G.-Bromo-dari-TN
+           BTS.pdf
+
+Kyba, C. C. M., Altıntaş, Y. Ö., Walker, C. E., & Newhouse, M. (2023). Citizen scientists
+           report global rapid reductions in the visibility of stars from 2011 to 2022.
+           Science, 379(6629), 265–268. https://doi.org/10.1126/science.abq7781
+
+Kyba, C. C. M., Kuester, T., Sánchez de Miguel, A., Baugh, K., Jechow, A., Hölker, F.,
+           Bennie, J., Elvidge, C. D., Gaston, K. J., & Guanter, L. (2017). Artificially lit
+           surface of Earth at night increasing in radiance and extent. Science Advances,
+           3(11), e1701528. https://doi.org/10.1126/sciadv.1701528
+
+Linares Arroyo, H., Abascal, A., Degen, T., Aubé, M., Espey, B. R., Gyuk, G., Hölker, F.,
+           Jechow, A., Kuffer, M., Sánchez de Miguel, A., Simoneau, A., Walczak, K., &
+           Kyba, C. C. M. (2024). Monitoring, trends and impacts of light pollution.
+           Nature     Reviews       Earth      &     Environment,       5(6),     417–430.
+           https://doi.org/10.1038/s43017-024-00555-9
+
+Luginbuhl, C. B., Walker, C. E., & Wainscoat, R. J. (2009). Lighting and astronomy.
+           Physics Today, 62(12), 32–37. https://doi.org/10.1063/1.3273014
+Minarto, R. D., Desmawati, I., Siswoyo, A., & Putra, B. R. W. (2025). Potential prey
+           traces of the javan leopard in Bromo Tengger Semeru National Park. Jurnal
+           Biologi                 Udayana,                       29(1),             106–117.
+           https://doi.org/10.24843/jbiounud.2025.v29.i01.p09
+
+Pasang, G. R., Purnama, M. M. E., & Sinaga, P. S. (2022). Potensi dan strategi
+           pengembangan ekowisata di Resort Konservasi Wilayah (RKW) III Taman
+           Wisata Alam Ruteng, Desa Golo Loni, Kecamatan Ranamese, Kabupaten
+           Manggarai Timur. Jurnal Wana Lestari, 4(1), 141–152.
+
+Priyatikanto, R., Admiranto, A. G., Putri, G. P., Elyyani, E., Maryam, S., & Suryana, N.
+           (2019). Map of sky brightness over Greater Bandung and the prospect of
+           astro-tourism.    Indonesian    Journal     of    Geography,     51(2),   190–198.
+           https://doi.org/10.22146/ijg.43410
+
+Putra, A. K., Rizal, S., Alam, M., Sustika, L., Huda, I. A. S., & Yembuu, B. (2023).
+           Volcano tourism in volcanic risk areas: Exploration of the higher experience in
+           Mount Semeru – Indonesia. GeoJournal of Tourism and Geosites, 46(1),
+           99–107. https://doi.org/10.30892/gtg.46111-1005
+
+Putranto, S. W. (2019). Strategi masyarakat Tengger Desa Ranu Pani di lingkungan Danau
+           Ranu Kumbolo, Taman Nasional Bromo Tengger Semeru [Skripsi, Universitas
+           Airlangga]. https://repository.unair.ac.id/87911/
+
+Rodrigues, A. L. O., Rodrigues, A., & Peroff, D. M. (2015). The sky and sustainable
+           tourism development: A case study of a Dark Sky Reserve implementation in
+           Alqueva. International Journal of Tourism Research, 17(3), 292–302.
+           https://doi.org/10.1002/jtr.1987
+
+Sajogyo   Institute.   (2017).   Laporan      penelitian    Tim     Bromo   Tengger Semeru.
+           https://terbitan.sajogyo-institute.org/wp-content/uploads/2017/08/Laporan-SR
+           M-BTS_Final-BTS-draft-new-Akhir.pdf
+
+Sánchez de Miguel, A., Aubé, M., Zamorano, J., Kocifaj, M., Roby, J., & Tapia, C. (2017).
+           Sky Quality Meter measurements in a colour-changing world. Monthly
+           Notices    of   the    Royal   Astronomical      Society,   467(3),   2966–2979.
+           https://doi.org/10.1093/mnras/stx145
+
+Sanders, D., Frago, E., Kehoe, R., Patterson, C., & Gaston, K. J. (2021). A meta-analysis
+           of biological impacts of artificial light at night. Nature Ecology & Evolution,
+           5(1), 74–81. https://doi.org/10.1038/s41559-020-01322-x
+
+Sawitri, R., & Takandjandji, M. (2019). Konservasi Danau Ranu Pane dan Ranu Regulo di
+           Taman Nasional Bromo Tengger Semeru. Jurnal Penelitian Hutan dan
+           Konservasi Alam, 16(1). https://doi.org/10.59465/jphka.v16i1.667
+
+Sejati, A. E., Sumarmi, Astina, I. K., Susilo, S., & Kurniawati, E. (2023). The
+           environmental conservation value of Tengger tribe's traditional ceremony in
+           supporting the Mount Bromo tourism area. GeoJournal of Tourism and
+           Geosites, 46(1), 315–326. https://doi.org/10.30892/gtg.46135-1029
+
+Stare, J. (2025). Light pollution map. https://www.lightpollutionmap.info/
+
+Stare, J. (t.t.). Light pollution map – Help. https://www.lightpollutionmap.info/help.html
+
+Susanto, D., & Numata, S. (2023). Traditional ecological knowledge of the Tengger tribe
+           and its influencing factors in Bromo Tengger Semeru National Park. Jurnal
+           Manajemen              Hutan          Tropika,          29(3),          254–264.
+           https://doi.org/10.7226/jtfm.29.3.254
+
+Widodo, W., Cox, J. H., & Rasmussen, P. C. (1999). Rediscovery of the Flores Scops Owl
+           Otus alfredi on Flores, Indonesia, and reaffirmation of its specific status.
+           Forktail, 15, 15–23.
+

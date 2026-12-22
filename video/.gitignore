@@ -1,0 +1,42 @@
+node_modules/
+.venv/
+__pycache__/
+.remotion/
+out/
+public/img/
+public/video/
+# tidak dipakai di film
+public/clip/aturan.mp4
+# lisensi Mixkit melarang membagikan berkasnya sendirian; ambil lagi: node scripts/sfx.mjs get mixkit-2384 mixkit-1530 mixkit-1433 mixkit-1133
+public/sfx/mixkit-*
+public/sfx/.cache/
+# film coret-coret
+src/films/_*/
+.join.txt
+*.safe.png
+
+# data: unduhan besar dan hasil antara yang bisa dibuat ulang (lihat MEMORY.md)
+data/src/
+data/*.npy
+data/*.csv
+data/*.exr
+data/*.pkl
+data/hygp/
+data/tts/aud-*/
+data/tts/t/
+data/dbg-index.ts
+data/qa*.txt
+data/*prev*.jpg
+data/preview*.jpg
+data/hz.jpg
+data/lakezoom.png
+data/lake_hill.*
+data/milkyway_4k.jpg
+data/blackmarble.png
+data/bm_light.png
+data/al1.json
+data/narration-v1.json
+data/lakes.json
+data/roads-major.json
+# dibuat dari tools/matte.swift
+tools/bin/
